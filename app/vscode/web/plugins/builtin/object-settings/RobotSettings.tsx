@@ -121,7 +121,7 @@ function JointEditor({ jointName, urdfJoint, viewer, channel, onChange }: JointE
 
                 {hasLimits && (
                     <div className="flex items-center gap-2">
-                        <Label className="text-xs text-muted-foreground w-20">Slider</Label>
+                        <Label className="text-xs text-muted-foreground w-20"></Label>
                         <Slider
                             min={urdfJoint.limit.lower}
                             max={urdfJoint.limit.upper}

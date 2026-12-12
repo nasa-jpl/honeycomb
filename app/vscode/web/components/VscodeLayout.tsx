@@ -10,7 +10,6 @@ import { ActivitySettings } from './plans/ActivitySettings';
 import { PlanSettings } from './plans/PlanSettings';
 import { RSF } from '../../common/rsf';
 import { SceneObject } from '@gov.nasa.jpl.honeycomb/core';
-import { ensureSceneObjectIds } from '../lib/sceneUtils';
 import { Button } from './ui/button';
 import { Box, ListTodo } from 'lucide-react';
 import { pluginManager } from '../plugins/PluginManager';
@@ -46,11 +45,9 @@ export function VscodeLayout({ rsf, onUpdate }: VscodeLayoutProps) {
 
     const handleSceneChange = useCallback((updater: (scene: SceneObject[]) => SceneObject[]) => {
         const newScene = updater(rsf.scene);
-        // Ensure all objects have IDs before updating
-        const sceneWithIds = ensureSceneObjectIds(newScene);
         onUpdate({
             ...rsf,
-            scene: sceneWithIds,
+            scene: newScene,
         });
     }, [rsf, onUpdate]);
 

@@ -5,7 +5,6 @@ import { RSF } from '../common/rsf';
 import { detectRSFVersion, migrateToRSF2 } from '../common/migration';
 import { vscode, resolveProtocolUri, isProtocolUri } from './vscodeApi';
 import { VscodeLayout } from './components/VscodeLayout';
-import { ensureSceneObjectIds } from './lib/sceneUtils';
 import { PluginProvider } from './plugins/PluginContext';
 import { pluginManager } from './plugins/PluginManager';
 import builtinObjectSettingsPlugin from './plugins/builtin/object-settings';
@@ -128,11 +127,7 @@ function VscodeHoneycomb() {
                     });
                 } else if (version === "2.0") {
                     // RSF 2.0 - use directly
-                    const rsfWithIds = {
-                        ...parsed,
-                        scene: ensureSceneObjectIds(parsed.scene || [])
-                    };
-                    setRsf(rsfWithIds as RSF);
+                    setRsf(parsed as RSF);
                 } else {
                     setError(`Unknown RSF format version. Please use RSF 2.0 format.`);
                 }
@@ -176,11 +171,7 @@ function VscodeHoneycomb() {
                             originalRsf: parsed
                         });
                     } else if (version === "2.0") {
-                        const rsfWithIds = {
-                            ...parsed,
-                            scene: ensureSceneObjectIds(parsed.scene || [])
-                        };
-                        setRsf(rsfWithIds as RSF);
+                        setRsf(parsed as RSF);
                         setError(undefined);
                     } else {
                         setError(`Unknown RSF format version. Please use RSF 2.0 format.`);

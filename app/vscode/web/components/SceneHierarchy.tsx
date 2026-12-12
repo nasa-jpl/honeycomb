@@ -23,9 +23,9 @@ function buildTree(scene: SceneObject[]): TreeNode[] {
     const nodeMap = new Map<string, TreeNode>();
     const roots: TreeNode[] = [];
 
-    // Create nodes for all objects
+    // Create nodes for all objects (use name as key)
     scene.forEach((obj, index) => {
-        nodeMap.set(obj.id, {
+        nodeMap.set(obj.name, {
             object: obj,
             index,
             children: []
@@ -34,7 +34,7 @@ function buildTree(scene: SceneObject[]): TreeNode[] {
 
     // Build parent-child relationships
     scene.forEach((obj) => {
-        const node = nodeMap.get(obj.id);
+        const node = nodeMap.get(obj.name);
         if (!node) return;
 
         if (obj.parent) {
@@ -151,7 +151,7 @@ function TreeNodeComponent({
                 <>
                     {node.children.map((childNode) => (
                         <TreeNodeComponent
-                            key={childNode.object.id}
+                            key={childNode.object.name}
                             node={childNode}
                             depth={depth + 1}
                             selectedIndex={selectedIndex}
@@ -189,7 +189,7 @@ export function SceneHierarchy({
                     ) : (
                         tree.map((node) => (
                             <TreeNodeComponent
-                                key={node.object.id}
+                                key={node.object.name}
                                 node={node}
                                 depth={0}
                                 selectedIndex={selectedIndex}

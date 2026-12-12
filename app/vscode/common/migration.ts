@@ -141,13 +141,13 @@ function arrayToOrientation(arr: [number, number, number, number]): Orientation 
 }
 
 /**
- * Generate a unique ID if missing
+ * Ensure object has a name
  */
-function ensureId(obj: RSF1SceneObjectBase, index: number): string {
-    if (obj.id) {
-        return obj.id;
+function ensureName(obj: RSF1SceneObjectBase, index: number): string {
+    if (obj.name) {
+        return obj.name;
     }
-    return `migrated-obj-${index}-${Date.now()}`;
+    return `Object ${index}`;
 }
 
 /**
@@ -155,11 +155,9 @@ function ensureId(obj: RSF1SceneObjectBase, index: number): string {
  */
 function migrateSceneObject(
     obj: RSF1SceneObjectBase,
-    index: number,
-    nameToIdMap: Map<string, string>
+    index: number
 ): SceneObject {
-    const id = ensureId(obj, index);
-    const name = obj.name || `Object ${index}`;
+    const name = ensureName(obj, index);
     const type = obj.type as SceneObjectType || SceneObjectType.frame;
 
     // Determine position from pose or direct position field
@@ -181,27 +179,19 @@ function migrateSceneObject(
     const position = arrayToPosition(posArray);
     const orientation = arrayToOrientation(oriArray);
 
-    // Convert frame array to parent reference
+    // Convert frame array to parent name reference
     let parent: string | null = null;
     if (obj.frame) {
         if (Array.isArray(obj.frame) && obj.frame.length > 0) {
             // Take the last frame in the path as immediate parent
-            const parentName = obj.frame[obj.frame.length - 1];
-            const parentId = nameToIdMap.get(parentName);
-            if (parentId) {
-                parent = parentId;
-            }
+            parent = obj.frame[obj.frame.length - 1];
         } else if (typeof obj.frame === 'string') {
-            const parentId = nameToIdMap.get(obj.frame);
-            if (parentId) {
-                parent = parentId;
-            }
+            parent = obj.frame;
         }
     }
 
     // Base object
     const base: any = {
-        id,
         type,
         name,
         description: obj.description,
@@ -260,18 +250,9 @@ function migrateOptions(options?: RSF1Options): SceneOptions {
 export function migrateRSF1toRSF2(rsf1: RSF1): RSF {
     const scene = rsf1.scene || [];
 
-    // First pass: build name-to-id map for parent resolution
-    const nameToIdMap = new Map<string, string>();
-    scene.forEach((obj, index) => {
-        const id = ensureId(obj, index);
-        if (obj.name) {
-            nameToIdMap.set(obj.name, id);
-        }
-    });
-
-    // Second pass: migrate all scene objects
+    // Migrate all scene objects
     const migratedScene = scene.map((obj, index) =>
-        migrateSceneObject(obj, index, nameToIdMap)
+        migrateSceneObject(obj, index)
     );
 
     return {
@@ -343,7 +324,7 @@ export function validateRSF2(rsf: any): rsf is RSF {
 
     // Validate each scene object has required fields
     for (const obj of rsf.scene) {
-        if (!obj.id || !obj.type || !obj.name) {
+        if (!obj.type || !obj.name) {
             return false;
         }
 

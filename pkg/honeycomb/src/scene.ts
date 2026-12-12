@@ -83,11 +83,11 @@ export enum SceneObjectType {
 }
 
 export interface SceneObjectBase {
-    id: string;
     type: SceneObjectType;
 
     /**
      * Display name in the scene graph configuration
+     * This is also used as the unique identifier for the object
      */
     name: string;
 
@@ -96,6 +96,9 @@ export interface SceneObjectBase {
      */
     description?: string;
 
+    /**
+     * Parent object name (if this object is a child of another object)
+     */
     parent?: string | null;
 
     /**

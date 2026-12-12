@@ -8,13 +8,6 @@ import {
 } from '@gov.nasa.jpl.honeycomb/core';
 
 /**
- * Generates a unique ID for scene objects
- */
-export function generateSceneObjectId(): string {
-    return `obj-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-}
-
-/**
  * Create a constant kinematic channel
  */
 function createConstantChannel(value: number): KinematicChannel {
@@ -50,26 +43,10 @@ function createDefaultOrientation(): Orientation {
 }
 
 /**
- * Ensures all scene objects have valid IDs
- */
-export function ensureSceneObjectIds(scene: SceneObject[]): SceneObject[] {
-    return scene.map((obj) => {
-        if (!obj.id || obj.id === '') {
-            return {
-                ...obj,
-                id: generateSceneObjectId(),
-            };
-        }
-        return obj;
-    });
-}
-
-/**
  * Creates a default scene object with all required fields (RSF 2.0 format)
  */
 export function createDefaultSceneObject(type: 'model' | 'frame' | 'annotation'): Partial<SceneObject> {
     const baseObject = {
-        id: generateSceneObjectId(),
         name: 'Unnamed Object',
         position: createDefaultPosition(),
         orientation: createDefaultOrientation(),

@@ -198,10 +198,10 @@ export class VscodeKinematicsAnimator extends TelemetryAnimator<KinematicState> 
                 }
             }
 
-            kinematicState[obj.id] = robotState;
+            kinematicState[obj.name] = robotState;
 
-            // Apply to Three.js object
-            const obj3d = this.viewer.objects[obj.id] as Object3D;
+            // Apply to Three.js object (look up by name)
+            const obj3d = this.viewer.world.getObjectByName(obj.name) as Object3D;
             if (obj3d) {
                 obj3d.position.set(pos.x, pos.y, pos.z);
                 obj3d.quaternion.set(quat.x, quat.y, quat.z, quat.w);

@@ -27,13 +27,12 @@ export const CorePlanSettings: React.FC<CorePlanSettingsProps> = ({ scene }) => 
     const robots = scene
         .filter((obj) => obj.type === 'model')
         .map((obj) => ({
-            id: obj.id,
-            name: obj.name || 'Unnamed',
+            name: obj.name,
         }));
 
-    const handleRobotChange = (robotId: string) => {
+    const handleRobotChange = (robotName: string) => {
         updatePlan(activePlan.uuid, {
-            robot: robotId === 'none' ? undefined : robotId,
+            robot: robotName === 'none' ? undefined : robotName,
         });
     };
 
@@ -83,7 +82,7 @@ export const CorePlanSettings: React.FC<CorePlanSettingsProps> = ({ scene }) => 
                             </SelectItem>
                         ) : (
                             robots.map((robot) => (
-                                <SelectItem key={robot.id} value={robot.id}>
+                                <SelectItem key={robot.name} value={robot.name}>
                                     {robot.name}
                                 </SelectItem>
                             ))

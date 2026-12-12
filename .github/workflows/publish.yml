@@ -50,11 +50,13 @@ jobs:
           lfs: false
       # No dependency cache in the job that can publish: a poisoned cache entry would run
       # with access to the OIDC token.
+      # No registry-url: setup-node would write an .npmrc with ${NODE_AUTH_TOKEN} and, since
+      # v7, leave the variable unset, which yarn 1 cannot parse. lerna publishes to
+      # registry.npmjs.org and gets its token from trusted publishing.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-          registry-url: https://registry.npmjs.org
       - run: yarn install --frozen-lockfile --ignore-scripts
       - name: Set the release version in every package (committed in the runner, never pushed)
         # lerna publish refuses a working tree with uncommitted changes.

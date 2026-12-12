@@ -49,9 +49,6 @@
     "@gov.nasa.jpl.honeycomb/frame-transformer": "0.0.0",
     "@gov.nasa.jpl.honeycomb/mixin-shaders": "0.0.0",
     "@gov.nasa.jpl.honeycomb/pgm-loader": "0.0.0",
-    "@gov.nasa.jpl.honeycomb/ros-message-converter": "0.0.0",
-    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": "0.0.0",
-    "@gov.nasa.jpl.honeycomb/rosbag-loader": "0.0.0",
     "@gov.nasa.jpl.honeycomb/sampler-2d": "0.0.0",
     "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0",
     "@gov.nasa.jpl.honeycomb/sgi-loader": "0.0.0",
@@ -60,23 +57,52 @@
     "@gov.nasa.jpl.honeycomb/terrain-rendering": "0.0.0",
     "@gov.nasa.jpl.honeycomb/three-extensions": "0.0.0",
     "@gov.nasa.jpl.honeycomb/vicar-loader": "0.0.0",
-    "3d-tiles-renderer": "^0.3.1",
-    "bz2": "^1.0.1",
     "geotiff": "^2.1.3",
-    "roslib": "^1.2.0",
     "urdf-loader": "^0.12.0",
     "utm-latlng": "^1.0.8",
     "xacro-parser": "^0.3.2"
   },
   "peerDependencies": {
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": "0.0.0",
+    "3d-tiles-renderer": ">=0.3.37 <0.3.46",
+    "bz2": "^1.0.1",
+    "roslib": "^1.2.0",
     "three": ">=0.169.0 <0.170.0"
   },
   "devDependencies": {
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": "0.0.0",
     "@types/lodash.merge": "^4.6.7",
+    "3d-tiles-renderer": "0.3.45",
+    "bz2": "^1.0.1",
+    "roslib": "^1.2.0",
     "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "peerDependenciesMeta": {
+    "3d-tiles-renderer": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": {
+      "optional": true
+    },
+    "bz2": {
+      "optional": true
+    },
+    "roslib": {
+      "optional": true
+    }
   }
 }

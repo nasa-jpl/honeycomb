@@ -84,11 +84,20 @@ for (const { dir, json } of pkgs) {
   used.delete(json.name);
   const before = JSON.stringify([json.dependencies, json.peerDependencies, json.devDependencies]);
   const oldDeps = { ...json.dependencies, ...json.peerDependencies };
+  // Optional peers (peerDependenciesMeta.optional) serve optional entry points such as
+  // extensions/ros; they are kept as they are, never turned back into dependencies.
+  const optional = new Set(Object.keys(json.peerDependenciesMeta ?? {}).filter((n) => json.peerDependenciesMeta[n]?.optional));
   const deps = {};
   const peers = {};
   const dev = { ...json.devDependencies };
   for (const name of used) {
-    if (TYPES_ONLY.has(name)) {
+    if (optional.has(name)) {
+      peers[name] = json.peerDependencies[name];
+      if (name.startsWith(SCOPE)) {
+        peers[name] = version;
+        dev[name] = version;
+      }
+    } else if (TYPES_ONLY.has(name)) {
       dev[`@types/${name}`] ??= `^${installedVersion(`@types/${name}`)}`;
     } else if (name.startsWith(SCOPE)) {
       if (!known.has(name)) {
@@ -107,8 +116,14 @@ for (const { dir, json } of pkgs) {
     }
   }
   for (const name of Object.keys(dev)) {
-    if (name in PEERS && !(name in peers)) {
+    if ((name in PEERS || optional.has(name)) && !(name in peers)) {
       delete dev[name];
+    }
+  }
+  if (json.peerDependenciesMeta) {
+    json.peerDependenciesMeta = Object.fromEntries(Object.entries(json.peerDependenciesMeta).filter(([n]) => n in peers));
+    if (Object.keys(json.peerDependenciesMeta).length === 0) {
+      delete json.peerDependenciesMeta;
     }
   }
   json.dependencies = sorted(deps);

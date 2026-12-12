@@ -58,20 +58,18 @@
     "@grafana/ui": ">=12.3.0",
     "lodash": "^4.17.21",
     "react": ">=18.0.0",
-    "three": ">=0.169.0 <0.170.0",
-    "react-dom": ">=18.0.0"
+    "three": ">=0.169.0 <0.170.0"
   },
   "devDependencies": {
     "@emotion/css": "11.13.5",
     "@grafana/data": "13.4.0",
     "@grafana/ui": "13.4.0",
     "@types/json-schema": "^7.0.15",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "lodash": "4.17.21",
     "react": "19.3.0",
-    "three": "0.169.0",
-    "react-dom": "19.3.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",

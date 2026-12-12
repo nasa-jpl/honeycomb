@@ -9,6 +9,7 @@ function createFile(labels, labelSize, contentSize) {
     return byteBuffer.buffer;
 }
 
+// REAL data needs a REALFMT label: VICAR defaults it to VAX, which the loader does not read.
 describe('PDSLoader', () => {
     it('should correctly parse the vicar contents.', () => {
         const loader = new VicarLoaderBase();
@@ -16,6 +17,7 @@ describe('PDSLoader', () => {
             LBLSIZE=120
             RECSIZE=40
             FORMAT='REAL'
+            REALFMT='RIEEE'
             ORG='BSQ'
             NS=10
             NL=10
@@ -27,6 +29,7 @@ describe('PDSLoader', () => {
             { name: 'LBLSIZE', value: 120 },
             { name: 'RECSIZE', value: 40 },
             { name: 'FORMAT', value: 'REAL' },
+            { name: 'REALFMT', value: 'RIEEE' },
             { name: 'ORG', value: 'BSQ' },
             { name: 'NS', value: 10 },
             { name: 'NL', value: 10 },
@@ -46,6 +49,7 @@ describe('PDSLoader', () => {
             LBLSIZE=120
             RECSIZE=40
             FORMAT='REAL'
+            REALFMT='RIEEE'
             ORG='BSQ'
             NS=10
             NL=10
@@ -60,6 +64,7 @@ describe('PDSLoader', () => {
             { name: 'LBLSIZE', value: 120 },
             { name: 'RECSIZE', value: 40 },
             { name: 'FORMAT', value: 'REAL' },
+            { name: 'REALFMT', value: 'RIEEE' },
             { name: 'ORG', value: 'BSQ' },
             { name: 'NS', value: 10 },
             { name: 'NL', value: 10 },
@@ -82,6 +87,7 @@ describe('PDSLoader', () => {
             LBLSIZE=200
             RECSIZE=40
             FORMAT='REAL'
+            REALFMT='RIEEE'
             ORG='BSQ'
             NS=10
             NL=10
@@ -97,6 +103,7 @@ describe('PDSLoader', () => {
             { name: 'LBLSIZE', value: 200 },
             { name: 'RECSIZE', value: 40 },
             { name: 'FORMAT', value: 'REAL' },
+            { name: 'REALFMT', value: 'RIEEE' },
             { name: 'ORG', value: 'BSQ' },
             { name: 'NS', value: 10 },
             { name: 'NL', value: 10 },

@@ -79,7 +79,7 @@ export class MaterialReducer {
 
                 keySet.clear();
                 for (const key in a) {
-                    if (!Object.prototype.hasOwnProperty.call(key, a) || a[key] instanceof Function || ignoreKeys.has(key)) {
+                    if (!Object.prototype.hasOwnProperty.call(a, key) || a[key] instanceof Function || ignoreKeys.has(key)) {
                         continue;
                     }
                     keySet.add(key);

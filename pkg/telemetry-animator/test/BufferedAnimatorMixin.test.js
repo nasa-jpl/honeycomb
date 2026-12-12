@@ -5,6 +5,12 @@ async function nextFrame() {
     await new Promise(resolve => process.nextTick(resolve));
 }
 
+// The animator loads its first chunks on the animation frame after it is constructed, once
+// getFrames has been set.
+async function nextAnimationFrame() {
+    await new Promise(resolve => requestAnimationFrame(resolve));
+}
+
 const BufferedAnimator = BufferedAnimatorMixin(TelemetryAnimator);
 
 describe('BufferedAnimator', () => {
@@ -61,6 +67,7 @@ describe('BufferedAnimator', () => {
             changeCalled++;
         });
 
+        await nextAnimationFrame();
         expect(an.stale).toEqual(true);
 
         funcs[0]([]);
@@ -208,15 +215,15 @@ describe('BufferedAnimator', () => {
             return [{ time, state: { time } }];
         };
 
-        await nextFrame();
-        expect(an.frames).toHaveLength(6);
-        expect(an.frames[0].time).toEqual(0);
+        await nextAnimationFrame();
+        expect(an.bufferedFrames).toHaveLength(6);
+        expect(an.bufferedFrames[0].time).toEqual(0);
 
         await an.setTime(4);
         await an.setTime(8);
         await an.setTime(10);
-        expect(an.frames).toHaveLength(11);
-        expect(an.frames[0].time).toEqual(5);
+        expect(an.bufferedFrames).toHaveLength(11);
+        expect(an.bufferedFrames[0].time).toEqual(5);
     });
 
     it('should only load the chunks within the buffer range.', async () => {
@@ -225,14 +232,31 @@ describe('BufferedAnimator', () => {
             return Promise.resolve([]);
         };
 
-        expect(an.frames.map(f => f.time)).toEqual([0, 1, 2, 3, 4, 5]);
+        await nextAnimationFrame();
+        expect(an.bufferedFrames.map(f => f.time)).toEqual([0, 1, 2, 3, 4, 5]);
 
         an.setTime(20);
 
-        expect(an.frames.map(f => f.time)).toEqual([
+        expect(an.bufferedFrames.map(f => f.time)).toEqual([
             15, 16, 17, 18, 19, 20,
             21, 22, 23, 24, 25,
         ]);
+    });
+
+    it('should reload the chunks when rewinding to before the first loaded chunk.', async () => {
+        const an = new BufferedAnimator();
+        an.getFrames = async time => {
+            return [{ time, state: { time } }];
+        };
+
+        await nextAnimationFrame();
+        await an.setTime(13);
+        expect(an.bufferedFrames[0].time).toEqual(8);
+
+        // rewinding restarts the buffer a full buffer back (7), before the first chunk still loaded (8)
+        await an.setTime(12);
+        expect(an.state).toEqual({ time: 12 });
+        expect(an.bufferedFrames.map(c => c.time)).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
     });
 
     describe('.seekBack()', () => {

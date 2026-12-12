@@ -10,7 +10,7 @@ function stringToBuffer(str) {
 }
 
 describe('PDSLoader', () => {
-    it('should correctly parse header labels.', done => {
+    it('should correctly parse header labels.', () => {
         const loader = new PDSLoader();
         const labels = `
             RECORD_TYPE = FIXED_LENGTH
@@ -28,25 +28,23 @@ describe('PDSLoader', () => {
             END
         `;
 
-        loader.parse(stringToBuffer(labels)).then(res => {
-            expect(res.labels).toEqual([
-                { name: 'RECORD_TYPE', value: 'FIXED_LENGTH' },
-                { name: 'ENUM', value: 'A' },
-                { name: 'STRING', value: 'B' },
-                { name: 'SPACE_STRING', value: 'LONG STRING' },
-                { name: 'MULTILINE_STRING', value:
-                    '\n                THIS IS\n                A\n                MULTILINE' },
-                { name: 'ARRAY', value: [1, 'A'] },
-                {
-                    isLabelGroup: true,
-                    name: 'OBJECT_NAME',
-                    value: [
-                        { name: 'NESTED_FIELD', value: 1 },
-                    ],
-                },
-            ]);
-            done();
-        });
+        const res = loader.parse(stringToBuffer(labels));
+        expect(res.labels).toEqual([
+            { name: 'RECORD_TYPE', value: 'FIXED_LENGTH' },
+            { name: 'ENUM', value: 'A' },
+            { name: 'STRING', value: 'B' },
+            { name: 'SPACE_STRING', value: 'LONG STRING' },
+            { name: 'MULTILINE_STRING', value:
+                '\n                THIS IS\n                A\n                MULTILINE' },
+            { name: 'ARRAY', value: [1, 'A'] },
+            {
+                isLabelGroup: true,
+                name: 'OBJECT_NAME',
+                value: [
+                    { name: 'NESTED_FIELD', value: 1 },
+                ],
+            },
+        ]);
     });
 
     it.todo('should load an internal vicar product.');

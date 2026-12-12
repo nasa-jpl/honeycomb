@@ -4,7 +4,7 @@ import reactPlugin from "eslint-plugin-react";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettierConfig from "eslint-config-prettier";
-import stylisticTs from "@stylistic/eslint-plugin-ts";
+import stylistic from "@stylistic/eslint-plugin";
 
 export default [{
     files: ["**/*.ts"],
@@ -21,7 +21,7 @@ export default [{
         jsdoc,
         "@typescript-eslint": tsPlugin,
         "react-hooks": reactHooksPlugin,
-        "@stylistic/ts": stylisticTs,
+        "@stylistic": stylistic,
     },
     languageOptions: {
         parser: typescriptParser,
@@ -52,7 +52,9 @@ export default [{
         "no-eval": "error",
         "no-fallthrough": "off",
         "no-new-wrappers": "error",
-        "no-redeclare": "error",
+        // the base rule reports TypeScript overload signatures as redeclarations
+        "no-redeclare": "off",
+        "@typescript-eslint/no-redeclare": "error",
         "no-restricted-imports": ["error", "moment"],
         "no-shadow": "off",
         "no-unused-expressions": "off",
@@ -78,16 +80,9 @@ export default [{
         "@typescript-eslint/no-unused-vars": "off",
         "@typescript-eslint/no-use-before-define": "off",
         "@typescript-eslint/triple-slash-reference": "error",
-        "@stylistic/ts/type-annotation-spacing": [
-            "error",
-            {
-                after: true,
-                before: false,
-                overrides: {
-                    arrow: { after: true, before: true },
-                },
-            },
-        ],
+        // `=>` in function types is spaced by arrow-spacing (overrides.arrow is deprecated)
+        "@stylistic/type-annotation-spacing": ["error", { after: true, before: false, overrides: { arrow: "ignore" } }],
+        "@stylistic/arrow-spacing": ["error", { after: true, before: true }],
         "react-hooks/exhaustive-deps": "error",
 
         curly: "warn",

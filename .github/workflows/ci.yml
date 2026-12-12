@@ -14,10 +14,10 @@ jobs:
   packages:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -33,7 +33,7 @@ jobs:
       - name: Grafana plugin (jpl-honeycomb-panel)
         working-directory: app/grafana
         run: yarn build && yarn package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: jpl-honeycomb-panel
           path: app/grafana/jpl-honeycomb-panel.zip

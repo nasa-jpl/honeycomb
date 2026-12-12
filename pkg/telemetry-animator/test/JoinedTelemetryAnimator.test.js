@@ -143,11 +143,20 @@ describe('JoinedTelemetryAnimator', () => {
         expect(an2.time).toEqual(1.5);
     });
 
-    it('should report the readiness state of all animators.', () => {
-        const an = new JoinedTelemetryAnimator({ an1 });
+    it('should report ready once any animator is ready.', () => {
+        const an = new JoinedTelemetryAnimator();
+        expect(an.ready).toBe(false);
+
+        an.addAnimator(new TelemetryAnimator(), 'empty');
+        expect(an.ready).toBe(false);
+
+        an.addAnimator(an1, 'an1');
         expect(an.ready).toBe(true);
 
         an.addAnimator(new TelemetryAnimator(), 'an2');
+        expect(an.ready).toBe(true);
+
+        an.removeAnimator('an1');
         expect(an.ready).toBe(false);
     });
 

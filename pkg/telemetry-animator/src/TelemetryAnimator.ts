@@ -43,7 +43,7 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
      * {@link #TelemetryAnimator#setTime .setTime} then frames could be
      * accumulated using addFrames and overrun available memory.
      */
-    seekable: boolean = true;
+    declare seekable: boolean;
 
     /**
      * The duration of frames to retain when seekable === false.
@@ -55,7 +55,7 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
      * in live, such as through a websocket. This doesn't change the
      * behavior of the class and is just an informative flag.
      */
-    liveData: boolean = false;
+    declare liveData: boolean;
 
     /**
      * Indicates whether there is an active live connection with the incoming
@@ -74,14 +74,14 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
      * If `true` then the values in returned state are interpolated when the
      * current time lands in between frames.
      */
-    interpolate: boolean = false;
+    declare interpolate: boolean;
 
     /**
      * By default arrays in states are copied when being merging states
      * rather than merging objects within the array. Setting this field to
      * true enables copying and deep merging objects within the array.
      */
-    traverseArrays: boolean = false;
+    declare traverseArrays: boolean;
 
     /**
      * If `true` indicates that the current data is out of date and waiting
@@ -89,12 +89,12 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
      * animators that dynamically fetch data from the server or preprocess
      * data and may not be ready immediately especially when jumping ahead.
      */
-    stale: boolean = false;
+    declare stale: boolean;
 
     /**
      * The array of frames the animator will iterate over.
      */
-    frames: Frame<T>[];
+    declare frames: Frame<T>[];
 
     /**
      * The current time the animator has iterated up to and that state is
@@ -106,13 +106,13 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
      * The last state stepped to. If interpolation = true then this
      * will included interpolation.
      */
-    state: T;
+    declare state: T;
 
     /**
      * Used for Animators that require promised fetching.
      * The UI will note their loading status before data is requested
      */
-    loading: boolean = false;
+    declare loading: boolean;
     wasLoading: boolean = false;
 
     /** @internal */ _currFrame: number;
@@ -163,6 +163,18 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
 
     constructor(frames?: Frame<T>[]) {
         super();
+
+        // Subclasses override these with accessors (JoinedTelemetryAnimator, LiveAnimator,
+        // BufferedAnimatorMixin). They are `declare`d above and assigned here so the assignment
+        // goes through those accessors: a field initializer would define an own property that
+        // hides them when class fields have [[Define]] semantics (ES2022+, swc, esbuild).
+        this.seekable = true;
+        this.liveData = false;
+        this.interpolate = false;
+        this.traverseArrays = false;
+        this.stale = false;
+        this.loading = false;
+
         this.frames = frames ?? [];
 
         this.state = {} as T;
@@ -197,10 +209,13 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
 
         if (time >= this.time) {
             await this._step(time - this.time);
-        } else {
+        } else if (this.seekable) {
             this._reset();
             await this._step(time - this.time);
         }
+        // A non-seekable animator cannot go back: it has dropped the frames it would need, so it
+        // stays at its current time and state. This must not throw, because JoinedTelemetryAnimator
+        // (addAnimator, reset) and LiveAnimator set every child back to 0 without awaiting.
     }
 
     /**
@@ -443,10 +458,15 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
 
     // can optionally returns a promise
     /** @internal */ _step(deltaTime: number): Promise<void> | void {
-        if (!this.frames || this.frames.length === 0) { return; }
+        // Track the time even without frames so `time` always reflects the last setTime() and
+        // frames that arrive later are rolled up to the right point.
+        this.time += deltaTime;
 
         const frames = this.frames;
-        this.time += deltaTime;
+        if (!frames || frames.length === 0) {
+            this.dispatchUpdate();
+            return;
+        }
 
         const upToTime = this.time;
         const state = this.state;

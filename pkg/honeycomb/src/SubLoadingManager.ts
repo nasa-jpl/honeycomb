@@ -81,7 +81,8 @@ export class SubLoadingManager extends LoadingManager implements IEventDispatche
 
             _itemError.call(this, url);
 
-            this.loaded++;
+            // Not counted as loaded here: like three.js's LoadingManager, callers follow
+            // itemError with itemEnd, which does the counting.
             this._eventDispatcher.dispatchEvent({ type: 'error', url, error });
             if (manager) {
                 (manager.itemError as any)(url, error);

@@ -16,7 +16,7 @@ describe('TelemetryAnimator', () => {
 
     it('should return 0 if no frames are set.', () => {
         const an = new TelemetryAnimator();
-        expect(an.frames).toEqual(null);
+        expect(an.frames).toEqual([]);
         expect(an.endTime).toBe(0);
         expect(an.startTime).toBe(0);
         expect(an.ready).toBe(false);
@@ -458,17 +458,24 @@ describe('TelemetryAnimator', () => {
             it('should allow the animator to be rewound if true.', async () => {
                 const an = new TelemetryAnimator(frames);
                 an.seekable = true;
-                an.setTime(2);
+                await an.setTime(2);
                 expect(an.state).toEqual({ a: 2 });
 
-                let threwError = false;
+                await an.setTime(1);
+                expect(an.time).toEqual(1);
+                expect(an.state).toEqual({ a: 1 });
+            });
+
+            it('should stay at its time and state when rewound if false.', async () => {
+                const an = new TelemetryAnimator(frames);
+                await an.setTime(2);
                 an.seekable = false;
-                try {
-                    await an.setTime(1);
-                } catch {
-                    threwError = true;
-                }
-                expect(threwError).toEqual(true);
+
+                // resolves rather than rejects: JoinedTelemetryAnimator and LiveAnimator set
+                // children back to 0 without awaiting
+                await expect(an.setTime(1)).resolves.toBeUndefined();
+                expect(an.time).toEqual(2);
+                expect(an.state).toEqual({ a: 2 });
             });
 
             it('should trim the frames when moving forward.', () => {

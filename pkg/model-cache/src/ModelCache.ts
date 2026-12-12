@@ -12,6 +12,9 @@ function clone<T = null | undefined | Object3D | Promise<Object3D> | Object3D[] 
         return obj.clone(true);
     } else if (obj instanceof Texture) {
         return obj.clone();
+    } else if (ArrayBuffer.isView(obj) && !(obj instanceof DataView)) {
+        // typed arrays copy with their own type rather than becoming plain objects
+        return (obj as any).slice();
     } else if (typeof obj === "object") {
         target = {};
     } else {

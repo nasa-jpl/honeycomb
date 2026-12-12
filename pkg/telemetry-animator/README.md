@@ -429,7 +429,7 @@ data and may not be ready immediately especially when jumping ahead.
 ### frames<a name="TelemetryAnimator#frames"></a>
 
 ```js
-frames : Array<Frame> = null
+frames : Array<Frame> = []
 ```
 
 

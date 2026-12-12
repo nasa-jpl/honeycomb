@@ -40,13 +40,20 @@ class PDSLoader extends FetchArrayBufferLoader<PDSResult> {
         const headerString = readHeaderString(byteBuffer);
         const labels = parseLabels(headerString);
         const labelRecords = getFirstLabelInstance<number>(labels, 'LABEL_RECORDS', 1);
-        const recordBytes = getFirstLabelInstance<number>(labels, 'RECORD_BYTES');
         const recordType = getFirstLabelInstance(labels, 'RECORD_TYPE');
-        const labelSize = labelRecords * recordBytes;
 
         if (recordType !== 'FIXED_LENGTH') {
             throw new Error('PDSLoader: Non FIXED_LENGTH record types not supported');
         }
+
+        // Only needed to resolve record offsets, so a header without data pointers may omit it.
+        const getRecordBytes = () => {
+            const recordBytes = getFirstLabelInstance<number>(labels, 'RECORD_BYTES');
+            if (recordBytes === undefined) {
+                throw new Error('PDSLoader: RECORD_BYTES label required to locate records.');
+            }
+            return recordBytes;
+        };
 
         const products: VicarLabel[] = [];
         for (const { name, value } of labels) {
@@ -55,7 +62,7 @@ class PDSLoader extends FetchArrayBufferLoader<PDSResult> {
                 if (Array.isArray(value)) {
                     path = value[0] as (string | number);
                 } else if (typeof value === 'number') {
-                    path = value * recordBytes;
+                    path = value * getRecordBytes();
                 } else if (typeof value === 'string' && /<BYTES>/.test(value)) {
                     path = value.replace(/<BYTES>/, '');
                 } else {
@@ -87,7 +94,7 @@ class PDSLoader extends FetchArrayBufferLoader<PDSResult> {
                 const loader = new VicarLoaderBase();
                 const vicarBuffer = new Uint8Array(
                     byteBuffer.buffer,
-                    byteBuffer.byteOffset + labelSize,
+                    byteBuffer.byteOffset + labelRecords * getRecordBytes(),
                 );
                 result.product = loader.parse(vicarBuffer);
             } else {

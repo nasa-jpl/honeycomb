@@ -33,8 +33,8 @@ When an import changes, `node scripts/sync-deps.mjs` rewrites the dependency lis
 third-party ranges come from what is installed. To try unreleased packages in an app, run
 `node scripts/check-packs.mjs --out <dir>` and install the tarballs from `<dir>`.
 
-`yarn test` skips the suites listed in `jest.config.mjs` `KNOWN_FAILING`, which failed
-before the packages were set up for npm. `yarn test:all` runs them too.
+`yarn test` runs every suite in `pkg/` and `app/caspian`; `yarn test pkg/<dir>` runs one
+package.
 
 ## Cutting a release
 
@@ -43,7 +43,8 @@ before the packages were set up for npm. `yarn test:all` runs them too.
    prerelease) and publish it.
 3. `publish.yml` then:
    - sets `X.Y.Z` in every package and in every internal dependency, peer and devDependency
-     (`scripts/set-version.mjs`; not committed: `main` keeps `0.0.0`);
+     (`scripts/set-version.mjs`), committed inside the runner because lerna will not publish
+     from a modified tree; that commit is never pushed and `main` keeps `0.0.0`;
    - checks, builds, packs and tests as CI does;
    - publishes every package with `lerna publish from-package` to the `latest` dist-tag, or
      `next` for a prerelease, with npm provenance;

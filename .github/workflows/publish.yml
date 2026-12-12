@@ -45,27 +45,32 @@ jobs:
       contents: read
       id-token: write # npm trusted publishing and provenance
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
-      - uses: actions/setup-node@v4
+      # No dependency cache in the job that can publish: a poisoned cache entry would run
+      # with access to the OIDC token.
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: yarn
+          package-manager-cache: false
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm >= 11.5.1.
-      - run: npm install -g npm@11
       - run: yarn install --frozen-lockfile --ignore-scripts
-      - name: Set the release version in every package (not committed)
-        run: node scripts/set-version.mjs "${{ needs.version.outputs.version }}"
+      - name: Set the release version in every package (committed in the runner, never pushed)
+        # lerna publish refuses a working tree with uncommitted changes.
+        run: |
+          node scripts/set-version.mjs "${{ needs.version.outputs.version }}"
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q -a -m "Release ${{ needs.version.outputs.version }}"
       - run: node scripts/check-deps.mjs
       - run: yarn build
       - run: node scripts/check-packs.mjs
       - run: yarn test --ci
       - name: Publish to npm (${{ needs.version.outputs.dist-tag }})
         # lerna publishes in dependency order and skips versions already on npm, so a
-        # failed run can be re-run.
-        run: npx lerna publish from-package --yes --no-git-reset --dist-tag "${{ needs.version.outputs.dist-tag }}"
+        # failed run can be re-run. --git-head records the released commit, not the local
+        # version commit, in each package's registry metadata.
+        run: npx lerna publish from-package --yes --no-git-reset --git-head "$GITHUB_SHA" --dist-tag "${{ needs.version.outputs.dist-tag }}"
 
   grafana-plugin:
     needs: [version, npm]
@@ -73,10 +78,10 @@ jobs:
     permissions:
       contents: write # upload the plugin zip to the release
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: yarn

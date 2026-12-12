@@ -1,9 +1,9 @@
 import { OptimizedPlaneBufferGeometry } from '../src/geometry/OptimizedPlaneBufferGeometry';
-import { PlaneBufferGeometry } from 'three';
+import { PlaneGeometry } from 'three';
 
 describe('OptimizedPlaneBufferGeometry', () => {
     it('should have the same values as native PlaneBufferGeometry.', () => {
-        const native = new PlaneBufferGeometry(2, 3, 10, 11);
+        const native = new PlaneGeometry(2, 3, 10, 11);
         const optimized = new OptimizedPlaneBufferGeometry(2, 3, 10, 11);
 
         const nativePosAttr = native.getAttribute('position');

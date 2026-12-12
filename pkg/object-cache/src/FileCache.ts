@@ -28,28 +28,46 @@ class FileCache<K, V> {
     private _tmpHandle!: tmp.DirResult;
     private _dir!: string;
 
+    // Writes still in flight, so a key reads as present as soon as `set` is called (callers
+    // such as LiveAnimator do not await it), like the in-memory and IndexedDB caches.
+    private _pending: Map<K, Promise<void>> = new Map();
+
     constructor() {
-        this._resetDir();
+        this._newDir();
     }
 
-    private _resetDir() {
-        if (this._tmpHandle) {
-            this._tmpHandle.removeCallback();
-        }
-        this._tmpHandle = tmp.dirSync();
+    private _newDir() {
+        // unsafeCleanup: the directory holds cached entries, and a plain rmdir fails when it is not empty
+        this._tmpHandle = tmp.dirSync({ unsafeCleanup: true });
         this._dir = this._tmpHandle.name;
     }
 
     has(key: K): boolean {
         const p = path.join(this._dir, `${key}.json`);
-        return fsSync.existsSync(p);
+        return this._pending.has(key) || fsSync.existsSync(p);
     }
 
     async set(key: K, value: V) {
+        if (this.has(key)) {
+            throw new Error(`Cache already contains ${key}.`);
+        }
+
+        const write = this._write(this._dir, key, value);
+        this._pending.set(key, write);
+        try {
+            await write;
+        } finally {
+            if (this._pending.get(key) === write) {
+                this._pending.delete(key);
+            }
+        }
+    }
+
+    private async _write(dir: string, key: K, value: V) {
         const result = serialize(value);
         const json = result.data;
         const bin = result.bin;
-        const p = path.join(this._dir, `${key}.json`);
+        const p = path.join(dir, `${key}.json`);
 
         try {
             await fs.writeFile(p, json, { encoding: 'utf8', flag: 'wx' });
@@ -58,7 +76,7 @@ class FileCache<K, V> {
         }
 
         if (bin.length > 0) {
-            const binDir = path.join(this._dir, `${key}-bin`);
+            const binDir = path.join(dir, `${key}-bin`);
             await fs.mkdir(binDir);
             for (let i = 0, l = bin.length; i < l; i++) {
                 const binPath = path.join(binDir, `${i}.bin`);
@@ -69,6 +87,11 @@ class FileCache<K, V> {
     }
 
     private async getImpl(key: K): Promise<V> {
+        const pending = this._pending.get(key);
+        if (pending) {
+            await pending;
+        }
+
         // TODO: The JSON parse dominates here. Either find some way to make that faster or
         // make this async so it doesn't block user interaction.
         const p = path.join(this._dir, `${key}.json`);
@@ -100,19 +123,32 @@ class FileCache<K, V> {
     }
 
     async delete(key: K) {
-        const exists = this.has(key);
-        if (!exists) {
-            return;
+        // let an in-flight write land first so it cannot recreate the entry afterwards
+        const pending = this._pending.get(key);
+        if (pending) {
+            await pending.catch(() => {});
         }
 
         const p = path.join(this._dir, `${key}.json`);
+        if (!fsSync.existsSync(p)) {
+            return;
+        }
+
         const binPath = path.join(this._dir, `${key}-bin`);
         await fs.unlink(p);
-        rmDirRecursive(binPath);
+        await rmDirRecursive(binPath);
     }
 
     async clear() {
-        this._resetDir();
+        // Empty immediately by switching to a fresh directory; remove the old one once the
+        // writes still targeting it have settled.
+        const oldHandle = this._tmpHandle;
+        const pending = Array.from(this._pending.values());
+        this._pending.clear();
+        this._newDir();
+
+        await Promise.allSettled(pending);
+        oldHandle.removeCallback();
     }
 }
 

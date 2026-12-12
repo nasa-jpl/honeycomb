@@ -1,11 +1,14 @@
+/**
+ * @jest-environment node
+ */
 import { RosbagLoader, RosbagReader } from '../src/RosbagLoader.js';
 import path from 'path';
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 
-// JSDOM + Jest seems to not support using TextDecoder now required by rosbag (though it is
-// supported by Node / JSDOM) and node environment testing to remove JSDOM use doesn't support
-// the following dependenceis which are also needed...
+// Runs in the node environment because the jsdom environment has no TextDecoder, which
+// @foxglove/rosmsg-serialization needs at import. Node has no FileReader (used by rosbag's
+// BlobReader), so the Blob / File / FileReader globals come from a standalone JSDOM window.
 const { Blob, File, FileReader } = new JSDOM().window;
 global.Blob = Blob;
 global.File = File;

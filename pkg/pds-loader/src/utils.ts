@@ -138,33 +138,20 @@ function parseLabels(s: string) {
     return labels;
 }
 
-function getFirstLabelInstance<T extends string | number | VicarValue>(labels: VicarLabel[], path: string, defaultValue?: T): T {
+// Returns the value of the first label at the "."-separated path (descending through label
+// groups), or defaultValue (undefined if not given) when there is no such label.
+function getFirstLabelInstance<T extends VicarValue>(labels: VicarLabel[], path: string, defaultValue: T): T;
+function getFirstLabelInstance<T extends VicarValue>(labels: VicarLabel[], path: string): T | undefined;
+function getFirstLabelInstance<T extends VicarValue>(labels: VicarLabel[], path: string, defaultValue?: T): T | undefined {
     const tokens = path.split(/\./g);
     let currLabel = labels.find(l => l.name === tokens[0]);
-    if (currLabel === undefined) {
-        if (defaultValue === undefined) {
-            throw new Error(`PDS Label ${path} not found`);
-        }
-        return defaultValue;
+    for (let i = 1; i < tokens.length && currLabel !== undefined; i++) {
+        currLabel = currLabel.isLabelGroup
+            ? (currLabel.value as unknown as VicarLabel[]).find(l => l.name === tokens[i])
+            : undefined;
     }
 
-    for (let i = 1; i < tokens.length; i++) {
-        if (currLabel === undefined || !currLabel.isLabelGroup) {
-            if (defaultValue === undefined) {
-                throw new Error(`PDS Label ${path} not found`);
-            }
-            return defaultValue;
-        }
-
-        const value = currLabel.value as any as VicarLabel[];
-        currLabel = value.find(l => l.name === tokens[i]);
-    }
-
-    if (currLabel === undefined && defaultValue === undefined) {
-        throw new Error(`PDS Label ${path} not found`);
-    }
-
-    return (currLabel ? currLabel.value : defaultValue)! as T;
+    return currLabel !== undefined ? currLabel.value as T : defaultValue;
 }
 
 export { parseLabels, readHeaderString, getFirstLabelInstance };

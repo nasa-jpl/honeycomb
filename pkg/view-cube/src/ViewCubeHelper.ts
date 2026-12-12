@@ -1,14 +1,7 @@
 import * as THREE from 'three';
-import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
-
-// Asset URLs relative to this module; bundlers (webpack 5, Vite, esbuild) copy the files
-// and rewrite the URLs, so consumers need no file loader.
-const CubeModelUrl = new URL('./models/ViewCube_LowPoly_AdjustedUVmap.fbx', import.meta.url).href;
-const WireCubeUrl = new URL('./models/ViewCubeWireframe.fbx', import.meta.url).href;
-const HoverTextureUrl = new URL('./models/ViewCube_Textures_Hover_Grey70_2_2X-y-up.png', import.meta.url).href;
+import { AxesGizmo } from './AxesGizmo.js';
 
 /* eslint-disable */
-const AXES_LENGTH = 215;
 const tempVec = new THREE.Vector3();
 
 export enum OrientationLerpType {
@@ -25,17 +18,14 @@ export enum RollButtonType {
     ONLY_AT_TOP_OR_BOTTOM_FACES = 'only_at_top_or_bottom_faces' // show disabled when not at top/bottom faces
 }
 
-const VIEW_CUBE_CANVAS_WIDTH = 135;
-const VIEW_CUBE_CANVAS_HEIGHT = 135;
+const VIEW_CUBE_CANVAS_SIZE = 135;
 
-const VIEW_CUBE_CAMERA_DISTANCE_OFFSET = -500;
-
-function vec3to2(v: THREE.Vector3): THREE.Vector2 {
-    return new THREE.Vector2(v.x, v.y);
-}
+// Clicking the axis the camera already looks down (within this angle) flips the view to the
+// opposite side, like Blender, because that axis' bubble covers the bubble of its opposite.
+const ALIGNED_ANGLE = THREE.MathUtils.degToRad(5);
 
 /**
- * Class that renders a 3d cube for camera control manipulation.
+ * Class that renders the world axes, Blender style, for camera control manipulation.
  */
 export default class ViewCubeHelper {
     // Original design led by Christiahn Roman <christiahn.roman@jpl.nasa.gov>
@@ -75,9 +65,6 @@ export default class ViewCubeHelper {
      * @member {Canvas}
      */
     domElement: HTMLElement;
-    xDomElement: HTMLElement;
-    yDomElement!: HTMLElement;
-    zDomElement!: HTMLElement;
 
     // callbacks
     /**
@@ -178,7 +165,7 @@ export default class ViewCubeHelper {
     //this.tempSlerpDegreeThreshold = 90; // use 29.0 if you want to slerp between bevel edges
 
     // how long the lerp should last
-    lerpTime = 1000.0; // 1.0 seconds
+    lerpTime = 200.0; // 0.2 seconds
 
     // true if the user clicked on a face and subsequently only zoomed in/out or rolled the camera
     atFace = false;
@@ -188,9 +175,11 @@ export default class ViewCubeHelper {
 
     debug = false;
 
-    private _viewCubeRenderer: THREE.WebGLRenderer;
-    private viewCubeCamera: THREE.OrthographicCamera;
-    private viewCubeScene: THREE.Scene;
+    private gizmo: AxesGizmo;
+    private gizmoNeedsRender = true;
+    private axesQuaternion = new THREE.Quaternion();
+    private targetQuaternion = new THREE.Quaternion();
+    private animationFrame = 0;
 
     private lerpCameraUp: THREE.Vector3;
     private lerpCameraBackward: THREE.Vector3;
@@ -198,25 +187,15 @@ export default class ViewCubeHelper {
     lerpCenter: THREE.Vector3;
     private lerpQuaternion: THREE.Quaternion;
 
-    private viewCubeRaycaster: THREE.Raycaster;
-    private viewCubeMouse: THREE.Vector2;
-    private viewCubeMouseNDC: THREE.Vector2;
+    // set while lerping to the opposite side of the orbit center, see onClickFace()
+    private flipping = false;
+    private flipRotation = new THREE.Quaternion();
+    private flipStartOffset = new THREE.Vector3();
+    private flipCorrection = new THREE.Vector3();
 
-    private viewCubeRoot: THREE.Group;
-    private viewCubeMat!: THREE.MeshPhongMaterial;
-    private viewCube!: THREE.Mesh;
+    private viewCubeMouseDownPos?: THREE.Vector2;
 
-    private viewCubeMatVertexColors!: THREE.MeshBasicMaterial;
-    private defaultColor!: THREE.Color;
-    private viewCubeWireframe!: THREE.Object3D;
-    private viewCubeWireframeMat!: THREE.MeshPhongMaterial;
-    private viewCubeWireframeRoot!: THREE.Object3D;
-
-    private viewCubeNeedToCastRay: boolean;
-    private viewCubeIntersects: THREE.Intersection[] = [];
-    private lastFaceIntersect?: THREE.Face | null;
-
-    private viewCubeMouseDownPos!: THREE.Vector2;
+    // true if the last left click landed on an axis bubble
     hitFace!: boolean;
 
     private startLerpDistance: number = 0;
@@ -244,22 +223,13 @@ export default class ViewCubeHelper {
     private svgEnabledAndHoveredOver!: boolean;
     private svgMouseEnterWhileLerping!: boolean;
 
-    private axes!: THREE.AxesHelper;
-    private axesGroup!: THREE.Group;
-    private x!: THREE.Vector3;
-    private y!: THREE.Vector3;
-    private z!: THREE.Vector3;
-    private x2D!: THREE.Vector3;
-    private y2D!: THREE.Vector3;
-    private z2D!: THREE.Vector3;
-
     private svgMouseDownPos: THREE.Vector2 = new THREE.Vector2(0, 0);
     private readonly rollDisabledMsg = {
         [RollButtonType.ALWAYS_ON]: '',
         [RollButtonType.ALWAYS_OFF]: 'Disabled',
         [RollButtonType.SHOW_DISABLED]: 'Disabled',
-        [RollButtonType.ONLY_AT_FACES]: 'Click on Face to enable 90º roll button',
-        [RollButtonType.ONLY_AT_TOP_OR_BOTTOM_FACES]: 'Click on Top or Bottom face to enable 90º roll button',
+        [RollButtonType.ONLY_AT_FACES]: 'Click on an axis to enable 90º roll button',
+        [RollButtonType.ONLY_AT_TOP_OR_BOTTOM_FACES]: 'Click on the up or down axis to enable 90º roll button',
     };
 
     /**
@@ -274,26 +244,10 @@ export default class ViewCubeHelper {
         this.domElement = document.createElement('div');
         this.domElement.style.display = "inherit";
 
-        this._viewCubeRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        this._viewCubeRenderer.setSize(VIEW_CUBE_CANVAS_WIDTH, VIEW_CUBE_CANVAS_HEIGHT);
-        this._viewCubeRenderer.setClearColor(0x000000, 0);
-        this._viewCubeRenderer.setPixelRatio(window.devicePixelRatio);
-        this.domElement.appendChild(this._viewCubeRenderer.domElement);
-
-        this.viewCubeScene = new THREE.Scene();
-
-        // camera
-        this.viewCubeCamera = new THREE.OrthographicCamera(
-            -1.5 * VIEW_CUBE_CANVAS_WIDTH, 1.5 * VIEW_CUBE_CANVAS_WIDTH,
-            1.5 * VIEW_CUBE_CANVAS_HEIGHT, -1.5 * VIEW_CUBE_CANVAS_HEIGHT, 1, 2000
-        );
-
-        this.xDomElement = document.createElement('div');
-        this.setupAxes();
+        this.gizmo = new AxesGizmo(VIEW_CUBE_CANVAS_SIZE);
+        this.domElement.appendChild(this.gizmo.domElement);
 
         this.setupRollButton();
-
-        this.viewCubeScene.add(new THREE.AmbientLight(0xFFFFFF));
 
         // fields for render loop
         this.lerpCameraUp = new THREE.Vector3();
@@ -303,87 +257,32 @@ export default class ViewCubeHelper {
         this.lerpCenter = new THREE.Vector3();
         this.lerpQuaternion = new THREE.Quaternion();
 
-        // fields for mouse events
-        this.viewCubeRaycaster = new THREE.Raycaster();
-        this.viewCubeMouse = new THREE.Vector2();
-        this.viewCubeMouseNDC = new THREE.Vector2();
-
-        const loader = new FBXLoader();
-
-        const recursiveAssignMaterial = (mat: any, node: any) => {
-            if (node.geometry) node.material = mat;
-            node.children.forEach((child: any) => recursiveAssignMaterial(mat, child));
-        }
-
-        // TODO: maybe this cube could be procedurally generated at runtime?
-        this.viewCubeRoot = new THREE.Group();
-        this.viewCubeScene.add(this.viewCubeRoot);
-        loader.load(CubeModelUrl, model => {
-            this.viewCube = model.children[0] as THREE.Mesh;
-            this.viewCubeMat = new THREE.MeshPhongMaterial({ flatShading: true });
-            recursiveAssignMaterial(this.viewCubeMat, model);
-
-            // TODO: scale cube or texture to get nicer looking text?
-            const texture = new THREE.TextureLoader().load(HoverTextureUrl);
-
-            // https://github.com/mrdoob/three.js/blob/master/examples/webgl_geometry_colors.html
-            this.viewCubeMatVertexColors = new THREE.MeshBasicMaterial({
-                color: 0xffffff,
-                vertexColors: true,
-                map: texture
-            });
-            this.viewCube.material = this.viewCubeMatVertexColors;
-            const geometry = this.viewCube.geometry;
-            const count = geometry.attributes.position.count;
-            // TODO: the white text from the texture isn't fully white all the time...
-            this.defaultColor = new THREE.Color(0xA1ADB3); // this value multiplied by the texture color 0x494E50 gives the default color 0x2E3538 (from figma design)
-            geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
-            for (let i = 0; i < count; i++) {
-                (geometry.attributes.color as any).setXYZ(i, this.defaultColor.r, this.defaultColor.g, this.defaultColor.b);
-            }
-
-            this.viewCubeRoot.add(model);
-
-            this.setupMouseEvents();
-            this.setupRenderLoop();
-        });
-
-        // we use a separate wireframe model so that raycasts aren't able to hit the wireframe
-        loader.load(WireCubeUrl, model => {
-            this.viewCubeWireframe = model;
-            this.viewCubeWireframeMat = new THREE.MeshPhongMaterial({ flatShading: true, color: 0x66696B }); // per figma design
-            recursiveAssignMaterial(this.viewCubeWireframeMat, this.viewCubeWireframe);
-            this.viewCubeWireframeRoot = new THREE.Object3D();
-            this.viewCubeWireframeRoot.add(this.viewCubeWireframe);
-            this.viewCubeScene.add(this.viewCubeWireframeRoot);
-        });
-
-        this.viewCubeNeedToCastRay = false;
+        this.setupMouseEvents();
+        this.setupRenderLoop();
     }
 
     private setupMouseEvents() {
-        this._viewCubeRenderer.domElement.addEventListener('mousemove', e => {
-            this.viewCubeMouse.set(e.offsetX, e.offsetY);
-            this.viewCubeNeedToCastRay = true;
+        const canvas = this.gizmo.domElement;
+        const toCanvas = (e: MouseEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            return new THREE.Vector2(e.clientX - rect.left, e.clientY - rect.top);
+        };
+
+        canvas.addEventListener('mousemove', e => {
+            this.gizmo.pointer = toCanvas(e);
+            this.gizmoNeedsRender = true;
         });
 
-        this._viewCubeRenderer.domElement.addEventListener('mouseover', e => {
-            this.viewCubeMouse.set(e.offsetX, e.offsetY);
-            this.viewCubeNeedToCastRay = true;
+        canvas.addEventListener('mouseleave', () => {
+            this.gizmo.pointer = null;
+            this.gizmoNeedsRender = true;
         });
 
-        this._viewCubeRenderer.domElement.addEventListener('mouseout', e => {
-            if (this.lastFaceIntersect) this.colorFaces(this.defaultColor.getHex());
-            this.lastFaceIntersect = undefined;
-            this.viewCubeNeedToCastRay = false;
+        canvas.addEventListener('mousedown', e => {
+            this.viewCubeMouseDownPos = new THREE.Vector2(e.clientX, e.clientY);
         });
 
-        this._viewCubeRenderer.domElement.addEventListener('mousedown', e => {
-            this.viewCubeMouseDownPos = new THREE.Vector2(e.pageX, e.pageY);
-            this.viewCubeNeedToCastRay = false;
-        });
-
-        this._viewCubeRenderer.domElement.addEventListener('mouseup', e => {
+        canvas.addEventListener('mouseup', e => {
             this.hitFace = false;
             if (e.button !== 0) { // only allow left clicks
                 return;
@@ -391,23 +290,26 @@ export default class ViewCubeHelper {
 
             const moveTolerance = 0.0; // let users move a little bit...?
             const mouseMovedSinceDown = this.viewCubeMouseDownPos &&
-                (Math.abs(this.viewCubeMouseDownPos.x - e.pageX) > moveTolerance ||
-                    Math.abs(this.viewCubeMouseDownPos.y - e.pageY) > moveTolerance);
+                (Math.abs(this.viewCubeMouseDownPos.x - e.clientX) > moveTolerance ||
+                    Math.abs(this.viewCubeMouseDownPos.y - e.clientY) > moveTolerance);
 
             if (mouseMovedSinceDown) {
                 return;
             }
 
-            this.intersectViewCube();
-            const faceNormal = new THREE.Vector3();
-
-            if (this.viewCubeIntersects && this.viewCubeIntersects.length > 0) {
+            const { x, y } = toCanvas(e);
+            const bubble = this.gizmo.pick(x, y);
+            if (bubble) {
                 this.hitFace = true;
-                // if we've intersected a face, use the face's normal to determine the new camera position & orientation
-                faceNormal.copy(this.viewCubeIntersects[0]!.face!.normal);
-                faceNormal.transformDirection(this.viewCubeRoot.matrixWorld);
 
-                this.onClickFace(faceNormal);
+                // move the camera to look down the clicked axis
+                const direction = bubble.worldDirection.clone();
+                const cameraBackward = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 2);
+                if (cameraBackward.angleTo(direction) < ALIGNED_ANGLE) {
+                    direction.negate();
+                }
+
+                this.onClickFace(direction);
             }
         });
     }
@@ -546,6 +448,26 @@ export default class ViewCubeHelper {
         this.cameraEndBackward = new THREE.Vector3();
         this.cameraEndBackward.setFromMatrixColumn(endMatrix, 2);
 
+        // When moving to the opposite side of the orbit center, lerping the position would pass
+        // through the center and snap the view around halfway. Instead, orbit the camera rigidly
+        // by the rotation from the start to the end orientation (a half turn about the screen's
+        // vertical axis), which also spins the axes so the swap is visible.
+        this.flipping = cameraBackward.angleTo(faceNormal) > Math.PI - ALIGNED_ANGLE;
+        if (this.flipping) {
+            this.flipRotation
+                .copy(this.cameraEndQuaternion)
+                .multiply(this.cameraStartQuaternion.clone().invert());
+            this.flipStartOffset.copy(this.cameraStartPosition).sub(this.orbitCenter);
+
+            // whatever the rotation does not cover (e.g. a change in orbit distance) is lerped
+            this.flipCorrection
+                .copy(this.flipStartOffset)
+                .applyQuaternion(this.flipRotation)
+                .add(this.orbitCenter)
+                .negate()
+                .add(this.cameraEndPosition);
+        }
+
         //if (this.orientationLerpType === ViewCubeHelper.ORIENTATION_LERP_TYPE.LERP) {
         //this.cameraEndRight = new THREE.Vector3();
         //this.cameraEndRight.setFromMatrixColumn(endMatrix, 0);
@@ -568,36 +490,32 @@ export default class ViewCubeHelper {
     }
 
     private setupRenderLoop() {
-        const viewCubeCameraDirection = new THREE.Vector3();
         const lastCameraPosition = new THREE.Vector3();
-
         const lastCameraQuaternion = new THREE.Quaternion();
 
-        // TODO: try not to render every frame to save on performance
+        const renderedCameraQuaternion = new THREE.Quaternion();
+        let renderedPixelRatio = 0;
+
         const renderLoop = () => {
 
             // do lerping if necessary
             this.doLerp();
 
-            // set view cube camera based on main view camera
-            this.viewCubeCamera.rotation.copy(this.camera.rotation);
-            this.viewCubeCamera.position.copy(this.viewCubeScene.position);
-            this.viewCubeCamera.getWorldDirection(viewCubeCameraDirection);
-            this.viewCubeCamera.position.addScaledVector(viewCubeCameraDirection, VIEW_CUBE_CAMERA_DISTANCE_OFFSET);
-            this.viewCubeCamera.updateMatrixWorld(true);
-
-            //const tt = window.performance.now();
-            this._viewCubeRenderer.render(this.viewCubeScene, this.viewCubeCamera);
-            //console.log('rendered in', window.performance.now() - tt);
+            // redraw the axes only when the view, the pointer or the orientation changed
+            if (this.gizmoNeedsRender ||
+                !renderedCameraQuaternion.equals(this.camera.quaternion) ||
+                renderedPixelRatio !== window.devicePixelRatio) {
+                this.gizmo.render(this.camera.quaternion);
+                this.gizmoNeedsRender = false;
+                renderedCameraQuaternion.copy(this.camera.quaternion);
+                renderedPixelRatio = window.devicePixelRatio;
+            }
 
             const cameraPositionChanged = lastCameraPosition.distanceTo(this.camera.position) > 0.000001;
             const cameraRotationChanged = lastCameraQuaternion.angleTo(this.camera.quaternion) > 0.0001745329; // 0.01 degrees
             const cameraMoved = cameraPositionChanged || cameraRotationChanged;
 
             if (cameraMoved) {
-                // if the camera moved, we may need to update the visibility of the axis labels
-                this.updateAxesLabels();
-
                 // if the camera moved, we may need to disable the roll button
                 if (this.atFace && !this.finishedLerpOnThisFrame && !this.lerping) {
                     let noLongerAtFace = false;
@@ -634,33 +552,7 @@ export default class ViewCubeHelper {
             lastCameraPosition.copy(this.camera.position);
             lastCameraQuaternion.copy(this.camera.quaternion);
 
-            // update view cube colors if the mouse moved or a lerp finished.
-            // Note: this currently doesn't cover at least the following corner case:
-            // - during a lerp, the mouse won't update its highlights; arguably it's better not
-            //   to do this during the lerp for performance reasons since animating the camera
-            //   view in the first place is already a performance hit.
-            if (this.viewCubeNeedToCastRay || this.finishedLerpOnThisFrame) {
-                this.viewCubeNeedToCastRay = false;
-
-                this.intersectViewCube();
-
-                if (this.viewCubeIntersects.length > 0) {
-                    // if we're intersected a different face, reset the previous face's color
-                    if (this.lastFaceIntersect && this.lastFaceIntersect !== this.viewCubeIntersects[0].face) {
-                        this.colorFaces(this.defaultColor.getHex());
-                    }
-                    // color the newly intersected face
-                    this.lastFaceIntersect = this.viewCubeIntersects[0].face;
-                    this.colorFaces(0xffffff); // this value multiplied with the texture gives the full texture color 0x494E50 (from figma)
-                } else {
-                    // if no mouse intersecting the view cube, reset cube colors
-                    if (this.lastFaceIntersect) this.colorFaces(this.defaultColor.getHex());
-                    this.lastFaceIntersect = null;
-                }
-            }
-
-            // TODO: do we need to call cancelAnimationFrame at some point?
-            requestAnimationFrame(renderLoop);
+            this.animationFrame = requestAnimationFrame(renderLoop);
         };
         renderLoop();
     }
@@ -675,6 +567,21 @@ export default class ViewCubeHelper {
         if (this.cameraStartLerpTime !== undefined && t - this.cameraStartLerpTime < this.lerpTime) {
             let lerpFactor = (t - this.cameraStartLerpTime) / this.lerpTime;
             lerpFactor = lerpFactor * lerpFactor * (3 - 2 * lerpFactor); // smoothstep
+
+            if (this.flipping) {
+                // see onClickFace(): rotate the camera about the orbit center
+                this.lerpQuaternion.identity().slerp(this.flipRotation, lerpFactor);
+                this.camera.quaternion.copy(this.lerpQuaternion).multiply(this.cameraStartQuaternion);
+                this.camera.position
+                    .copy(this.flipStartOffset)
+                    .applyQuaternion(this.lerpQuaternion)
+                    .add(this.orbitCenter)
+                    .addScaledVector(this.flipCorrection, lerpFactor);
+                this.camera.updateMatrixWorld();
+
+                if (this.onLerping) this.onLerping(lerpFactor);
+                return;
+            }
 
             this.camera.position.lerpVectors(this.cameraStartPosition, this.cameraEndPosition, lerpFactor);
             // push camera to correct distance
@@ -812,6 +719,7 @@ export default class ViewCubeHelper {
             this.tempUseSlerp = false;
             this.tempDirectlyLerpPosition = false;
             this.tempLerpUp = false;
+            this.flipping = false;
 
             // Some camera controls (e.g., OrbitControls) maintain a certain up
             // vector, whereas others (e.g., TrackballControls) actually modify
@@ -869,62 +777,6 @@ export default class ViewCubeHelper {
 
             if (this.onLerpFinished) this.onLerpFinished();
         }
-    }
-
-    private setupAxes() {
-        this.xDomElement.innerText = 'X';
-        this.xDomElement.style.position = 'absolute';
-        this.xDomElement.style.color = '#FF0522';
-        this.xDomElement.style.textAlign = 'center';
-        this.xDomElement.style.fontFamily = "'Inter', 'Roboto', Arial, Helvetica, sans-serif";
-        this.xDomElement.style.fontWeight = 'bold';
-        this.xDomElement.style.fontStyle = 'normal';
-        this.xDomElement.style.fontSize = '9px';
-        this.xDomElement.style.pointerEvents = 'none';
-        this.xDomElement.style.userSelect = 'none';
-
-        this.yDomElement = this.xDomElement.cloneNode(true) as HTMLElement;
-        this.yDomElement.innerText = 'Y';
-        this.yDomElement.style.color = '#13FF00';
-
-        this.zDomElement = this.xDomElement.cloneNode(true) as HTMLElement;
-        this.zDomElement.innerText = 'Z';
-        this.zDomElement.style.color = '#005EFF';
-
-        this.domElement.appendChild(this.xDomElement);
-        this.domElement.appendChild(this.yDomElement);
-        this.domElement.appendChild(this.zDomElement);
-
-        this.axes = new THREE.AxesHelper(AXES_LENGTH);
-        this.axes.position.set(-115, -115, -115);
-
-        // set axes colors per figma design
-        // https://stackoverflow.com/questions/45825495/how-to-change-axeshelper-colors-in-three-js
-        const colors = this.axes.geometry.attributes.color as any;
-        colors.setXYZ(0, 1, 5.0 / 255.0, 34.0 / 255.0); // FF0522
-        colors.setXYZ(1, 1, 5.0 / 255.0, 34.0 / 255.0);
-        colors.setXYZ(2, 19.0 / 255.0, 1, 0); // 13FF00
-        colors.setXYZ(3, 19.0 / 255.0, 1, 0);
-        colors.setXYZ(4, 0, 94.0 / 255.0, 1); // 005EFF
-        colors.setXYZ(5, 0, 94.0 / 255.0, 1);
-
-        const axesGroup = new THREE.Group();
-        axesGroup.add(this.axes);
-        this.axesGroup = axesGroup;
-        this.viewCubeScene.add(axesGroup);
-
-        // these variables hold the 3D position of the X, Y, and Z axes labels
-        this.x = new THREE.Vector3();
-        this.y = new THREE.Vector3();
-        this.z = new THREE.Vector3();
-
-        // these variables hold the 2D position of the axes labels
-        this.x2D = new THREE.Vector3();
-        this.y2D = new THREE.Vector3();
-        this.z2D = new THREE.Vector3();
-
-        // force update the positions of the dom elements
-        this.setAxesOrientation(new THREE.Quaternion());
     }
 
     private setupRollButton() {
@@ -1085,6 +937,7 @@ export default class ViewCubeHelper {
             this.cameraEndQuaternion = new THREE.Quaternion();
             this.cameraEndQuaternion.setFromRotationMatrix(endMatrix);
 
+            this.flipping = false;
             this.onlyLerpingRoll = true;
             if (this.debug) console.log('Starting lerp from svg click using this.orientationLerpType === ' + this.orientationLerpType);
 
@@ -1181,148 +1034,6 @@ export default class ViewCubeHelper {
         }
     }
 
-    // raycasts the view cube
-    private intersectViewCube() {
-        this.viewCubeMouseNDC.set(
-            (this.viewCubeMouse.x / this._viewCubeRenderer.domElement.clientWidth) * 2 - 1,
-            -(this.viewCubeMouse.y / this._viewCubeRenderer.domElement.clientHeight) * 2 + 1
-        );
-        this.viewCubeRaycaster.setFromCamera(this.viewCubeMouseNDC, this.viewCubeCamera);
-        this.viewCube.updateMatrixWorld();
-        this.viewCubeIntersects = this.viewCubeRaycaster.intersectObject(this.viewCubeRoot, true);
-    }
-
-    // updates the view cube axes labels appropriately per design
-    private updateAxesLabels() {
-        this.x2D.copy(this.x);
-        this.x2D.project(this.viewCubeCamera);
-        this.x2D.z = 0;
-
-        this.y2D.copy(this.y);
-        this.y2D.project(this.viewCubeCamera);
-        this.y2D.z = 0;
-
-        this.z2D.copy(this.z);
-        this.z2D.project(this.viewCubeCamera);
-        this.z2D.z = 0;
-
-        // first check if we should just hide certain labels based on if they're overlapping in 2D.
-        // if so, hide the label that's further away from the camera.
-        const xDist = this.x.distanceTo(this.viewCubeCamera.position);
-        const yDist = this.y.distanceTo(this.viewCubeCamera.position);
-        const zDist = this.z.distanceTo(this.viewCubeCamera.position);
-        const overlapThreshold = 2 * 10.0 / VIEW_CUBE_CANVAS_WIDTH; // in NDC, set empirically after trial and error
-        let hideX = false;
-        let hideY = false;
-        let hideZ = false;
-        if (this.x2D.distanceTo(this.y2D) < overlapThreshold) {
-            if (xDist < yDist) hideY = true;
-            else hideX = true;
-        } else if (this.x2D.distanceTo(this.z2D) < overlapThreshold) {
-            if (xDist < zDist) hideZ = true;
-            else hideX = true;
-        } else if (this.y2D.distanceTo(this.z2D) < overlapThreshold) {
-            if (yDist < zDist) hideZ = true;
-            else hideY = true;
-        }
-
-        // helper function to show a axis label and place it appropriately
-        const ShowLabel = (element: HTMLElement, pixel2D: THREE.Vector2) => {
-            element.style.display = "block";
-            pixel2D.x = ((pixel2D.x * VIEW_CUBE_CANVAS_WIDTH) + VIEW_CUBE_CANVAS_WIDTH) / 2.0;
-            pixel2D.y = ((-pixel2D.y * VIEW_CUBE_CANVAS_HEIGHT) + VIEW_CUBE_CANVAS_HEIGHT) / 2.0;
-            // TODO: cache getBoundingClientRect() if possible
-            const xBounds = element.getBoundingClientRect();
-            element.style.left = `${pixel2D.x - 0.5 * xBounds.width}px`;
-            element.style.top = `${pixel2D.y - 0.5 * xBounds.height}px`;
-        };
-
-        if (hideX) {
-            this.xDomElement.style.display = "none";
-        } else {
-            this.viewCubeRaycaster.setFromCamera(vec3to2(this.x2D), this.viewCubeCamera);
-            const labelIntersects = this.viewCubeRaycaster.intersectObject(this.viewCube, true);
-            if (labelIntersects.length > 0 && labelIntersects[0].distance < xDist) {
-                this.xDomElement.style.display = "none";
-            } else {
-                ShowLabel(this.xDomElement, vec3to2(this.x2D));
-            }
-        }
-
-        if (hideY) {
-            this.yDomElement.style.display = "none";
-        } else {
-            this.viewCubeRaycaster.setFromCamera(vec3to2(this.y2D), this.viewCubeCamera);
-            const labelIntersects = this.viewCubeRaycaster.intersectObject(this.viewCube, true);
-            if (labelIntersects.length > 0 && labelIntersects[0].distance < yDist) {
-                this.yDomElement.style.display = "none";
-            } else {
-                ShowLabel(this.yDomElement, vec3to2(this.y2D));
-            }
-        }
-
-        if (hideZ) {
-            this.zDomElement.style.display = "none";
-        } else {
-            this.viewCubeRaycaster.setFromCamera(vec3to2(this.z2D), this.viewCubeCamera);
-            const labelIntersects = this.viewCubeRaycaster.intersectObject(this.viewCube, true);
-            if (labelIntersects.length > 0 && labelIntersects[0].distance < zDist) {
-                this.zDomElement.style.display = "none";
-            } else {
-                ShowLabel(this.zDomElement, vec3to2(this.z2D));
-            }
-        }
-    }
-
-    // colors the last intersected view cube's face a specified hex color
-    private colorFaces(hexColor: number) {
-        const colors = (this.viewCube as any).geometry.attributes.color;
-        this.colorFace(this.lastFaceIntersect!.a, this.lastFaceIntersect!.b, this.lastFaceIntersect!.c, hexColor, colors);
-
-        // hack: check "previous" and "next" faces in buffer attributes for the other triangle
-        // that composes a face of the view cube (three.js doesn't support quad faces, only triangles).
-        const prevIndex = this.lastFaceIntersect!.a - 3;
-        const nextIndex = this.lastFaceIntersect!.a + 3;
-        if (this.faceNormalsSame(prevIndex, this.lastFaceIntersect!.a))
-            this.colorFace(prevIndex, prevIndex + 1, prevIndex + 2, hexColor, colors);
-        else if (this.faceNormalsSame(nextIndex, this.lastFaceIntersect!.a))
-            this.colorFace(nextIndex, nextIndex + 1, nextIndex + 2, hexColor, colors);
-
-        colors.needsUpdate = true;
-    }
-
-    // sets the color for a face in mesh buffer attribute
-    private colorFace(a: number, b: number, c: number, hexColor: number, colors: any) {
-        const red = ((hexColor & 0xff0000) >> 16) / 255.0;
-        const green = ((hexColor & 0x00ff00) >> 8) / 255.0;
-        const blue = ((hexColor & 0x0000ff)) / 255.0;
-        colors.array[a * 3 + 0] = red;
-        colors.array[a * 3 + 1] = green;
-        colors.array[a * 3 + 2] = blue;
-        colors.array[b * 3 + 0] = red;
-        colors.array[b * 3 + 1] = green;
-        colors.array[b * 3 + 2] = blue;
-        colors.array[c * 3 + 0] = red;
-        colors.array[c * 3 + 1] = green;
-        colors.array[c * 3 + 2] = blue;
-    }
-
-    // returns true if the two specified triangles in the view cube have equal triplets of normals
-    // (3 vertices, each with 3 XYZ components = 9 total values).
-    // otherwise, returns false
-    private faceNormalsSame(index1: number, index2: number) {
-        const normals = (this.viewCube as any).geometry.attributes.normal;
-        index1 *= 3;
-        index2 *= 3;
-        if (index1 < 0 || index2 < 0 || index1 + 9 > normals.array.length || index2 + 9 > normals.array.length)
-            return false;
-        for (let i = 0; i < 9; i++) {
-            if (normals.array[index1 + i] !== normals.array[index2 + i])
-                return false;
-        }
-        return true;
-    }
-
     private cameraRollExists() {
         // camera roll exists if we cannot rotate around the current "right" axis/direction to align
         // the current "up" direction with the global "up" direction.
@@ -1365,64 +1076,52 @@ export default class ViewCubeHelper {
     }
 
     /**
-     * Set the axes orientation relative to the cube. This affects how the RGB
-     * lines representing the XYZ axes are rotated.
-     * @param {(Quaternion)} quat
+     * Set the orientation of the displayed XYZ axes relative to the world, e.g. the
+     * orientation of a scene group whose frame the axes should show.
+     * @param {(Quaternion|Euler)} quatOrEuler
      */
-    setAxesOrientation(quat: THREE.Quaternion) {
-        this.axesGroup.quaternion.copy(quat);
-
-        const tempPos = this.axes.position.clone().applyQuaternion(quat);
-        const labelAxesOffset = 35;
-        this.x
-            .set(AXES_LENGTH + labelAxesOffset, 0, 0)
-            .applyQuaternion(quat)
-            .add(tempPos);
-
-        this.y
-            .set(0, AXES_LENGTH + labelAxesOffset, 0)
-            .applyQuaternion(quat)
-            .add(tempPos);
-
-        this.z
-            .set(0, 0, AXES_LENGTH + labelAxesOffset)
-            .applyQuaternion(quat)
-            .add(tempPos);
-
+    setAxesOrientation(quatOrEuler: THREE.Quaternion | THREE.Euler) {
+        if (quatOrEuler instanceof THREE.Quaternion) {
+            this.axesQuaternion.copy(quatOrEuler);
+        } else {
+            this.axesQuaternion.setFromEuler(quatOrEuler);
+        }
+        this.updateGizmoOrientation();
     }
 
     /**
-     * Set the face orientation so top, bottom, left, right, etc are aligned to the
-     * notional directions of the scene.
+     * No longer has an effect: the faces of the old cube were replaced by the axes, which are
+     * oriented with `setAxesOrientation` and `setTargetOrientation`.
+     * @deprecated
      * @param {(Quaternion|Euler)} quatOrEuler
      */
-    setFaceOrientation(quatOrEuler: THREE.Quaternion | THREE.Euler) {
-        if (quatOrEuler instanceof THREE.Quaternion) {
-            this.viewCubeRoot.quaternion.copy(quatOrEuler);
-        } else {
-            this.viewCubeRoot.rotation.copy(quatOrEuler);
-        }
-    }
+    setFaceOrientation(quatOrEuler: THREE.Quaternion | THREE.Euler) {}
 
     /**
      * Sets the scene orientation to match a scene target that is not necessarily world
-     * axis aligned.
+     * axis aligned. Applied on top of `setAxesOrientation`.
      * @param {(Quaternion|Euler)} quatOrEuler
      * @return {void}
      */
     setTargetOrientation(quatOrEuler: THREE.Quaternion | THREE.Euler): void {
         if (quatOrEuler instanceof THREE.Quaternion) {
-            this.viewCubeScene.quaternion.copy(quatOrEuler);
+            this.targetQuaternion.copy(quatOrEuler);
         } else {
-            this.viewCubeScene.rotation.copy(quatOrEuler);
+            this.targetQuaternion.setFromEuler(quatOrEuler);
         }
+        this.updateGizmoOrientation();
+    }
+
+    private updateGizmoOrientation() {
+        this.gizmo.orientation.multiplyQuaternions(this.targetQuaternion, this.axesQuaternion);
+        this.gizmoNeedsRender = true;
     }
 
     /**
-     * Disposes of the renderer used for the ViewCube.
+     * Stops rendering the axes.
      * @returns {void}
      */
     dispose(): void {
-        this._viewCubeRenderer.dispose();
+        cancelAnimationFrame(this.animationFrame);
     }
 }

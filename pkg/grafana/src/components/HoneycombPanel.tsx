@@ -210,13 +210,19 @@ const HoneycombInner: React.FC<HoneycombInnerProps> = ({
 
 export type Props = PanelProps<HoneycombPanelOptions>;
 
-export interface HoneycombPanelProps extends Props {
+/**
+ * The panel's props. `T` may extend HoneycombPanelOptions with a plugin's own options; the
+ * panel reads and writes only the Honeycomb part and keeps the rest on change.
+ */
+export interface HoneycombPanelProps<T extends HoneycombPanelOptions = HoneycombPanelOptions> extends PanelProps<T> {
     /** The annotation types and extension hooks; share it with `addHoneycombOptions`. */
     config: HoneycombConfig;
 }
 
 /** Honeycomb's 3D scene as a Grafana panel body: viewer, scene, playback bar and widgets. */
-export const HoneycombPanel: React.FC<HoneycombPanelProps> = ({ config, ...props }) => {
+export function HoneycombPanel<T extends HoneycombPanelOptions = HoneycombPanelOptions>({ config, ...rest }: HoneycombPanelProps<T>) {
+    // The inner components spread `options` on change, so a plugin's extra options survive.
+    const props = rest as unknown as Props;
     const { width, height, options: { scene } } = props;
     const [containerRef, setContainerRef] = useState<Element | null>(null);
 
@@ -245,4 +251,4 @@ export const HoneycombPanel: React.FC<HoneycombPanelProps> = ({ config, ...props
             </HoneycombConfigContext.Provider>
         </div>
     );
-};
+}

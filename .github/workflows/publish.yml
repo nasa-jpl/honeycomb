@@ -57,7 +57,7 @@ jobs:
       - run: npm install -g npm@11
       - run: yarn install --frozen-lockfile --ignore-scripts
       - name: Set the release version in every package (not committed)
-        run: npx lerna version "${{ needs.version.outputs.version }}" --exact --force-publish --no-git-tag-version --no-push --yes
+        run: node scripts/set-version.mjs "${{ needs.version.outputs.version }}"
       - run: node scripts/check-deps.mjs
       - run: yarn build
       - run: node scripts/check-packs.mjs
@@ -81,8 +81,7 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --frozen-lockfile --ignore-scripts
-      - run: npx lerna version "${{ needs.version.outputs.version }}" --exact --force-publish --no-git-tag-version --no-push --yes
-      - run: npm pkg set version="${{ needs.version.outputs.version }}" --prefix app/grafana
+      - run: node scripts/set-version.mjs "${{ needs.version.outputs.version }}"
       - run: yarn build
       - name: Build and package jpl-honeycomb-panel
         working-directory: app/grafana

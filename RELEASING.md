@@ -42,7 +42,8 @@ before the packages were set up for npm. `yarn test:all` runs them too.
 2. Draft a GitHub release with a new tag `vX.Y.Z` on `main` (or `vX.Y.Z-rc.N` for a
    prerelease) and publish it.
 3. `publish.yml` then:
-   - sets `X.Y.Z` in every package (not committed: `main` keeps `0.0.0`);
+   - sets `X.Y.Z` in every package and in every internal dependency, peer and devDependency
+     (`scripts/set-version.mjs`; not committed: `main` keeps `0.0.0`);
    - checks, builds, packs and tests as CI does;
    - publishes every package with `lerna publish from-package` to the `latest` dist-tag, or
      `next` for a prerelease, with npm provenance;

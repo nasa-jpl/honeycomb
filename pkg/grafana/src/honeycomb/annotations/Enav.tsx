@@ -227,7 +227,7 @@ export class EnavCostmap extends DataTexture {
     }
 }
 
-const widgetBuilder = (new PanelOptionsEditorBuilder<EnavOptions>())
+const buildWidget = (builder: PanelOptionsEditorBuilder<EnavOptions>) => builder
     .addBooleanSwitch({
         path: 'costGrid',
         name: 'Cost Grid',
@@ -847,7 +847,7 @@ export const enavRegistration = new AnnotationRegistryItem({
     type: "enav",
     name: "M20 ENav",
     description: "Mars 2020 Costmap & Heightmap visualization",
-    widget: widgetFromBuilder(widgetBuilder),
+    widget: widgetFromBuilder(buildWidget),
 
     schema: {
         dataModel: AnnotationSchemaDataModel.structured,

@@ -109,7 +109,7 @@ function getGeometry(geom: MarkerGeometry): BufferGeometry {
 }
 
 
-const widgetBuilder = (new PanelOptionsEditorBuilder<MarkerOptions>())
+const buildWidget = (builder: PanelOptionsEditorBuilder<MarkerOptions>) => builder
     .addColorPicker({
         path: 'color',
         name: 'Color',
@@ -211,7 +211,7 @@ export const markerRegistration = new AnnotationRegistryItem({
     type: "marker",
     name: "Marker",
     description: "Basic scalable geometry",
-    widget: widgetFromBuilder(widgetBuilder),
+    widget: widgetFromBuilder(buildWidget),
 
     schema: {
         dataModel: AnnotationSchemaDataModel.channelized,

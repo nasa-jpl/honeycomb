@@ -48,7 +48,6 @@
     "three": ">=0.169.0 <0.170.0"
   },
   "devDependencies": {
-    "@types/lodash.mergewith": "^4.6.7",
     "three": "0.169.0"
   },
   "publishConfig": {

@@ -9,13 +9,17 @@ import { CancellationToken, CancellationTokenSource } from '@gov.nasa.jpl.honeyc
 // which may mean the returned promise should include a "cancel" function that will stop
 // and reject the promise.
 export class BufferChunk<T extends StateBase> {
-    frames?: Frame<T>[];
+    /**
+     * The loaded frames: undefined while loading, null when `getFrames` reported that there is
+     * no data at this time (past the end of the data).
+     */
+    frames?: Frame<T>[] | null;
     length: number;
     needsUpdate: boolean;
 
-    promise?: CancellablePromise<Frame<T>[]>;
+    promise?: CancellablePromise<Frame<T>[] | null | undefined>;
 
-    constructor(readonly time: number, chunkSize: number, promise: CancellablePromise<Frame<T>[]>) {
+    constructor(readonly time: number, chunkSize: number, promise: CancellablePromise<Frame<T>[] | null | undefined>) {
         if (time % chunkSize !== 0) {
             throw new Error(`Time must be a function of chunk size ${chunkSize}`);
         }
@@ -24,7 +28,7 @@ export class BufferChunk<T extends StateBase> {
         this.needsUpdate = false;
         this.promise = promise;
         this.promise.then(frames => {
-            this.frames = frames;
+            this.frames = frames ?? null;
             this.promise = undefined;
         });
     }
@@ -54,7 +58,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
      * frame data cannot be loaded at once.
      * @class BufferedAnimator
      */
-    return class extends base {
+    return class BufferedAnimatorMixin extends base {
 
         isBufferedAnimator: boolean = true;
 
@@ -100,13 +104,14 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
 
         /**
          * The function used to read new frame data. Must return a promise that
-         * resolves with all frames within the provided time range.
+         * resolves with all frames within the provided time range, or with null
+         * (or undefined) when there is no data at or after `time`.
          * @param time Starting time to get frame for
          * @param length Length of time to request frame chunks on
          * @param token Cancellation token to stop the request early
          */
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        getFrames(time: number, length: number, token: CancellationToken): PromiseLike<Frame<T>[]> {
+        getFrames(time: number, length: number, token: CancellationToken): PromiseLike<Frame<T>[] | null | undefined> {
             throw new Error('getFrames() not implemented: ');
         }
 
@@ -154,7 +159,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
          * @param time Starting time to get frame for
          * @param length Length of time to request frame chunks on
          */
-        /** @internal */ _getFrames(time: number, length: number): CancellablePromise<Frame<T>[]> {
+        /** @internal */ _getFrames(time: number, length: number): CancellablePromise<Frame<T>[] | null | undefined> {
             const source = new CancellationTokenSource();
             const promise = this.getFrames(time, length, source.token);
             return {
@@ -304,7 +309,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
                     return;
                 }
 
-                if (frames === null) break;
+                if (frames == null) break;
 
                 for (const frame of frames) {
                     const time = frame.time;
@@ -341,7 +346,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
             chunkLoop: for (let i = this._currChunk; i >= 0; i--) {
                 const chunk = chunks[i];
                 const frames = chunk.frames;
-                if (frames === undefined) {
+                if (!frames) {
                     break;
                 }
 
@@ -374,8 +379,9 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
                 return;
             }
 
-            // return because we're not fully initialized, yet
-            if (this.buffer === undefined || !this.getFrames) return;
+            // return because we're not fully initialized, yet: no getFrames has been assigned or
+            // overridden (the default one throws)
+            if (this.buffer === undefined || this.getFrames === BufferedAnimatorMixin.prototype.getFrames) return;
 
             this.time += delta;
             if (this._actualTime === -1) {
@@ -430,7 +436,8 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
                     return;
                 }
 
-                if (chunk.frames === undefined) {
+                // not loaded, or past the end of the data
+                if (!chunk.frames) {
                     break;
                 }
 
@@ -495,7 +502,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
             // longer needed.
             time = Math.min(this._knownEndTime, time);
 
-            const frames = this.bufferedFrames;
+            let frames = this.bufferedFrames;
 
             // Sometimes the cleanup of this.frames prior to calling _fetchChunksUpTo()
             // doesn't actually do a good job of cleaning up, particularly when the actual
@@ -511,7 +518,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
                         chunk.promise.cancel();
                     }
                 });
-                this.bufferedFrames = [];
+                this.bufferedFrames = frames = [];
             }
 
             const startIndex = frames.length === 0 ? 0 : this._timeToChunkIndex(frames[0].time);
@@ -537,7 +544,8 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
 
                             this._startTime = Math.min(startTime, this._startTime);
                             this._endTime = Math.max(endTime, this._endTime);
-                        } else if (frames === undefined) {
+                        } else if (frames == null) {
+                            // null or undefined: no data at this time, the data ends before this chunk
                             if (this._endTime === -Infinity) {
                                 this._knownEndTime = Math.min(
                                     time,

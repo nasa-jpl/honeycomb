@@ -1,4 +1,4 @@
-import { resolvePath } from '../src/Loaders';
+import { resolvePath } from '../src/config';
 
 describe('resolvePath', () => {
     it('should resolve URLS with protocol correctly.', () => {

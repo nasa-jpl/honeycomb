@@ -359,4 +359,4 @@ function load(_path, fetchOptions = { credentials: 'same-origin' }, lineage = []
         });
 }
 
-export { load, clean, applyConfigToViewer, mergeConfig as merge, CONFIG_LINEAGE };
+export { load, clean, applyConfigToViewer, mergeConfig as merge, resolvePath, CONFIG_LINEAGE };

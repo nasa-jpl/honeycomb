@@ -2,7 +2,8 @@
 // Sets one release version across pkg/*: every package's `version` and every reference to
 // another Honeycomb package in dependencies, peerDependencies (including optional ones,
 // which `lerna version` leaves alone) and devDependencies; also lerna.json and
-// app/grafana. Used by publish.yml; the result is never committed.
+// app/grafana. Used by publish.yml, which commits the result in the runner (lerna will not
+// publish from a modified tree) but never pushes it.
 //
 // Usage: node scripts/set-version.mjs <version>
 

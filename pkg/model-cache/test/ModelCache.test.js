@@ -113,12 +113,12 @@ describe('ModelCache', () => {
         expect(cache.has('a')).toBeFalsy();
         expect(cache.isPending('a')).toBeFalsy();
         expect('a' in cache.cache).toBeFalsy();
-        expect(cache.getClone('a')).toEqual(null);
+        expect(() => cache.getClone('a')).toThrow('Object with hash a not in ModelCache');
 
         expect(cache.has('pr')).toBeFalsy();
         expect(cache.isPending('pr')).toBeFalsy();
         expect('pr' in cache.cache).toBeFalsy();
-        expect(cache.getClone('pr')).toEqual(null);
+        expect(() => cache.getClone('pr')).toThrow('Object with hash pr not in ModelCache');
     });
 
     it('should remove any models that fail to load.', async () => {

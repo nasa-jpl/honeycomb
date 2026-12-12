@@ -1,23 +1,9 @@
+/**
+ * @jest-environment node
+ */
+// FileCache is the Node entry point's ObjectCache (fs, tmp), so these run under Node, not jsdom.
 import { FileCache } from '../src/FileCache';
 import { IndexedDBCache } from '../src/IndexedDBCache';
-// import setGlobalVars from 'indexeddbshim/dist/indexeddbshim-node';
-
-// stub to afford the beforeunload callback registration
-global.window = {
-    addEventListener: () => {},
-};
-setGlobalVars(undefined, {
-    checkOrigin: false,
-    memoryDatabase: ':memory:',
-});
-
-// IDBTransaction.commit API not supported in the shim so just stub it here on
-// the Object prototype (cannot modify internal shim prototypes).
-// https://github.com/indexeddbshim/IndexedDBShim/issues/335
-Object.defineProperty(Object.prototype, 'commit', {
-    enumerable: false,
-    value: () => {},
-});
 
 describe('FileCache', () => runSuite(FileCache));
 

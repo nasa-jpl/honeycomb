@@ -1,4 +1,4 @@
-import { ObjectCache } from '@gov.nasa.jpl.honeycomb/object-cache/src/browser';
+import { ObjectCache } from '@gov.nasa.jpl.honeycomb/object-cache';
 import { TelemetryAnimator } from '../src/TelemetryAnimator';
 import { KeyframeAnimatorMixin } from '../src/KeyframeAnimatorMixin';
 
@@ -59,9 +59,9 @@ describe('KeyframeAnimator', () => {
         expect(an._resolveToKeyframeTime(5001)).toEqual(5000);
         expect(an._resolveToKeyframeTime(11001)).toEqual(10000);
 
-        expect(an._resolveToNextKeyframeTime(100)).toEqual(5000);
-        expect(an._resolveToNextKeyframeTime(5001)).toEqual(10000);
-        expect(an._resolveToNextKeyframeTime(11001)).toEqual(15000);
+        expect(an.resolveToNextKeyframeTime(100)).toEqual(5000);
+        expect(an.resolveToNextKeyframeTime(5001)).toEqual(10000);
+        expect(an.resolveToNextKeyframeTime(11001)).toEqual(15000);
 
         expect(Array.from(an.keyframes._keys())).toEqual([5000, 10000]);
         expect(Array.from(an.keyframes._values())).toEqual([

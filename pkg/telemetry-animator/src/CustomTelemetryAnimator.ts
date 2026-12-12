@@ -31,16 +31,46 @@ class CustomTelemetryAnimator<T extends StateBase> extends NestedTelemetryAnimat
     options: CustomTelemetryAnimatorOptions<T>;
 
     /**
-     * Options object can take a value for {@link #CustomTelemetryAnimator#interpolateMap interpolateMap} and {@link #CustomTelemetryAnimator#mergeMap}.
+     * Functions that interpolate the state field of the same name. A nested object applies to
+     * the nested fields.
      */
-    constructor(frames?: Frame<T>[]) {
-        super(frames);
-        this.reset();
-        this.options = {};
-        this.isCustomTelemetryAnimator = true;
+    get interpolateMap() {
+        return this.options?.interpolateMap;
     }
 
-    interpolateState<S extends T | T[keyof T]>(currState: S, nextState: S, ratio: number, target: S, interpolateMap = this.options.interpolateMap) {
+    set interpolateMap(interpolateMap) {
+        this.options.interpolateMap = interpolateMap;
+    }
+
+    /**
+     * Functions that merge the state field of the same name. A nested object applies to the
+     * nested fields.
+     */
+    get mergeMap() {
+        return this.options?.mergeMap;
+    }
+
+    set mergeMap(mergeMap) {
+        this.options.mergeMap = mergeMap;
+    }
+
+    /**
+     * Options object can take a value for {@link #CustomTelemetryAnimator#interpolateMap interpolateMap} and {@link #CustomTelemetryAnimator#mergeMap}.
+     */
+    constructor(frames?: Frame<T>[], options: CustomTelemetryAnimatorOptions<T> = {}) {
+        super(frames);
+        this.isCustomTelemetryAnimator = true;
+        this.options = {
+            interpolateMap: options.interpolateMap ?? ({} as CustomTelemetryAnimatorOptions<T>['interpolateMap']),
+            mergeMap: options.mergeMap ?? {},
+        };
+
+        // The super constructor already rolled up the frames, before the maps were set (merging
+        // and interpolating with the defaults): roll them up again with the maps.
+        this.reset();
+    }
+
+    interpolateState<S extends T | T[keyof T]>(currState: S, nextState: S, ratio: number, target: S, interpolateMap = this.options?.interpolateMap) {
         if (typeof currState === 'object') {
             for (const name in currState) {
                 const func = interpolateMap && interpolateMap[name];
@@ -51,7 +81,7 @@ class CustomTelemetryAnimator<T extends StateBase> extends NestedTelemetryAnimat
                             nextState[name],
                             ratio,
                             target[name],
-                            super.interpolateState,
+                            (curr, next, r, t) => super.interpolateState(curr, next, r, t),
                         );
                     } else {
                         target[name] = super.interpolateState(
@@ -77,7 +107,7 @@ class CustomTelemetryAnimator<T extends StateBase> extends NestedTelemetryAnimat
         }
     }
 
-    mergeState<S extends T | T[keyof T]>(from: S, to: S, mergeMap = this.options.mergeMap) {
+    mergeState<S extends T | T[keyof T]>(from: S, to: S, mergeMap = this.options?.mergeMap) {
         if (typeof from === 'object') {
             for (const name in from) {
                 if (!to[name]) {
@@ -93,7 +123,7 @@ class CustomTelemetryAnimator<T extends StateBase> extends NestedTelemetryAnimat
                 const func = mergeMap && mergeMap[name];
                 if (func) {
                     if (typeof func === 'function') {
-                        to[name] = func(from[name], to[name], super.mergeState);
+                        to[name] = func(from[name], to[name], (f, t) => super.mergeState(f, t));
                     } else {
                         to[name] = this.mergeState(from[name], to[name], func);
                     }

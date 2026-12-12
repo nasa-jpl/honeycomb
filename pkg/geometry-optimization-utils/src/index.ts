@@ -1,4 +1,4 @@
-import { optimizeGeometry } from './geometryOptimizers';
-import { toNormalizedByteArray, toFloatArray } from './arrayConverters';
+import { optimizeGeometry } from './geometryOptimizers.js';
+import { toNormalizedByteArray, toFloatArray } from './arrayConverters.js';
 
 export { optimizeGeometry, toNormalizedByteArray, toFloatArray };

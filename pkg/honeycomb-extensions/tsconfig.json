@@ -1,0 +1,70 @@
+{
+    "extends": "../../tsconfig.build.json",
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "tsBuildInfoFile": "dist/.tsbuildinfo"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/**/*.test.*"
+    ],
+    "references": [
+        {
+            "path": "../cahvore-utilities"
+        },
+        {
+            "path": "../camera-loader"
+        },
+        {
+            "path": "../common"
+        },
+        {
+            "path": "../honeycomb"
+        },
+        {
+            "path": "../frame-transformer"
+        },
+        {
+            "path": "../mixin-shaders"
+        },
+        {
+            "path": "../pgm-loader"
+        },
+        {
+            "path": "../ros-message-converter"
+        },
+        {
+            "path": "../ros-transform-tracker"
+        },
+        {
+            "path": "../rosbag-loader"
+        },
+        {
+            "path": "../sampler-2d"
+        },
+        {
+            "path": "../scheduling-utilities"
+        },
+        {
+            "path": "../sgi-loader"
+        },
+        {
+            "path": "../telemetry-animator"
+        },
+        {
+            "path": "../telemetry-primitives"
+        },
+        {
+            "path": "../terrain-rendering"
+        },
+        {
+            "path": "../three-extensions"
+        },
+        {
+            "path": "../vicar-loader"
+        }
+    ]
+}

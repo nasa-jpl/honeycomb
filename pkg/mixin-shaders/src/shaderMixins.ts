@@ -12,8 +12,8 @@ import {
     ShaderLibShader,
 } from 'three';
 
-import { cloneShader } from './utils';
-import { ParulaColormapLinear } from './colormaps';
+import { cloneShader } from './utils.js';
+import { ParulaColormapLinear } from './colormaps.js';
 
 /** NOTES:
  * "transformed" in vertex shaders is declared in the begin_vertex shader chunk: 

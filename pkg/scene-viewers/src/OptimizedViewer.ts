@@ -3,15 +3,15 @@ import { Optimizer, Optimization } from '@gov.nasa.jpl.honeycomb/framerate-optim
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 import { Vector2 } from 'three';
 
 class PixelRatioOptimizer extends Optimization {
-    private _min: number;
-    private _max: number;
-    private _increment: number;
+    /** @internal */ _min: number;
+    /** @internal */ _max: number;
+    /** @internal */ _increment: number;
 
-    private _target: Viewer;
+    /** @internal */ _target: Viewer;
 
     constructor(target: Viewer, minRatio: number, maxRatio: number, steps: number) {
         super();

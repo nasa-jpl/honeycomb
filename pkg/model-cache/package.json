@@ -1,19 +1,44 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/model-cache",
-  "description": "Class to cache and clone three.js and javascript objects to save processing time.",
   "version": "0.0.0",
+  "description": "Class to cache and clone three.js and javascript objects to save processing time.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/model-cache"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/ModelCache.d.ts",
+      "import": "./dist/ModelCache.js",
+      "default": "./dist/ModelCache.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/ModelCache.js",
+  "module": "./dist/ModelCache.js",
+  "types": "./dist/ModelCache.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
   "devDependencies": {
     "three": "^0.169.0"
   },
-  "main": "src/ModelCache.ts",
-  "module": "src/ModelCache.ts",
-  "scripts": {
-    "test": "jest"
-  },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

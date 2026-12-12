@@ -9,7 +9,7 @@ import {
     DecrementWrapStencilOp,
     Mesh,
 } from 'three';
-import { emptyRaycast } from './common';
+import { emptyRaycast } from './common.js';
 
 const backSideIncr = new MeshBasicMaterial();
 backSideIncr.side = BackSide;

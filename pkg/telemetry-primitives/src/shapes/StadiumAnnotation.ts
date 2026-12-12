@@ -1,5 +1,5 @@
 import { BoxGeometry, Material, Vector2, Vector3 } from 'three';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 
 const delta = new Vector2();
 const origin = new Vector2(0, 0);

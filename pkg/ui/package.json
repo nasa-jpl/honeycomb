@@ -1,18 +1,52 @@
 {
-    "name": "@gov.nasa.jpl.honeycomb/ui",
-    "description": "React components for loading & rendering Honeycomb scenes",
-    "version": "0.0.0",
-    "dependencies": {},
-    "main": "src/index.ts",
-    "module": "src/index.ts",
-    "scripts": {
-        "test": "jest"
+  "name": "@gov.nasa.jpl.honeycomb/ui",
+  "version": "0.0.0",
+  "description": "React components for loading & rendering Honeycomb scenes",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/ui"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
-    "publishConfig": {
-        "access": "public",
-        "registry": "https://registry.npmjs.org/"
-    },
-    "sideEffects": false,
-    "type": "module",
-    "gitHead": "d671cf0fcdba4a75b37ab8a9b948067f0d5e99ba"
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/core": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/event-dispatcher": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scene-viewers": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "three": "0.169.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

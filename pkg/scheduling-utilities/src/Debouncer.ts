@@ -1,4 +1,4 @@
-import { Scheduler, CancellablePromiseTask } from './Scheduler';
+import { Scheduler, CancellablePromiseTask } from './Scheduler.js';
 
 /**
  * Reusable class instance for defining, tracking, and flushing tasks that

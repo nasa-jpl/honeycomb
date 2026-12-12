@@ -1,7 +1,7 @@
 import { Frame } from '@gov.nasa.jpl.honeycomb/common';
 import { LoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 import { KinematicState, RobotState, TelemetryAnimator } from '@gov.nasa.jpl.honeycomb/telemetry-animator';
-import { TransformAnimator } from './TransformAnimator';
+import { TransformAnimator } from './TransformAnimator.js';
 
 function csvToJson(csv: string) {
   const lines = csv.trim().split('\n');

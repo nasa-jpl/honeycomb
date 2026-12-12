@@ -3,7 +3,7 @@
 // of a frustrating pattern and should maybe be reconsidered in other animators, too.
 
 import { Frame, StateBase } from "@gov.nasa.jpl.honeycomb/common";
-import { TelemetryAnimator } from "./TelemetryAnimator";
+import { TelemetryAnimator } from "./TelemetryAnimator.js";
 import { CancellablePromiseTask } from "@gov.nasa.jpl.honeycomb/scheduling-utilities";
 
 type GConstructor<T> = new (...args: any[]) => T;
@@ -42,11 +42,11 @@ export function LookAheadAnimatorMixin<T extends StateBase, TBase extends GConst
          */
         lookBack = 100;
 
-        private _loadedFrames: Record<string, { frame: Frame<T>, completed: boolean }>;
+        /** @internal */ _loadedFrames: Record<string, { frame: Frame<T>, completed: boolean }>;
 
-        private _loadedStartTime: number;
-        private _loadedEndTime: number;
-        private _debounceProcessState: () => CancellablePromiseTask<void>;
+        /** @internal */ _loadedStartTime: number;
+        /** @internal */ _loadedEndTime: number;
+        /** @internal */ _debounceProcessState: () => CancellablePromiseTask<void>;
 
         constructor(...args: any) {
             super(...args);

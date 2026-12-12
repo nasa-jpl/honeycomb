@@ -1,0 +1,46 @@
+{
+    "extends": "../../tsconfig.build.json",
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "tsBuildInfoFile": "dist/.tsbuildinfo"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/**/*.test.*"
+    ],
+    "references": [
+        {
+            "path": "../common"
+        },
+        {
+            "path": "../honeycomb"
+        },
+        {
+            "path": "../honeycomb-extensions"
+        },
+        {
+            "path": "../mixin-shaders"
+        },
+        {
+            "path": "../sampler-2d"
+        },
+        {
+            "path": "../scene-viewers"
+        },
+        {
+            "path": "../telemetry-animator"
+        },
+        {
+            "path": "../telemetry-primitives"
+        },
+        {
+            "path": "../terrain-rendering"
+        },
+        {
+            "path": "../ui"
+        }
+    ]
+}

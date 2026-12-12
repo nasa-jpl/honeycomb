@@ -2,8 +2,8 @@ import { useEffect, useMemo } from "react";
 
 import { Annotation, AnnotationSceneObject } from "@gov.nasa.jpl.honeycomb/core";
 
-import { SceneEntityLoaderProps } from "./SceneLoaderCommon";
-import { useHoneycomb } from "./Context";
+import { SceneEntityLoaderProps } from "./SceneLoaderCommon.js";
+import { useHoneycomb } from "./Context.js";
 
 export const SceneAnnotationLoader: React.FC<SceneEntityLoaderProps<AnnotationSceneObject, Annotation<any, any>>> = ({
     obj,

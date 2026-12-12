@@ -10,7 +10,7 @@ import {
     FrontSide
 } from 'three';
 
-import { ArrowGeometry, DEFAULT_ARROW_PARAMETERS, type ArrowParameters } from './ArrowGeometry';
+import { ArrowGeometry, DEFAULT_ARROW_PARAMETERS, type ArrowParameters } from './ArrowGeometry.js';
 
 function basicMaterial(color: [r: number, g: number, b: number, a: number]) {
     const mat = new MeshBasicMaterial({

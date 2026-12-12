@@ -1,5 +1,5 @@
 import { CircleArc } from '@gov.nasa.jpl.honeycomb/three-extensions';
-import { LineAnnotation } from './LineAnnotation';
+import { LineAnnotation } from './LineAnnotation.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
 /**

@@ -1,5 +1,5 @@
-import { RosTransformTrackerBase } from './RosTransformTrackerBase';
-import { RosTransformTracker } from './RosTransformTracker';
-import { getInFrame, compareTimeStamps } from './utils';
+import { RosTransformTrackerBase } from './RosTransformTrackerBase.js';
+import { RosTransformTracker } from './RosTransformTracker.js';
+import { getInFrame, compareTimeStamps } from './utils.js';
 
 export { RosTransformTracker, RosTransformTrackerBase, getInFrame, compareTimeStamps };

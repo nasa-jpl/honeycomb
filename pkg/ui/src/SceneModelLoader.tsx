@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Group } from "three";
 
-import { loadModel, modelLoaderRegistry, type ModelLoader } from "@gov.nasa.jpl.honeycomb/core/src/Loaders";
-import { ModelSceneObject } from "@gov.nasa.jpl.honeycomb/core";
+import { Loaders, modelLoaderRegistry, type ModelLoader, type ModelSceneObject } from "@gov.nasa.jpl.honeycomb/core";
 
-import { SceneEntityLoaderProps } from "./SceneLoaderCommon";
-import { EventWatcher } from "./EventWatcher";
+import { SceneEntityLoaderProps } from "./SceneLoaderCommon.js";
+import { EventWatcher } from "./EventWatcher.js";
 
+const { loadModel } = Loaders;
 const MODEL_LOADER_EVENTS = ['registerLoader', 'unregisterLoader']
 export const SceneModelLoader: React.FC<SceneEntityLoaderProps<ModelSceneObject>> = ({
     obj,

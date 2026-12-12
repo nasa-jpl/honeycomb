@@ -1,25 +1,26 @@
-export class MapCache<T> {
-    private _map: Map<string, T>;
+/** In-memory cache with the same interface as FileCache (the Node entry point's ObjectCache). */
+export class MapCache<K = string, T = unknown> {
+    private _map: Map<K, T>;
 
     constructor() {
         this._map = new Map();
     }
 
-    has(key: string) {
+    has(key: K) {
         return this._map.has(key);
     }
 
-    async set(key: string, v: T) {
+    async set(key: K, v: T) {
         if (this._map.has(key)) throw new Error(`Cache already contains ${key}.`);
         return this._map.set(key, v);
     }
 
-    async get(key: string) {
+    async get(key: K) {
         if (!this._map.has(key)) return null;
         return this._map.get(key)!;
     }
 
-    async delete(key: string) {
+    async delete(key: K) {
         return this._map.delete(key);
     }
 

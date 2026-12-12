@@ -8,7 +8,7 @@ import {
 } from 'three';
 
 import { getMaterialClass as createClass, Mixins } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
-import { HeightMapTerrain } from './base/HeightMapTerrain';
+import { HeightMapTerrain } from './base/HeightMapTerrain.js';
 
 // TODO: This isn't being used -- update it to correctly line up with the HeightMapTerrain API
 const PerturbedFilterShaderMixin = Mixins.PerturbedFilterShaderMixin;
@@ -24,7 +24,7 @@ interface PointCloudData {
     /**
      * Raw data described by 'fields'
      */
-    data: Buffer;
+    data: Uint8Array;
 
     /**
      * 'width' & 'height' are used to optimize the graphics

@@ -1,16 +1,38 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/arksml-loader",
-  "description": "Class for loading and parsing the ARKSML file format.",
   "version": "0.0.0",
-  "main": "src/index.js",
-  "module": "src/index.js",
-  "scripts": {
-    "test": "jest"
+  "description": "Class for loading and parsing the ARKSML file format.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/arksml-loader"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

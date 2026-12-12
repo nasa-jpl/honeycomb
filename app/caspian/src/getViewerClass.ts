@@ -1,4 +1,4 @@
-import { AnimatedViewer as Viewer } from '@gov.nasa.jpl.honeycomb/core/src/AnimatedViewer';
+import { AnimatedViewer as Viewer } from '@gov.nasa.jpl.honeycomb/core';
 import { ViewCubeViewerMixin, FocusCamViewerMixin, TightShadowViewerMixin } from '@gov.nasa.jpl.honeycomb/scene-viewers';
 
 // Separated from config.js because it imports three.js example modules which cause jest to break

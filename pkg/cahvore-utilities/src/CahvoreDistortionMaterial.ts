@@ -1,6 +1,6 @@
 import { Matrix4, ShaderMaterial, ShaderMaterialParameters, Texture, Vector3 } from 'three';
-import { cahvoreUnprojectShader } from './shader/cahvoreDistortionShader';
-import { getLinearFrustumInfo, frameBoundsToProjectionMatrix } from './utils';
+import { cahvoreUnprojectShader } from './shader/cahvoreDistortionShader.js';
+import { getLinearFrustumInfo, frameBoundsToProjectionMatrix } from './utils.js';
 
 import { CameraDefinition, CameraModelType } from '@gov.nasa.jpl.honeycomb/camera-loader';
 

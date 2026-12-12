@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, Material, PointsMaterial } from 'three';
-import { RenderMode, Terrain } from './base/Terrain';
+import { RenderMode, Terrain } from './base/Terrain.js';
 import { Ros } from '@gov.nasa.jpl.honeycomb/common';
 
 export interface RosPointCloudTerrainOptions {

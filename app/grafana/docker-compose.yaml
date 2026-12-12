@@ -1,32 +1,22 @@
+# Local development stack: Grafana with this plugin's dist/, the demo dashboards and an
+# InfluxDB loaded with a sample drive. `npm run dev` (or `yarn dev`) in another shell.
 services:
   grafana:
-    container_name: 'jpl-honeycomb-panel-grafana'
-
-    build:
-      context: ./.config
-      dockerfile: grafana.dockerfile
-      args:
-        grafana_image: ${GRAFANA_IMAGE:-grafana-enterprise}
-        grafana_version: ${GRAFANA_VERSION:-13.0.2}
-        development: ${DEVELOPMENT:-false}
-    ports:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    ports: !override
       - 3001:3000/tcp
     depends_on:
       - influxdb
     links:
       - "influxdb:db"
     volumes:
-      - ./dist:/var/lib/grafana/plugins/jpl-honeycomb-panel
-      - ./provisioning:/etc/grafana/provisioning
-      - .:/root/jpl-honeycomb-panel
+      # demo models and terrains (Git LFS), served at /public/plugins/jpl-honeycomb-panel/demo-assets/
+      - ./demo-assets:/var/lib/grafana/plugins/jpl-honeycomb-panel/demo-assets:ro
     environment:
-      NODE_ENV: development
-      GF_LOG_FILTERS: plugin.jpl-honeycomb-panel:debug
       GF_LOG_LEVEL: error
-      # GF_LOG_LEVEL: debug
-      GF_DATAPROXY_LOGGING: 1
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: jpl-honeycomb-panel
-      GF_INFLUX_ADMIN_TOKEN: v6P34mao7UYHblkpDJYt8fmWLw1L79Z77sg3RDgScxHtiYwDO0cowbzOHnHK2ZamDljF6ehNEq8ucRQF-Hr0RA==
+      GF_INFLUX_ADMIN_TOKEN: ${INFLUX_TOKEN:-honeycomb-dev-token}
 
   influxdb:
     image: influxdb:2
@@ -35,7 +25,7 @@ services:
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_USERNAME: admin
       DOCKER_INFLUXDB_INIT_PASSWORD: admin123
-      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: v6P34mao7UYHblkpDJYt8fmWLw1L79Z77sg3RDgScxHtiYwDO0cowbzOHnHK2ZamDljF6ehNEq8ucRQF-Hr0RA==
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:-honeycomb-dev-token}
       DOCKER_INFLUXDB_INIT_ORG: honeycomb
       DOCKER_INFLUXDB_INIT_BUCKET: honeycomb
     ports:
@@ -46,7 +36,7 @@ services:
       - influxdb
     restart: "no"
     build:
-      context: ./.config
+      context: ./dev
       dockerfile: influxdb.dockerfile
       args:
-         INFLUXDB_TOKEN: v6P34mao7UYHblkpDJYt8fmWLw1L79Z77sg3RDgScxHtiYwDO0cowbzOHnHK2ZamDljF6ehNEq8ucRQF-Hr0RA==
+        INFLUXDB_TOKEN: ${INFLUX_TOKEN:-honeycomb-dev-token}

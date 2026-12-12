@@ -8,7 +8,7 @@ import {
 
 import { Object3D } from "three";
 
-import { useHoneycomb, useHoneycombApp } from "./Context";
+import { useHoneycomb, useHoneycombApp } from "./Context.js";
 
 interface ObjectLoaderContextValue<TObject3D extends Object3D> {
     /**

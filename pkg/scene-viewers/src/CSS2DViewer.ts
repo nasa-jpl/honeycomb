@@ -1,11 +1,11 @@
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
-import { Viewer } from "./Viewer";
+import { Viewer } from "./Viewer.js";
 
 type Constructor = new (...args: any) => Viewer & { dirty: boolean };
 export function CSS2DViewerMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
-        private _wrapperContainer: HTMLDivElement;
-        private _cssRenderer: CSS2DRenderer;
+        /** @internal */ _wrapperContainer: HTMLDivElement;
+        /** @internal */ _cssRenderer: CSS2DRenderer;
 
         readonly isCSS2DViewer = true;
 

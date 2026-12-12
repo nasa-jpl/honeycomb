@@ -19,7 +19,6 @@ async function loadRosbag(paths, options) {
         }),
     );
 
-    const BZipWorker = await import('./bzip2.worker.js').default;
     // Track all message readers to parse messages indivisually
     // TODO: Can the message definitions wind up being different between bags?
     // Should we hash based on message definition? How will blob/Blob know which
@@ -89,7 +88,7 @@ async function loadRosbag(paths, options) {
 
                                     if (compressed) {
                                         const newArrayBuffer = data.slice(0, data.byteLength);
-                                        const worker = new BZipWorker();
+                                        const worker = new Worker(new URL('./bzip2.worker.js', import.meta.url), { type: 'module' });
                                         worker.addEventListener('message', e => {
                                             resolve(e.data);
                                             worker.terminate();

@@ -1,5 +1,7 @@
 import * as Honeycomb from '@gov.nasa.jpl.honeycomb/core';
 import { registerCommonLoaders } from '@gov.nasa.jpl.honeycomb/extensions';
+import { registerRosLoaders } from '@gov.nasa.jpl.honeycomb/extensions/ros';
+import { registerTilesLoaders } from '@gov.nasa.jpl.honeycomb/extensions/tiles';
 import 'regenerator-runtime/runtime';
 import { ipcRenderer } from 'electron';
 import path from 'path';
@@ -15,6 +17,8 @@ import * as Config from '../config';
 
 const LOCAL_STORAGE_KEY = 'honeycomb-settings';
 registerCommonLoaders();
+registerRosLoaders();
+registerTilesLoaders();
 
 const ViewerClass = ViewCubeViewerMixin(FocusCamViewerMixin(TightShadowViewerMixin(Honeycomb.Viewer)));
 let currViewer = null;

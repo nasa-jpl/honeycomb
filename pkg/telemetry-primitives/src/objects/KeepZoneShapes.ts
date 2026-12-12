@@ -9,12 +9,12 @@ import {
     Vector2,
     Vector3,
 } from 'three';
-import { BoxAnnotation } from '../shapes/BoxAnnotation';
-import { CylinderAnnotation } from '../shapes/CylinderAnnotation';
-import { TriangleAnnotation } from '../shapes/TriangleAnnotation';
-import { type CameraFrustrumOptions, FrustumAnnotation } from '../shapes/FrustumAnnotation';
+import { BoxAnnotation } from '../shapes/BoxAnnotation.js';
+import { CylinderAnnotation } from '../shapes/CylinderAnnotation.js';
+import { TriangleAnnotation } from '../shapes/TriangleAnnotation.js';
+import { type CameraFrustrumOptions, FrustumAnnotation } from '../shapes/FrustumAnnotation.js';
 
-import { StampShape } from '../wrappers/StampShape';
+import { StampShape } from '../wrappers/StampShape.js';
 import type { CameraDefinition } from '@gov.nasa.jpl.honeycomb/camera-loader';
 
 // Use custom blending and transparent = false to ensure enable blending

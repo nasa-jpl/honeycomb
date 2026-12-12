@@ -1,21 +1,49 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/interaction-manager",
-  "description": "Class to handle and resolve user click and drag interactions in three.js",
   "version": "0.0.0",
-  "dependencies": {
-    "@gov.nasa.jpl.honeycomb/event-dispatcher": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "^0.0.0",
-    "three": "^0.169.0"
+  "description": "Class to handle and resolve user click and drag interactions in three.js",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/interaction-manager"
   },
-  "main": "src/InteractionManager.ts",
-  "module": "src/InteractionManager.ts",
-  "scripts": {
-    "test": "echo \"Warn: no test specified\""
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/InteractionManager.d.ts",
+      "import": "./dist/InteractionManager.js",
+      "default": "./dist/InteractionManager.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/InteractionManager.js",
+  "module": "./dist/InteractionManager.js",
+  "types": "./dist/InteractionManager.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/event-dispatcher": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

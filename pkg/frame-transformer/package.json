@@ -1,19 +1,44 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/frame-transformer",
-  "description": "Utility for transforming between 3d frames using three.js.",
   "version": "0.0.0",
-  "dependencies": {
-    "three": "^0.169.0"
+  "description": "Utility for transforming between 3d frames using three.js.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/frame-transformer"
   },
-  "main": "src/FrameTransformer.ts",
-  "module": "src/FrameTransformer.ts",
-  "scripts": {
-    "test": "jest"
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/FrameTransformer.d.ts",
+      "import": "./dist/FrameTransformer.js",
+      "default": "./dist/FrameTransformer.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/FrameTransformer.js",
+  "module": "./dist/FrameTransformer.js",
+  "types": "./dist/FrameTransformer.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

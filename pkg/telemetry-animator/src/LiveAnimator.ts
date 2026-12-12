@@ -1,10 +1,10 @@
 import { HoneycombEvent } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
 import { ObjectCache } from '@gov.nasa.jpl.honeycomb/object-cache';
 import { Debouncer } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
-import { copyOnTo } from './utils';
-import { TelemetryAnimator, TelemetryAnimatorForEachFrame } from './TelemetryAnimator';
-import { BufferedAnimator } from './BufferedAnimatorMixin';
-import { KeyframeAnimator } from './KeyframeAnimatorMixin';
+import { copyOnTo } from './utils.js';
+import { TelemetryAnimator, TelemetryAnimatorForEachFrame } from './TelemetryAnimator.js';
+import { BufferedAnimator } from './BufferedAnimatorMixin.js';
+import { KeyframeAnimator } from './KeyframeAnimatorMixin.js';
 import { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
 
 type BufferedKeyframeAnimator<T extends StateBase> = BufferedAnimator<T> & KeyframeAnimator<T>;

@@ -1,6 +1,6 @@
-import { ViewerMixin } from './viewer';
+import { ViewerMixin } from './viewer.js';
 import { JoinedTelemetryAnimator, TelemetryAnimator, copyOnTo } from '@gov.nasa.jpl.honeycomb/telemetry-animator';
-import { StateDiff } from './StateDiff';
+import { StateDiff } from './StateDiff.js';
 import { Scheduler, RENDER_PRIORITY, type CancellablePromiseTask } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 import {
     DirtyViewerMixin,
@@ -10,7 +10,7 @@ import {
     ColorBlindViewerMixin,
     SelectionViewerMixin,
 } from '@gov.nasa.jpl.honeycomb/scene-viewers';
-import { Driver } from './Driver';
+import { Driver } from './Driver.js';
 import type { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
 
 const CHANGED_STATE_DIFF = new StateDiff(true);
@@ -27,7 +27,7 @@ export function AnimatedMixin<T extends StateBase, TBase extends Constructor>(ba
         isLive: boolean;
         playbackSpeed: number;
 
-        private _animation?: CancellablePromiseTask<void>;
+        /** @internal */ _animation?: CancellablePromiseTask<void>;
 
         get animators() {
             return this.animator.animators;

@@ -1,6 +1,6 @@
 import { FetchArrayBufferLoader, TypedArray } from '@gov.nasa.jpl.honeycomb/common';
-import { readUntil, parseLabels, readString, getFirstLabelInstance, VicarValue } from './utils';
-export * from './utils';
+import { readUntil, parseLabels, readString, getFirstLabelInstance, VicarValue } from './utils.js';
+export * from './utils.js';
 
 export interface VicarLabel {
     isLabelGroup?: boolean;
@@ -75,12 +75,17 @@ export class VicarLoaderBase extends FetchArrayBufferLoader<VicarResult> {
      * @param {Uint8Array | ArrayBuffer} buffer
      * @returns {VicarResult}
      */
-    parse(buffer: ArrayBuffer): VicarResult {
-        let byteBuffer;
-        if (buffer instanceof Uint8Array) {
-            byteBuffer = buffer;
-            buffer = byteBuffer.buffer;
+    parse(input: ArrayBuffer | Uint8Array): VicarResult {
+        let buffer: ArrayBuffer;
+        let byteBuffer: Uint8Array;
+        if (input instanceof Uint8Array) {
+            // copy so the label and data offsets below are relative to the view, not its buffer
+            byteBuffer = input.byteOffset === 0 && input.byteLength === input.buffer.byteLength
+                ? input
+                : input.slice();
+            buffer = byteBuffer.buffer as ArrayBuffer;
         } else {
+            buffer = input;
             byteBuffer = new Uint8Array(buffer);
         }
         const lblsizeStr = readUntil(byteBuffer, 0, c => /\s/.test(c));

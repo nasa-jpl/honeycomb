@@ -62,7 +62,7 @@ export class ViewerContainer extends Component<React.PropsWithChildren<ViewerCon
     }
 
     render() {
-        return <div className='honeycombDiv' style={this.props.style} ref={el => (this._viewerContainer = el!)}>{this.props.children}</div>;
+        return <div className='honeycombDiv' style={this.props.style} ref={el => { this._viewerContainer = el!; }}>{this.props.children}</div>;
     }
 
     componentDidMount() {

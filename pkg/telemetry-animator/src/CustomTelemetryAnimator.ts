@@ -1,5 +1,5 @@
 import { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
-import { NestedTelemetryAnimator } from './NestedTelemetryAnimator';
+import { NestedTelemetryAnimator } from './NestedTelemetryAnimator.js';
 
 export type CustomAnimatorInterpolateCallback<T extends StateBase, K extends keyof T> = (
     current: T[K],

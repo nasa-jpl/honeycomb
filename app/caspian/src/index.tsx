@@ -1,6 +1,8 @@
 import * as Honeycomb from '@gov.nasa.jpl.honeycomb/core';
 import * as Config from "./config";
 import { registerCommonLoaders } from '@gov.nasa.jpl.honeycomb/extensions';
+import { registerRosLoaders } from '@gov.nasa.jpl.honeycomb/extensions/ros';
+import { registerTilesLoaders } from '@gov.nasa.jpl.honeycomb/extensions/tiles';
 import 'regenerator-runtime/runtime';
 import { createRoot } from 'react-dom/client';
 import { MuiThemeProvider } from '@material-ui/core';
@@ -11,6 +13,8 @@ import { App } from './Components/App';
 import { registerCaspianLoaders } from './loaders';
 
 registerCommonLoaders();
+registerRosLoaders();
+registerTilesLoaders();
 registerCaspianLoaders();
 
 const appContainer = document.getElementById('AppContainer');

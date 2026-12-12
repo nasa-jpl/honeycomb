@@ -1,5 +1,5 @@
 import { VicarLabel, VicarLoaderBase, VicarResult } from '@gov.nasa.jpl.honeycomb/vicar-loader';
-import { readHeaderString, parseLabels, getFirstLabelInstance } from './utils';
+import { readHeaderString, parseLabels, getFirstLabelInstance } from './utils.js';
 import { FetchArrayBufferLoader } from '@gov.nasa.jpl.honeycomb/common';
 
 interface PDSResult {

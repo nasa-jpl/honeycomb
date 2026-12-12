@@ -1,25 +1,51 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/scene-viewers",
-  "description": "Base classes for implementing a view in three.js.",
   "version": "0.0.0",
-  "dependencies": {
-    "@gov.nasa.jpl.honeycomb/frame-transformer": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/telemetry-primitives": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/three-extensions": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/view-cube": "^0.0.0",
-    "framerate-optimizer": "0.2.0",
-    "three": "^0.169.0"
+  "description": "Base classes for implementing a view in three.js.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/scene-viewers"
   },
-  "main": "src/index.ts",
-  "module": "src/index.ts",
-  "scripts": {
-    "test": "echo \"WARN: no test specified\""
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/framerate-optimizer": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/three-extensions": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/view-cube": "0.0.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

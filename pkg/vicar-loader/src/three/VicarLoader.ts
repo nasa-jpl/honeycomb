@@ -1,4 +1,4 @@
-import { VicarLoaderBase, VicarResult } from '../base/VicarLoaderBase';
+import { VicarLoaderBase, VicarResult } from '../base/VicarLoaderBase.js';
 import { DataTexture, RGBAFormat, LoadingManager, DefaultLoadingManager, LinearFilter, LinearMipMapLinearFilter } from 'three';
 
 /**

@@ -4,7 +4,7 @@ import {
     optimizeFrames,
     copyOnTo,
     binarySearchFindFrame,
-} from './utils';
+} from './utils.js';
 
 import { Debouncer } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 import { EventDispatcher, type HoneycombEvent } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
@@ -115,14 +115,14 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
     loading: boolean = false;
     wasLoading: boolean = false;
 
-    protected _currFrame: number;
-    protected _startTime: number;
-    protected _endTime: number;
-    protected _disposed: boolean;
-    protected _steppedState: T;
+    /** @internal */ _currFrame: number;
+    /** @internal */ _startTime: number;
+    /** @internal */ _endTime: number;
+    /** @internal */ _disposed: boolean;
+    /** @internal */ _steppedState: T;
 
-    protected _debouncer: Debouncer;
-    protected _suppressChangeEvent: boolean;
+    /** @internal */ _debouncer: Debouncer;
+    /** @internal */ _suppressChangeEvent: boolean;
 
     readonly isTelemetryAnimator: boolean = true;
 
@@ -429,7 +429,7 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
     }
 
     /* Private Functions */
-    protected _reset() {
+    /** @internal */ _reset() {
         if (!this.seekable) {
             return;
         }
@@ -442,7 +442,7 @@ export class TelemetryAnimator<T extends StateBase> extends EventDispatcher {
     }
 
     // can optionally returns a promise
-    protected _step(deltaTime: number): Promise<void> | void {
+    /** @internal */ _step(deltaTime: number): Promise<void> | void {
         if (!this.frames || this.frames.length === 0) { return; }
 
         const frames = this.frames;

@@ -1,5 +1,5 @@
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 // Color Blindness Constants
 export enum ColorBlindMode {
@@ -59,8 +59,8 @@ const ColorBlindShader = {
 type Constructor = new (...args: any) => Viewer & { dirty: boolean };
 export function ColorBlindViewerMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
-        private colorBlindPass?: ShaderPass;
-        private _colorBlindMode: ColorBlindMode;
+        /** @internal */ colorBlindPass?: ShaderPass;
+        /** @internal */ _colorBlindMode: ColorBlindMode;
 
         set colorBlindMode(val: ColorBlindMode) {
             switch (val) {

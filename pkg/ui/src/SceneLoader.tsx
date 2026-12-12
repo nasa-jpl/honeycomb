@@ -10,13 +10,13 @@ import {
     Viewer
 } from "@gov.nasa.jpl.honeycomb/core";
 
-import { SceneFrameLoader } from "./SceneFrameLoader";
-import { SceneModelLoader } from "./SceneModelLoader";
-import { SceneAnnotationLoader } from "./SceneAnnotationLoader";
-import { Label2D } from "./Label2D";
-import { useHoneycomb } from "./Context";
-import { EventWatcher } from "./EventWatcher";
-import { ObjectLoader, useObjectLoader } from "./ObjectLoader";
+import { SceneFrameLoader } from "./SceneFrameLoader.js";
+import { SceneModelLoader } from "./SceneModelLoader.js";
+import { SceneAnnotationLoader } from "./SceneAnnotationLoader.js";
+import { Label2D } from "./Label2D.js";
+import { useHoneycomb } from "./Context.js";
+import { EventWatcher } from "./EventWatcher.js";
+import { ObjectLoader, useObjectLoader } from "./ObjectLoader.js";
 
 
 interface SceneObjectLoaderProps {

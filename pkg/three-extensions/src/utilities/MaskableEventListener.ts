@@ -1,7 +1,16 @@
 import { EventCallback, IEventDispatcher } from "@gov.nasa.jpl.honeycomb/event-dispatcher";
 import { Disposable } from "@gov.nasa.jpl.honeycomb/common";
-import { DisposableEventListeners } from "./DisposableEventListeners";
-import { InteractionManager } from "@gov.nasa.jpl.honeycomb/interaction-manager";
+import { DisposableEventListeners } from "./DisposableEventListeners.js";
+
+/**
+ * What MaskableEventListener needs from an interaction manager
+ * (`@gov.nasa.jpl.honeycomb/interaction-manager`'s InteractionManager satisfies it).
+ */
+export interface LockableEventSource {
+    lock(key: any): boolean;
+    unlock(key: any): boolean;
+    addEventListener(name: string, callback: EventCallback): Disposable;
+}
 
 /**
  * Class for registering and tracking events on an `EventListener`
@@ -12,7 +21,7 @@ export class MaskableEventListener extends DisposableEventListeners {
     private _mask: boolean = false;
     private _lock: any = null;
 
-    constructor(readonly interactionManager: InteractionManager) {
+    constructor(readonly interactionManager: LockableEventSource) {
         super();
     }
 

@@ -1,4 +1,4 @@
-import { Terrain } from '@gov.nasa.jpl.honeycomb/terrain-rendering';
+import type { Terrain } from '@gov.nasa.jpl.honeycomb/terrain-rendering';
 import type { URDFRobot, URDFJoint } from 'urdf-loader';
 import {
     DirectionalLight,
@@ -81,14 +81,4 @@ export function isAnnotation(object: Object3D): boolean {
     return (object as any).isAnnotation;
 }
 
-export function isClickableObject(object: Object3D): boolean {
-    return !(object as any).isPsuedoObject || (object as any).isClickable;
-}
-
-export function isExplicitlyClickable(object: Object3D): boolean {
-    return (object as any).isClickable;
-}
-
-export function isPsuedoObject(object: Object3D): boolean {
-    return (object as any).isPsuedoObject;
-}
+export { isClickableObject, isExplicitlyClickable, isPsuedoObject } from '@gov.nasa.jpl.honeycomb/common';

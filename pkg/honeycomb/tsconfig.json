@@ -1,0 +1,46 @@
+{
+    "extends": "../../tsconfig.build.json",
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "tsBuildInfoFile": "dist/.tsbuildinfo"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/**/*.test.*"
+    ],
+    "references": [
+        {
+            "path": "../common"
+        },
+        {
+            "path": "../event-dispatcher"
+        },
+        {
+            "path": "../geometry-optimization-utils"
+        },
+        {
+            "path": "../interaction-manager"
+        },
+        {
+            "path": "../model-cache"
+        },
+        {
+            "path": "../scene-viewers"
+        },
+        {
+            "path": "../scheduling-utilities"
+        },
+        {
+            "path": "../tag-tracker"
+        },
+        {
+            "path": "../telemetry-animator"
+        },
+        {
+            "path": "../terrain-rendering"
+        }
+    ]
+}

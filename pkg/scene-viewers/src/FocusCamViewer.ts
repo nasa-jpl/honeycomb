@@ -1,5 +1,5 @@
 import { Vector3, Quaternion, Object3D } from 'three';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 type Constructor = new (...args: any) => Viewer & { dirty: boolean };
 export function FocusCamViewerMixin<TBase extends Constructor>(base: TBase) {

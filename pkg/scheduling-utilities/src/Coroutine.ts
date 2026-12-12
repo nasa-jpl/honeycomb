@@ -1,4 +1,4 @@
-import { Scheduler } from './Scheduler';
+import { Scheduler } from './Scheduler.js';
 
 export interface Task<T> {
     call(coroutine: Coroutine<T>, ...args: any): Generator<T>;

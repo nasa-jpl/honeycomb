@@ -1,5 +1,5 @@
-import { LinkedList } from './linkedlist';
-import { Disposable } from './common';
+import { LinkedList } from './linkedlist.js';
+import { Disposable } from './common.js';
 
 interface Listener<T> {
     listener: (e: T) => any;

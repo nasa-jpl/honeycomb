@@ -1,2 +1,2 @@
-import { MapCache } from './MapCache';
+import { MapCache } from './MapCache.js';
 export { MapCache as ObjectCache };

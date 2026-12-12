@@ -8,14 +8,14 @@ import React, {
 
 import { Debouncer } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 
-import { EventWatcher } from './EventWatcher';
+import { EventWatcher } from './EventWatcher.js';
 
 import {
     AppContext,
     AppError,
     HoneycombContext,
     HoneycombContextState
-} from './Context';
+} from './Context.js';
 
 import { HoneycombEvent } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
 

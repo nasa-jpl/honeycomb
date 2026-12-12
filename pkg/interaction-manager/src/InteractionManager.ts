@@ -1,7 +1,7 @@
 import { Vector2, Raycaster, WebGLRenderer, Object3D, Camera, Ray, type Intersection } from 'three';
 import { EventDispatcher, type HoneycombEvent } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
 import { Debouncer, MOUSE_EVENT_PRIORITY } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
-import { isClickableObject, isExplicitlyClickable, isPsuedoObject } from '@gov.nasa.jpl.honeycomb/core';
+import { isClickableObject, isExplicitlyClickable, isPsuedoObject } from '@gov.nasa.jpl.honeycomb/common';
 
 const mouseEnterEvent: HoneycombEvent = { type: 'mouse-enter' };
 const mouseMoveEvent: HoneycombEvent = { type: 'mouse-move' };

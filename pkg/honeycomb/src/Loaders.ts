@@ -1,11 +1,10 @@
-import path from 'path';
 import { ModelCache, hash } from '@gov.nasa.jpl.honeycomb/model-cache';
 import { optimizeGeometry } from '@gov.nasa.jpl.honeycomb/geometry-optimization-utils';
-import { SubLoadingManager } from './SubLoadingManager';
+import { SubLoadingManager } from './SubLoadingManager.js';
 import { Loader, Object3D, Group, Texture } from 'three';
-import { Driver, LoadingManager, SceneObjectType, type SceneObject } from '.';
+import { Driver, LoadingManager, SceneObjectType, type SceneObject } from './index.js';
 import { TelemetryAnimator } from '@gov.nasa.jpl.honeycomb/telemetry-animator';
-import { type StateBase, type Disposable } from '@gov.nasa.jpl.honeycomb/common';
+import { type StateBase, type Disposable, absoluteUrl, urlBasename, urlExtname } from '@gov.nasa.jpl.honeycomb/common';
 import { EventDispatcher } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
 
 type Options = Record<string, any>;
@@ -53,7 +52,7 @@ class CachedTextureLoader extends Loader {
         onProgress: (e: ProgressEvent) => void,
         onError: (err: any) => void,
     ) {
-        const ext = path.extname(url).substr(1);
+        const ext = urlExtname(url).substr(1);
         const { texture, promise } = loadSingleTexture(ext, url, this.options, this.manager);
         promise
             .then(() => {
@@ -99,7 +98,7 @@ function unregisterTextureLoader(ext: string | string[]) {
 // texture has been fully loaded.
 function loadSingleTexture(type: string | undefined, _path: string, options = {}, manager = new SubLoadingManager()): PromisedTexture {
     // resolve the paths here so that they're resolved to the absolute location
-    const hashPaths = path.resolve(manager.resolveURL(_path));
+    const hashPaths = absoluteUrl(manager.resolveURL(_path));
     const textureHash = hash(hashPaths, options);
     if (textureCache.has(textureHash)) {
         return textureCache.get(textureHash) as PromisedTexture;
@@ -233,8 +232,8 @@ function registerModelLoader(loader: ModelLoader) {
 function loadSingleModel(type: string | undefined, _path: string, options: Options = {}, manager = new SubLoadingManager()): Promise<Object3D> {
     // resolve the paths here so that they're resolved to the absolute location
     const hashPaths = Array.isArray(_path)
-        ? _path.map(p => path.resolve(manager.resolveURL(p)))
-        : path.resolve(manager.resolveURL(_path));
+        ? _path.map(p => absoluteUrl(manager.resolveURL(p)))
+        : absoluteUrl(manager.resolveURL(_path));
 
     const modelHash = hash(hashPaths, options);
     if (objectCache.has(modelHash)) {
@@ -295,7 +294,7 @@ function loadSingleModel(type: string | undefined, _path: string, options: Optio
                         }
                     });
 
-                    result.name = path.basename(_path);
+                    result.name = urlBasename(_path);
 
                     resolve(result);
                 }

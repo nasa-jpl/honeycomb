@@ -18,7 +18,7 @@ import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectio
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import Stats from 'three/examples/jsm/libs/stats.module.js';
 import { InfiniteGrid, FlyOrbitControls, GPUStatsPanel, GPUTimeSampler } from '@gov.nasa.jpl.honeycomb/three-extensions';
-import { World } from './World';
+import { World } from './World.js';
 
 const _ogAdd = Object3D.prototype.add;
 const _ogRemove = Object3D.prototype.remove;
@@ -50,7 +50,7 @@ interface ViewerOptions {
 
 // Base 3D viewer that sets up a a basic scene and corrects for "up"
 export class Viewer extends EventDispatcher<any> {
-    private _enabled = true;
+    /** @internal */ _enabled = true;
     renderer: WebGLRenderer;
     renderTarget: WebGLRenderTarget;
     scene: Scene;

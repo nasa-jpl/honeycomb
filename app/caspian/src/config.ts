@@ -1,9 +1,9 @@
-import { convertStandardMaterialToPhong } from '@gov.nasa.jpl.honeycomb/core/src/utils';
-import { loadTelemetryAnimator, loadModel, createDriver } from '@gov.nasa.jpl.honeycomb/core/src/Loaders';
+import { convertStandardMaterialToPhong, Loaders, SubLoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 import path from 'path';
 import mergeWith from 'lodash.mergewith';
 import { DefaultLoadingManager, Color, Group, MathUtils } from 'three';
-import { SubLoadingManager } from '@gov.nasa.jpl.honeycomb/core/src/SubLoadingManager';
+
+const { loadTelemetryAnimator, loadModel, createDriver } = Loaders;
 
 
 function resolvePath(basePath, p) {

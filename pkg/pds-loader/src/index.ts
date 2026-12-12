@@ -1,2 +1,2 @@
-import { PDSLoader } from './PDSLoader';
+import { PDSLoader } from './PDSLoader.js';
 export { PDSLoader };

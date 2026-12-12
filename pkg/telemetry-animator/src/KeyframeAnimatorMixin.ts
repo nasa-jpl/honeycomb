@@ -1,8 +1,8 @@
 import { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
 import { ObjectCache } from '@gov.nasa.jpl.honeycomb/object-cache';
 
-import { TelemetryAnimator } from './TelemetryAnimator';
-import { copyOnTo } from './utils';
+import { TelemetryAnimator } from './TelemetryAnimator.js';
+import { copyOnTo } from './utils.js';
 
 // TODO: See if these can be generated on another thread like a webworker.
 // TODO: See how the tfTracker and transforms are working with this considering
@@ -18,7 +18,7 @@ export interface KeyframeAnimator<T extends StateBase> {
      * @returns {Promise}
      */
     generateKeyframes(): Promise<void>;
-    getKeyframe(time: number): Promise<T> | T | undefined;
+    getKeyframe(time: number): Promise<T | null> | T | undefined;
     resolveToNextKeyframeTime(time: number): number;
 }
 
@@ -69,12 +69,12 @@ export function KeyframeAnimatorMixin<T extends StateBase, TBase extends GConstr
 
         keyframes: ObjectCache<number | null, T>;
 
-        private _lastKeyframe: T;
-        private _lastKeyframeTime: number | null = null;
-        private _keyframeUpdateNeeded: boolean;
-        private _pendingKeyframeTime?: number;
-        private _pendingKeyframe?: Promise<T>;
-        private _keyframeLoadId: number;
+        /** @internal */ _lastKeyframe: T;
+        /** @internal */ _lastKeyframeTime: number | null = null;
+        /** @internal */ _keyframeUpdateNeeded: boolean;
+        /** @internal */ _pendingKeyframeTime?: number;
+        /** @internal */ _pendingKeyframe?: Promise<T | null>;
+        /** @internal */ _keyframeLoadId: number;
 
         constructor(...args: any) {
             super(...args);

@@ -1,12 +1,12 @@
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js";
-import { Viewer } from "./Viewer";
+import { Viewer } from "./Viewer.js";
 
 
 type Constructor = new (...args: any) => Viewer & { dirty: boolean; fixedCamera: boolean; };
 export function TransformControlsViewerMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
         transformControls: TransformControls;
-        private _lastFixedCamera: boolean;
+        /** @internal */ _lastFixedCamera: boolean;
 
         constructor(...args: any) {
             super(...args);
@@ -37,7 +37,7 @@ export function TransformControlsViewerMixin<TBase extends Constructor>(base: TB
             this._lastFixedCamera = this.fixedCamera;
         }
 
-        private _onTransformDraggingChanged = (ev: any) => {
+        /** @internal */ _onTransformDraggingChanged = (ev: any) => {
             if (ev.value) {
                 // Started moving transform controls
                 // Temporarily disable the orbit controls and the focus target

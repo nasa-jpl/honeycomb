@@ -1,4 +1,4 @@
-import { SGILoaderBase, SGIResult } from '../base/SGILoaderBase';
+import { SGILoaderBase, SGIResult } from '../base/SGILoaderBase.js';
 import {
     DataTexture,
     RGBAFormat,

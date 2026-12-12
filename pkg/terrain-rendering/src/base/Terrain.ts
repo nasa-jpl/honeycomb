@@ -9,9 +9,9 @@ import {
     BoxGeometry,
 } from 'three';
 
-import { PointsShaderMixin, MeshShaderMixin } from './Materials';
+import { PointsShaderMixin, MeshShaderMixin } from './Materials.js';
 import { ExtendedShaderMaterial, Mixins, Shaders } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
-import { SwitchGroup } from './SwitchGroup';
+import { SwitchGroup } from './SwitchGroup.js';
 
 const { BinnedPointsMixin } = Mixins;
 

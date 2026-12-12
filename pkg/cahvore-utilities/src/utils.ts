@@ -1,6 +1,6 @@
 import { CameraDefinition } from '@gov.nasa.jpl.honeycomb/camera-loader';
 
-import { cmod_cahv_2d_to_3d, cmod_cahvore_2d_to_3d_general, cmod_cahvor_2d_to_3d } from './cahvore';
+import { cmod_cahv_2d_to_3d, cmod_cahvore_2d_to_3d_general, cmod_cahvor_2d_to_3d } from './cahvore.js';
 import { Vector3, Ray, Plane, Matrix4, Vector2 } from 'three';
 
 // CAHVORE Camera Frame

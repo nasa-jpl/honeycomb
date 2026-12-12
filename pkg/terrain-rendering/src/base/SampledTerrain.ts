@@ -1,5 +1,5 @@
 import { BandSampler2D, Sampler2D, SpatialSampler2D } from '@gov.nasa.jpl.honeycomb/sampler-2d';
-import { HeightMapTerrain } from './HeightMapTerrain';
+import { HeightMapTerrain } from './HeightMapTerrain.js';
 import { Vector2, Matrix3, BufferGeometry, ShaderLibShader } from 'three';
 
 const tempVec1 = new Vector2();

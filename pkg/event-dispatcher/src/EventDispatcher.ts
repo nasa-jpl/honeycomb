@@ -22,7 +22,7 @@ export interface IEventDispatcher extends IEventSource {
 }
 
 export class EventDispatcher implements IEventDispatcher, Disposable {
-    private _listeners: { [type: string]: Set<EventCallback> } = {};
+    /** @internal */ _listeners: { [type: string]: Set<EventCallback> } = {};
 
     addEventListener(type: string, listener: EventCallback): Disposable {
         if (this._listeners === undefined) {

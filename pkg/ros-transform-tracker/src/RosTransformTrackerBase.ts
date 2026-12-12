@@ -1,6 +1,6 @@
 import { Group, Matrix4, Vector3, Quaternion } from 'three';
 import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer';
-import { compareTimeStamps } from './utils';
+import { compareTimeStamps } from './utils.js';
 
 const parentMat = new Matrix4();
 const childMat = new Matrix4();

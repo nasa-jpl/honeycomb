@@ -1,32 +1,58 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/core",
-  "description": "Framework for processing and displaying robotics telemetry.",
   "version": "0.0.0",
-  "dependencies": {
-    "@gov.nasa.jpl.honeycomb/event-dispatcher": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/geometry-optimization-utils": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/interaction-manager": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/model-cache": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/scene-viewers": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/tag-tracker": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/telemetry-animator": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/three-extensions": "^0.0.0",
-    "lodash.mergewith": "^4.6.2",
-    "three": "^0.169.0"
+  "description": "Framework for processing and displaying robotics telemetry.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/honeycomb"
   },
-  "main": "src/index.ts",
-  "module": "src/index.ts",
-  "scripts": {
-    "test": "jest"
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/event-dispatcher": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/geometry-optimization-utils": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/interaction-manager": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/model-cache": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scene-viewers": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/tag-tracker": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/telemetry-animator": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/terrain-rendering": "0.0.0",
+    "urdf-loader": "^0.12.3"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "@types/lodash.mergewith": "^4.6.7",
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module",
-  "devDependencies": {
-    "@types/lodash.mergewith": "^4.6.7"
+    "provenance": true
   }
 }

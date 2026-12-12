@@ -6,10 +6,9 @@ import {
     SRGBColorSpace, type TypedArray, UnsignedByteType, Vector3, LinearFilter
 } from 'three';
 import { fromArrayBuffer } from 'geotiff';
-import { FetchArrayBufferLoader } from '@gov.nasa.jpl.honeycomb/common';
+import { FetchArrayBufferLoader, resolveUrl, urlDirname } from '@gov.nasa.jpl.honeycomb/common';
 import UTMLatLng from 'utm-latlng';
-import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer/src/FrameTransformer';
-import * as pathM from 'path';
+import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer';
 
 const tempVec = new Vector3();
 const tempMat = new Matrix4();
@@ -206,7 +205,7 @@ function loadGeoTiff(path: string, options: Partial<GeoTiffOptions>, manager: Lo
                     manager.itemStart(options.orthophotoPath);
                     const reader = new GeoTiffOrthoPhotoFileReader(options, options.orthophotoPath.split('/').pop() || '');
                     const geoTiffOrthoPhotoResult: GeoTIFFOrthoPhotoResult = await reader.load(
-                        pathM.join(pathM.dirname(resolvedPath), options.orthophotoPath)
+                        resolveUrl(urlDirname(resolvedPath), options.orthophotoPath)
                     ).finally(() => manager.itemEnd(path));
 
                     const material = (obj.mesh.material as any);

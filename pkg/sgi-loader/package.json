@@ -1,18 +1,47 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/sgi-loader",
-  "description": "0.0.5-alpha.5",
   "version": "0.0.0",
-  "dependencies": {
-    "three": "^0.169.0"
+  "description": "0.0.5-alpha.5",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/sgi-loader"
   },
-  "main": "src/index.ts",
-  "scripts": {
-    "test": "echo \"Warn: no test specified\""
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

@@ -62,7 +62,11 @@ export class PGMLoaderBase {
      * Parses the contents of the given PGM and returns an object describing
      * the telemetry.
      */
-    parse(buffer: ArrayBuffer): PGMResult {
+    parse(input: ArrayBuffer | Uint8Array): PGMResult {
+        // a typed array is copied to its own buffer so offsets below are relative to its start
+        const buffer: ArrayBuffer = input instanceof Uint8Array
+            ? (input.slice().buffer as ArrayBuffer)
+            : input;
         const dataView = new DataView(buffer);
         let currIndex = 0;
 

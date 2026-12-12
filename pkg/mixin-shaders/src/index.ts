@@ -1,8 +1,9 @@
-import { ExtendedShaderMaterial } from './ExtendedShaderMaterial';
-import { WorldUnitsPointsShader } from './WorldUnitsPointsShader';
-import { ScreenPlaneShader } from './ScreenPlaneShader';
-import { cloneShader, applyMixins } from './utils';
-import * as Mixins from './shaderMixins';
+import { ExtendedShaderMaterial } from './ExtendedShaderMaterial.js';
+import { WorldUnitsPointsShader } from './WorldUnitsPointsShader.js';
+import { ScreenPlaneShader } from './ScreenPlaneShader.js';
+import { cloneShader, applyMixins } from './utils.js';
+import * as Mixins from './shaderMixins.js';
+export * from './shaderMixins.js';
 
 // TODO: Remove this
 function getMaterialClass(base: any, mixinList?: any) {

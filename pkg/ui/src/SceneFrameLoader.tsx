@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-import { FrameObject } from "@gov.nasa.jpl.honeycomb/core/src/Loaders";
+import { FrameObject } from "@gov.nasa.jpl.honeycomb/core";
 import { FrameSceneObject } from "@gov.nasa.jpl.honeycomb/core";
-import { SceneEntityLoaderProps } from "./SceneLoaderCommon";
+import { SceneEntityLoaderProps } from "./SceneLoaderCommon.js";
 
 export const SceneFrameLoader: React.FC<SceneEntityLoaderProps<FrameSceneObject>> = ({
     obj,

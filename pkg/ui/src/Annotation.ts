@@ -4,7 +4,7 @@ import {
     AnnotationOptionsType,
     AnnotationSchema
 } from "@gov.nasa.jpl.honeycomb/core";
-import { RegistryItem } from "./Registry";
+import { RegistryItem } from "./Registry.js";
 
 
 export interface AnnotationComponentProps<TAnnotation extends Annotation<any, any>> {

@@ -4,11 +4,13 @@
   "name": "Honeycomb",
   "id": "jpl-honeycomb-panel",
   "info": {
-    "keywords": ["panel"],
-    "description": "",
+    "keywords": [
+      "panel"
+    ],
+    "description": "3D robotics visualization: models, terrains and annotations animated from query data.",
     "author": {
-      "name": "Andrei Tumbar",
-      "email": "Andrei.Tumbar@jpl.nasa.gov"
+      "name": "NASA Jet Propulsion Laboratory",
+      "url": "https://github.com/nasa-jpl/honeycomb"
     },
     "logos": {
       "small": "img/logo.svg",
@@ -20,7 +22,7 @@
     "updated": "%TODAY%"
   },
   "dependencies": {
-    "grafanaDependency": ">=10.4.0",
+    "grafanaDependency": ">=12.3.0",
     "plugins": []
   }
 }

@@ -1,4 +1,4 @@
-import ViewCubeHelper, { RollButtonType } from './ViewCubeHelper';
+import ViewCubeHelper, { RollButtonType } from './ViewCubeHelper.js';
 import { Camera, Vector3 } from 'three';
 
 // TODO: Integrate these changes with the viewcubeHelper code

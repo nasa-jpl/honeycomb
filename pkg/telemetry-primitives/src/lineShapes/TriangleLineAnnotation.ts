@@ -1,5 +1,5 @@
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { LineAnnotation } from './LineAnnotation';
+import { LineAnnotation } from './LineAnnotation.js';
 import { Vector2, Vector3 } from 'three';
 
 /**

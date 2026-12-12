@@ -1,5 +1,5 @@
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { LineAnnotation } from './LineAnnotation';
+import { LineAnnotation } from './LineAnnotation.js';
 
 /**
  * Renders a square line on X and Y.

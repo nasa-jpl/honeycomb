@@ -29,31 +29,42 @@ See also https://www-robotics.jpl.nasa.gov/what-we-do/applications/user-interfac
 ![Screenshot](docs/screenshot.png)
 
 ### Quick Setup
-Tested with node v20.
+Requires Node 22 and Yarn 1 (`corepack enable`).
 
-Run the Grafana plugin:
+Build the packages, then run the Grafana plugin:
 ```sh
-$ cd app/grafrana
 $ yarn install
-$ yarn run dev
+$ yarn build
+$ cd app/grafana
+$ yarn dev
 ```
 
 In a separate terminal, run Grafana and InfluxDB:
 ```sh
-$ cd app/grafrana
-$ docker compose build
-$ docker compose up
+$ cd app/grafana
+$ docker compose up --build
 ```
 
-Then visit http://localhost:3001/
+Then visit http://localhost:3001/. The demo dashboards use models and terrains from
+`app/grafana/demo-assets/` (Git LFS: `git lfs pull`).
 
 ### Changing the data
 
 1. Login to InfluxDB at http://localhost:8087/ with `admin` and `admin123`
 2. Delete the `honeycomb` bucket
 3. Create a new `honeycomb` bucket
-4. Add new data (e.g., via csv upload, such as using `app/grafana/.config/data/drive.csv`)
+4. Add new data (e.g., via csv upload, such as using `app/grafana/dev/data/drive.csv`)
 5. When reloading the dashboard in the Grafana view (http://localhost:3001/), update the start and end times appropriately. Alternatively, you could manually update the dashboard JSON files (e.g., `app/grafana/provisioning/dashboards/dashboard-log.json`).
+
+### Using Honeycomb in your own Grafana plugin
+
+Depend on `@gov.nasa.jpl.honeycomb/grafana` and compose `HoneycombPanel` with your own
+annotation types and drivers: see [pkg/grafana/README.md](pkg/grafana/README.md).
+
+## Packages
+
+Every package in `pkg/` is published to npm as `@gov.nasa.jpl.honeycomb/<name>`, built to
+ES modules with type declarations. How releases work: [RELEASING.md](RELEASING.md).
 
 ## Caspian App
 

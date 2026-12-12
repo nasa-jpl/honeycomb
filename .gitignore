@@ -44,4 +44,5 @@ ci/
 
 # Ignore the symlinked assets from
 # https://github.com/nasa-jpl/honeycomb-caspian-assets
-assets.packs/
+assets
+.packs/

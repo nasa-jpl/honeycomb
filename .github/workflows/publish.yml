@@ -1,98 +1,94 @@
+# Publishes every package in pkg/ to npm and attaches the Grafana plugin to the release,
+# when a GitHub release is published with a tag vMAJOR.MINOR.PATCH (or a prerelease such
+# as v0.2.0-rc.1, which goes to the `next` dist-tag). See RELEASING.md.
+#
+# npm authentication is trusted publishing (OIDC): no token is stored in the repository.
+# Each package's npm settings must name this repository and workflow file as its trusted
+# publisher. npm records provenance for every version it publishes.
 name: Publish Release
 
 on:
-    release:
-        types: [published]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
-    publish:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
-              with:
-                  # Important for Lerna to access full git history and tags
-                  fetch-depth: 0
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+      dist-tag: ${{ steps.tag.outputs.dist-tag }}
+    steps:
+      - id: tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::release tag $TAG is not vMAJOR.MINOR.PATCH[-prerelease]"
+            exit 1
+          fi
+          version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-* ]]; then echo "dist-tag=next" >> "$GITHUB_OUTPUT"; else echo "dist-tag=latest" >> "$GITHUB_OUTPUT"; fi
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: "22.x"
-                  registry-url: "https://registry.npmjs.org/"
+  npm:
+    needs: version
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm >= 11.5.1.
+      - run: npm install -g npm@11
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Set the release version in every package (not committed)
+        run: npx lerna version "${{ needs.version.outputs.version }}" --exact --force-publish --no-git-tag-version --no-push --yes
+      - run: node scripts/check-deps.mjs
+      - run: yarn build
+      - run: node scripts/check-packs.mjs
+      - run: yarn test --ci
+      - name: Publish to npm (${{ needs.version.outputs.dist-tag }})
+        # lerna publishes in dependency order and skips versions already on npm, so a
+        # failed run can be re-run.
+        run: npx lerna publish from-package --yes --no-git-reset --dist-tag "${{ needs.version.outputs.dist-tag }}"
 
-            - name: Install Dependencies
-              run: yarn install
-
-            - name: Configure Git User
-              run: |
-                  git config --global user.email "github-actions[bot]@users.noreply.github.com"
-                  git config --global user.name "github-actions[bot]"
-
-            - name: Get release tag
-              id: tag
-              run: |
-                  TAG="${GITHUB_REF##*/}"
-                  if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-                    echo "❌ Invalid tag format: $TAG (expected vMAJOR.MINOR.PATCH)"
-                    exit 1
-                  fi
-
-                  # Strip leading "v" if present
-                  VERSION="${TAG#v}"
-                  echo "tag=$TAG" >> $GITHUB_OUTPUT
-                  echo "version=$VERSION" >> $GITHUB_OUTPUT
-
-            - name: Set version in all packages
-              run: |
-                  npx lerna version ${{ steps.tag.outputs.version }} \
-                    --no-git-tag-version \
-                    --no-push \
-                    --force-publish \
-                    --yes
-
-            - name: Commit version bump
-              run: |
-                  git add .
-                  git commit -m "chore: set version to ${{ steps.tag.outputs.version }} [skip ci]" || echo "No changes to commit"
-
-            - name: Publish packages to npm
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-              run: |
-                  npx lerna publish from-package --yes
-
-    grafana:
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
-
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: "22.x"
-
-            - name: Install Dependencies
-              run: yarn install
-
-            - name: Set plugin version from tag
-              run: |
-                  VERSION="${GITHUB_REF##*/}"
-                  VERSION="${VERSION#v}"
-                  npm pkg set version="$VERSION" --prefix app/grafana
-
-            - name: Build and package Grafana plugin
-              run: |
-                  cd app/grafana
-                  yarn build
-                  yarn package
-
-            - name: Upload Grafana plugin zip to release
-              env:
-                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: |
-                  gh release upload "${GITHUB_REF##*/}" \
-                    app/grafana/jpl-honeycomb-panel.zip \
-                    --clobber
+  grafana-plugin:
+    needs: [version, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # upload the plugin zip to the release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: npx lerna version "${{ needs.version.outputs.version }}" --exact --force-publish --no-git-tag-version --no-push --yes
+      - run: npm pkg set version="${{ needs.version.outputs.version }}" --prefix app/grafana
+      - run: yarn build
+      - name: Build and package jpl-honeycomb-panel
+        working-directory: app/grafana
+        run: yarn build && yarn package
+      - name: Attach the plugin zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" app/grafana/jpl-honeycomb-panel.zip --clobber

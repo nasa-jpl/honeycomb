@@ -37,7 +37,8 @@
     "check:deps": "node scripts/check-deps.mjs",
     "sync:deps": "node scripts/sync-deps.mjs",
     "test": "jest",
-    "lint:packages": "node scripts/check-packs.mjs"
+    "lint:packages": "node scripts/check-packs.mjs",
+    "test:all": "HONEYCOMB_TEST_ALL=1 jest"
   },
   "engines": {
     "node": ">=22"

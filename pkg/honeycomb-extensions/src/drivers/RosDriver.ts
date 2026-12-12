@@ -1,6 +1,6 @@
 import { Driver } from '@gov.nasa.jpl.honeycomb/core';
 import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer';
-import { RosAnimatorTransformTracker } from './RosAnimatorTransformTracker';
+import { RosAnimatorTransformTracker } from './RosAnimatorTransformTracker.js';
 import { RosPointCloudTerrain, RenderMode } from '@gov.nasa.jpl.honeycomb/terrain-rendering';
 import * as Annotations from '@gov.nasa.jpl.honeycomb/telemetry-primitives';
 import { getInFrame } from '@gov.nasa.jpl.honeycomb/ros-transform-tracker';

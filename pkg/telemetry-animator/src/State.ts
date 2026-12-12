@@ -1,4 +1,4 @@
-import { TelemetryAnimator } from "./TelemetryAnimator";
+import { TelemetryAnimator } from "./TelemetryAnimator.js";
 
 export interface RobotState {
     x: number;

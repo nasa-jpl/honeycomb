@@ -5,7 +5,7 @@ import {
     Orientation,
     Pose,
     Position
-} from "./channel";
+} from "./channel.js";
 
 export interface SceneObjectPlacement {
     /**

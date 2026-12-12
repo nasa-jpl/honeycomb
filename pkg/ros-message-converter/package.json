@@ -1,7 +1,36 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/ros-message-converter",
-  "description": "Utility for converting cbor-raw ROSLibJS message contents to the content.",
   "version": "0.0.0",
+  "description": "Utility for converting cbor-raw ROSLibJS message contents to the content.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/ros-message-converter"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
     "@foxglove/rosmsg": "^2.0.0",
     "@foxglove/rosmsg-serialization": "^1.1.2",
@@ -9,10 +38,6 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "main": "./src/index.js",
-  "scripts": {
-    "test": "echo \"Warn: no test specified\""
+    "provenance": true
   }
 }

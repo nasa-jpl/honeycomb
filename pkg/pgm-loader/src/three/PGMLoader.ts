@@ -1,4 +1,4 @@
-import { PGMLoaderBase, type PGMResult } from '../base/PGMLoaderBase';
+import { PGMLoaderBase, type PGMResult } from '../base/PGMLoaderBase.js';
 import {
     DataTexture,
     DefaultLoadingManager,

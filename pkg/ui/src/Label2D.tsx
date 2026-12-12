@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { Object3D } from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-import { useHoneycomb } from './Context';
+import { useHoneycomb } from './Context.js';
 
 interface Label2DProps {
     parent: Object3D;

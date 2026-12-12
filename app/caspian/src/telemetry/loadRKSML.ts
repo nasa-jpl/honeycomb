@@ -1,4 +1,4 @@
-import { TransformAnimator } from '@gov.nasa.jpl.honeycomb/extensions/src/telemetry/TransformAnimator';
+import { TransformAnimator } from '@gov.nasa.jpl.honeycomb/extensions';
 
 async function loadRKSML(paths, options, manager) {
     const { RksmlLoader } = await import('@gov.nasa.jpl.honeycomb/rksml-loader');

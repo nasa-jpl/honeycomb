@@ -1,16 +1,38 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/scheduling-utilities",
-  "description": "Utilities for scheduling asynchronous tasks.",
   "version": "0.0.0",
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "scripts": {
-    "test": "jest"
+  "description": "Utilities for scheduling asynchronous tasks.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/scheduling-utilities"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

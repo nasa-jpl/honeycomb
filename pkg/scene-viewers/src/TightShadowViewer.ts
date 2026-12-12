@@ -1,11 +1,11 @@
 import { DirectionalLight, Vector3, Object3D, CameraHelper, Euler, Group, MathUtils } from 'three';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 type Constructor = new (...args: any) => Viewer;
 export function TightShadowViewerMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
-        private directionalLight: DirectionalLight;
-        private directionalLightHelper: CameraHelper;
+        /** @internal */ directionalLight: DirectionalLight;
+        /** @internal */ directionalLightHelper: CameraHelper;
         shadowTargets: Object3D[];
 
         constructor(...args: any) {

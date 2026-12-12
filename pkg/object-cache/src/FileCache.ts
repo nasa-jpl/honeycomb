@@ -1,4 +1,4 @@
-import { serialize, deserialize } from './utils';
+import { serialize, deserialize } from './utils.js';
 import path from 'path';
 import fsSync, { promises as fs } from 'fs';
 import tmp from 'tmp';

@@ -1,6 +1,6 @@
-import { Emitter } from './event';
-import { Event, Disposable } from './common';
-export { type Disposable } from './common';
+import { Emitter } from './event.js';
+import { Event, Disposable } from './common.js';
+export { type Disposable } from './common.js';
 
 const shortcutEvent: Event<any> = Object.freeze(function (callback, context?): Disposable {
     const handle = setTimeout(callback.bind(context), 0);

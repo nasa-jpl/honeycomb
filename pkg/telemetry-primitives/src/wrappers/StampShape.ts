@@ -1,6 +1,6 @@
 import { BackSide, NotEqualStencilFunc, ZeroStencilOp, CustomBlending, Mesh } from 'three';
-import { StencilShape } from './StencilShape';
-import { emptyRaycast } from './common';
+import { StencilShape } from './StencilShape.js';
+import { emptyRaycast } from './common.js';
 
 /**
  * Renders a color where the given shape intersects any data in the depth buffer.

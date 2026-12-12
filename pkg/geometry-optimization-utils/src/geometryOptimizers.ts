@@ -1,5 +1,5 @@
 import { getArrayMinMax, isFloatArray, TypedArray } from '@gov.nasa.jpl.honeycomb/common';
-import { toNormalizedByteArray } from './arrayConverters';
+import { toNormalizedByteArray } from './arrayConverters.js';
 import { BufferAttribute, BufferGeometry, GLBufferAttribute, InterleavedBufferAttribute } from 'three';
 
 function optimizeFloatBuffer(

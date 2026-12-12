@@ -1,44 +1,108 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/extensions",
-  "description": "File loaders, drivers, and other default extensions for Honeycomb.",
   "version": "0.0.0",
+  "description": "File loaders, drivers, and other default extensions for Honeycomb.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/honeycomb-extensions"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./ros": {
+      "types": "./dist/ros.d.ts",
+      "import": "./dist/ros.js",
+      "default": "./dist/ros.js"
+    },
+    "./tiles": {
+      "types": "./dist/tiles.d.ts",
+      "import": "./dist/tiles.js",
+      "default": "./dist/tiles.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
-    "3d-tiles-renderer": "^0.3.1",
-    "@gov.nasa.jpl.honeycomb/cahvore-utilities": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/camera-loader": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/core": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/frame-transformer": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/mars-sky": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/mixin-shaders": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/pgm-loader": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/sampler-2d": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/sgi-loader": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/telemetry-animator": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/telemetry-primitives": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/terrain-rendering": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/three-extensions": "^0.0.0",
-    "@gov.nasa.jpl.honeycomb/vicar-loader": "^0.0.0",
-    "buffer": "^6.0.3",
-    "bz2": "^1.0.1",
+    "@gov.nasa.jpl.honeycomb/cahvore-utilities": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/camera-loader": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/core": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/frame-transformer": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/mixin-shaders": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/pgm-loader": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/sampler-2d": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/scheduling-utilities": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/sgi-loader": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/telemetry-animator": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/telemetry-primitives": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/terrain-rendering": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/three-extensions": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/vicar-loader": "0.0.0",
     "geotiff": "^2.1.3",
-    "roslib": "^1.2.0",
-    "three": "^0.169.0",
     "urdf-loader": "^0.12.0",
     "utm-latlng": "^1.0.8",
     "xacro-parser": "^0.3.2"
   },
-  "main": "./src/index.ts",
-  "scripts": {
-    "test": "echo \"Warn: no test specified\""
+  "peerDependencies": {
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": "0.0.0",
+    "3d-tiles-renderer": ">=0.3.37 <0.3.46",
+    "bz2": "^1.0.1",
+    "roslib": "^1.2.0",
+    "three": ">=0.169.0 <0.170.0"
+  },
+  "devDependencies": {
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": "0.0.0",
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": "0.0.0",
+    "@types/lodash.merge": "^4.6.7",
+    "3d-tiles-renderer": "0.3.45",
+    "bz2": "^1.0.1",
+    "roslib": "^1.2.0",
+    "three": "0.169.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "provenance": true
   },
-  "sideEffects": false,
-  "type": "module",
-  "devDependencies": {
-    "@types/lodash.merge": "^4.6.7"
+  "peerDependenciesMeta": {
+    "3d-tiles-renderer": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/ros-message-converter": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/ros-transform-tracker": {
+      "optional": true
+    },
+    "@gov.nasa.jpl.honeycomb/rosbag-loader": {
+      "optional": true
+    },
+    "bz2": {
+      "optional": true
+    },
+    "roslib": {
+      "optional": true
+    }
   }
 }

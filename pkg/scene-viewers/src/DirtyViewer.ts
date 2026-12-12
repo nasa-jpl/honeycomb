@@ -1,6 +1,6 @@
 import { Scheduler, RENDER_PRIORITY, type CancellablePromiseTask } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 import { Camera, Scene, WebGLRenderer } from 'three';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 // Extension for Viewer that schedules a draw when "dirty" is set to true
 type Constructor = new (...args: any) => Viewer;
@@ -18,12 +18,12 @@ export function DirtyViewerMixin<TBase extends Constructor>(base: TBase) {
         }
 
         readonly isDirtyViewer = true;
-        private _staticRenderIteration = 0;
+        /** @internal */ _staticRenderIteration = 0;
 
         dirty: boolean = false;
-        private _dirty = false;
+        /** @internal */ _dirty = false;
 
-        private _scheduledRender?: CancellablePromiseTask<void>;
+        /** @internal */ _scheduledRender?: CancellablePromiseTask<void>;
 
         constructor(...args: any) {
             super(...args);
@@ -110,7 +110,7 @@ export function DirtyViewerMixin<TBase extends Constructor>(base: TBase) {
         }
 
         /* Private Functions */
-        protected updateRenderSchedule() {
+        /** @internal */ updateRenderSchedule() {
             // If we're enabled and dirty and there's no draw coming up then
             // schedule one
             if (this.enabled) {

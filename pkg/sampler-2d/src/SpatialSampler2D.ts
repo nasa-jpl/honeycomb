@@ -1,5 +1,5 @@
 import { TypedArray } from '@gov.nasa.jpl.honeycomb/common';
-import { Sampler2D } from './Sampler2D';
+import { Sampler2D } from './Sampler2D.js';
 
 /**
  * A sampler that contains members and functions for sampling with a 2D transform

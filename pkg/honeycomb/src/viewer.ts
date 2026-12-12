@@ -6,11 +6,11 @@ import { InteractionManager } from '@gov.nasa.jpl.honeycomb/interaction-manager'
 import { Viewer } from '@gov.nasa.jpl.honeycomb/scene-viewers';
 import { type StateBase } from '@gov.nasa.jpl.honeycomb/common';
 
-import { recursivelyUnregister, recursivelyRegister } from './viewerUtils';
-import { Driver } from './Driver';
-import { AnimatedViewer } from './AnimatedViewer';
-import { isRobot } from './utils';
-import { SceneObjectPlacement } from './scene';
+import { recursivelyUnregister, recursivelyRegister } from './viewerUtils.js';
+import { Driver } from './Driver.js';
+import { AnimatedViewer } from './AnimatedViewer.js';
+import { isRobot } from './utils.js';
+import { SceneObjectPlacement } from './scene.js';
 
 const tempVec3 = new Vector3();
 const TAG_TOGGLE_LAYER = 0;
@@ -26,7 +26,7 @@ export function ViewerMixin<T extends StateBase, TBase extends Constructor>(base
         focusTarget?: Object3D;
 
         meshes: Set<Mesh>;
-        protected _debouncer: Debouncer;
+        /** @internal */ _debouncer: Debouncer;
 
         drivers: Record<string, Driver<Partial<T>>>;
 
@@ -510,11 +510,11 @@ export function ViewerMixin<T extends StateBase, TBase extends Constructor>(base
         }
 
         /* Private Functions */
-        private _debounceRerunTags() {
+        /** @internal */ _debounceRerunTags() {
             this._debouncer.run('rerun-tags', () => this._rerunTags(), RENDER_PRIORITY - 1);
         }
 
-        private _rerunTags() {
+        /** @internal */ _rerunTags() {
             const tags = this.tags;
             const disabledTags = this.disabledTags;
             let expr = '';

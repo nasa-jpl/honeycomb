@@ -1,7 +1,36 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/rosbag-loader",
-  "description": "Loader and parser for processing rosbag files.",
   "version": "0.0.0",
+  "description": "Loader and parser for processing rosbag files.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/rosbag-loader"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/RosbagLoader.d.ts",
+      "import": "./dist/RosbagLoader.js",
+      "default": "./dist/RosbagLoader.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/RosbagLoader.js",
+  "module": "./dist/RosbagLoader.js",
+  "types": "./dist/RosbagLoader.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
     "@foxglove/rosbag": "^0.1.2",
     "@foxglove/rostime": "^1.1.0",
@@ -10,15 +39,8 @@
   "devDependencies": {
     "jsdom": "^17.0.0"
   },
-  "main": "src/RosbagLoader.js",
-  "module": "src/RosbagLoader.js",
-  "scripts": {
-    "test": "jest"
-  },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

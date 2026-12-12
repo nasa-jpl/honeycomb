@@ -1,5 +1,5 @@
-import { Sampler2D } from "./Sampler2D";
-import { SpatialSampler2D } from "./SpatialSampler2D";
+import { Sampler2D } from "./Sampler2D.js";
+import { SpatialSampler2D } from "./SpatialSampler2D.js";
 
 /**
  * A sampler that stores each channel as a separate sampler and samples

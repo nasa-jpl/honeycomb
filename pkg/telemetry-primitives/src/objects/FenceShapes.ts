@@ -1,10 +1,10 @@
 import { ShaderLib, DoubleSide, Mesh } from 'three';
 
-import { BoxAnnotation } from '../shapes/BoxAnnotation';
-import { CylinderAnnotation } from '../shapes/CylinderAnnotation';
-import { HexagonAnnotation } from '../shapes/HexagonAnnotation';
-import { SphereAnnotation } from '../shapes/SphereAnnotation';
-import { TriangleAnnotation } from '../shapes/TriangleAnnotation';
+import { BoxAnnotation } from '../shapes/BoxAnnotation.js';
+import { CylinderAnnotation } from '../shapes/CylinderAnnotation.js';
+import { HexagonAnnotation } from '../shapes/HexagonAnnotation.js';
+import { SphereAnnotation } from '../shapes/SphereAnnotation.js';
+import { TriangleAnnotation } from '../shapes/TriangleAnnotation.js';
 
 import { Mixins, getMaterialClass } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
 const { FenceFromHeightMixin } = Mixins;

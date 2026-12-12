@@ -1,2 +1,2 @@
-export * from './base/PGMLoaderBase';
-export * from './three/PGMLoader';
+export * from './base/PGMLoaderBase.js';
+export * from './three/PGMLoader.js';

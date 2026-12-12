@@ -1,5 +1,5 @@
 import { CameraHelper, DirectionalLight, Group, Vector3 } from "three";
-import { Viewer } from "./Viewer";
+import { Viewer } from "./Viewer.js";
 
 const unitX = new Vector3(1, 0, 0);
 const tempVec3a = new Vector3();

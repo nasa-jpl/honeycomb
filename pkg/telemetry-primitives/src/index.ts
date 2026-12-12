@@ -1,35 +1,35 @@
-export * from './base/Annotation';
+export * from './base/Annotation.js';
 
 // shapes
-export * from './shapes/ShapeAnnotation';
-export * from './shapes/BoxAnnotation';
-export * from './shapes/CylinderAnnotation';
-export * from './shapes/InstancedCylinderAnnotation';
-export * from './shapes/FrustumAnnotation';
-export * from './shapes/LinearFrustumAnnotation';
-export * from './shapes/HexagonAnnotation';
-export * from './shapes/SphereAnnotation';
-export * from './shapes/TriangleAnnotation';
-export * from './shapes/StadiumAnnotation';
+export * from './shapes/ShapeAnnotation.js';
+export * from './shapes/BoxAnnotation.js';
+export * from './shapes/CylinderAnnotation.js';
+export * from './shapes/InstancedCylinderAnnotation.js';
+export * from './shapes/FrustumAnnotation.js';
+export * from './shapes/LinearFrustumAnnotation.js';
+export * from './shapes/HexagonAnnotation.js';
+export * from './shapes/SphereAnnotation.js';
+export * from './shapes/TriangleAnnotation.js';
+export * from './shapes/StadiumAnnotation.js';
 
 // lines
-export * from './lineShapes/LineAnnotation';
-export * from './lineShapes/CircleLineAnnotation';
-export * from './lineShapes/SquareLineAnnotation';
-export * from './lineShapes/TriangleLineAnnotation';
-export * from './lineShapes/StadiumLineAnnotation';
+export * from './lineShapes/LineAnnotation.js';
+export * from './lineShapes/CircleLineAnnotation.js';
+export * from './lineShapes/SquareLineAnnotation.js';
+export * from './lineShapes/TriangleLineAnnotation.js';
+export * from './lineShapes/StadiumLineAnnotation.js';
 
 // wrappers
-export * from './wrappers/StencilShape';
-export * from './wrappers/StampShape';
+export * from './wrappers/StencilShape.js';
+export * from './wrappers/StampShape.js';
 
 // mixins
-export * from './mixins/LabeledMixin';
+export * from './mixins/LabeledMixin.js';
 
 // objects
-export * from './objects/ArrowGeometry';
-export * from './objects/AxesObject';
-export * from './objects/KeepZoneShapes';
-export * from './objects/FenceShapes';
-export * from './objects/LabeledVertex';
-export * from './objects/WedgePlane';
+export * from './objects/ArrowGeometry.js';
+export * from './objects/AxesObject.js';
+export * from './objects/KeepZoneShapes.js';
+export * from './objects/FenceShapes.js';
+export * from './objects/LabeledVertex.js';
+export * from './objects/WedgePlane.js';

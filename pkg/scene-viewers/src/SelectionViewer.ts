@@ -1,5 +1,5 @@
-import { Viewer } from './Viewer';
-import { PixelOutlinePass } from './passes/PixelOutlinePass';
+import { Viewer } from './Viewer.js';
+import { PixelOutlinePass } from './passes/PixelOutlinePass.js';
 import { Color, Object3D, Scene } from 'three';
 
 type Constructor = new (...args: any) => Viewer & { dirty: boolean };

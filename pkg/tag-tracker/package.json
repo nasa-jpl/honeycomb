@@ -1,19 +1,41 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/tag-tracker",
-  "description": "Class for adding, tracking, and querying objects with associated tags.",
   "version": "0.0.0",
-  "dependencies": {
-    "@gov.nasa.jpl.honeycomb/event-dispatcher": "^0.0.0"
+  "description": "Class for adding, tracking, and querying objects with associated tags.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/tag-tracker"
   },
-  "main": "src/TagTracker.ts",
-  "module": "src/TagTracker.ts",
-  "scripts": {
-    "test": "jest"
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/TagTracker.d.ts",
+      "import": "./dist/TagTracker.js",
+      "default": "./dist/TagTracker.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/TagTracker.js",
+  "module": "./dist/TagTracker.js",
+  "types": "./dist/TagTracker.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/event-dispatcher": "0.0.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

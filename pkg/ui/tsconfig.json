@@ -1,0 +1,28 @@
+{
+    "extends": "../../tsconfig.build.json",
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "tsBuildInfoFile": "dist/.tsbuildinfo"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/**/*.test.*"
+    ],
+    "references": [
+        {
+            "path": "../honeycomb"
+        },
+        {
+            "path": "../event-dispatcher"
+        },
+        {
+            "path": "../scene-viewers"
+        },
+        {
+            "path": "../scheduling-utilities"
+        }
+    ]
+}

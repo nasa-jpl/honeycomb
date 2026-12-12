@@ -1,6 +1,6 @@
 import { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
-import { TelemetryAnimator } from './TelemetryAnimator';
-import { binarySearchFindFrame } from './utils';
+import { TelemetryAnimator } from './TelemetryAnimator.js';
+import { binarySearchFindFrame } from './utils.js';
 
 /**
  * A general reusable animator that can draw discrete frames. These

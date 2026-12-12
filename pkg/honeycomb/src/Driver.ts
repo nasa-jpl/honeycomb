@@ -1,7 +1,7 @@
-import { SubLoadingManager } from './SubLoadingManager';
-import { StateDiff } from './StateDiff';
-import { LoadingManager } from '.';
-import { AnimatedViewer } from './AnimatedViewer';
+import { SubLoadingManager } from './SubLoadingManager.js';
+import { StateDiff } from './StateDiff.js';
+import { LoadingManager } from './index.js';
+import { AnimatedViewer } from './AnimatedViewer.js';
 
 const CHANGED_STATE_DIFF = new StateDiff(true);
 

@@ -3,7 +3,7 @@ import { ExtendedShaderMaterial } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
 import { TilesRenderer } from '3d-tiles-renderer';
 import { Group, UniformsLib, UniformsUtils, MathUtils, MeshPhongMaterial, Object3D } from 'three';
 
-import * as pathM from 'path';
+import { resolveUrl } from '@gov.nasa.jpl.honeycomb/common';
 
 const priorityCallback = (a: any, b: any) => {
 
@@ -248,7 +248,7 @@ class TilesRendererDriver extends Driver<object> {
                             const splits = url.split(/[\\/]/g);
                             splits.pop();
                             const basePath = splits.join('/');
-                            tileset.uri = pathM.resolve(basePath, tileset.uri);
+                            tileset.uri = resolveUrl(basePath, tileset.uri);
                             return tileset;
                         });
                         this.initTilesRenderers(scenePaths);

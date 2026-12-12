@@ -1,6 +1,6 @@
 import { Debouncer } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 import type { HoneycombEvent } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
-import { TelemetryAnimator } from './TelemetryAnimator';
+import { TelemetryAnimator } from './TelemetryAnimator.js';
 import type { StateBase } from '@gov.nasa.jpl.honeycomb/common';
 
 /**

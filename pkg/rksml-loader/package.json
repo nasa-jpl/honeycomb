@@ -1,16 +1,38 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/rksml-loader",
-  "description": "Loader and parser for the RKSML telemetry format.",
   "version": "0.0.0",
-  "main": "src/RksmlLoader.js",
-  "module": "src/RksmlLoader.js",
-  "scripts": {
-    "test": "jest"
+  "description": "Loader and parser for the RKSML telemetry format.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/rksml-loader"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/RksmlLoader.d.ts",
+      "import": "./dist/RksmlLoader.js",
+      "default": "./dist/RksmlLoader.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/RksmlLoader.js",
+  "module": "./dist/RksmlLoader.js",
+  "types": "./dist/RksmlLoader.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

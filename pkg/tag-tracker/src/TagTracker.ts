@@ -10,6 +10,70 @@ function isExpression(expression: string) {
     return /[&|()!=<>~\s\n\r]/.test(expression);
 }
 
+type TagPredicate = (set: Set<string>) => boolean;
+
+/**
+ * Parses a tag expression: tag names combined with `!`, `&&`, `||` and parentheses, with
+ * JavaScript precedence (`!` binds tightest, then `&&`, then `||`). Builds closures rather
+ * than generated code, so it needs no `eval` (and no CSP `unsafe-eval`).
+ */
+function parseExpression(expression: string): TagPredicate {
+    const tokens = expression.match(/&&|\|\||[!()]|[^&|()!=<>~\s]+|\S/g) ?? [];
+    let pos = 0;
+    const fail = (what: string): never => {
+        throw new Error(`Tag expression '${expression}': ${what}`);
+    };
+    const peek = () => tokens[pos];
+
+    const parseOr = (): TagPredicate => {
+        const terms = [parseAnd()];
+        while (peek() === '||') {
+            pos++;
+            terms.push(parseAnd());
+        }
+        return terms.length === 1 ? terms[0] : set => terms.some(t => t(set));
+    };
+    const parseAnd = (): TagPredicate => {
+        const terms = [parseNot()];
+        while (peek() === '&&') {
+            pos++;
+            terms.push(parseNot());
+        }
+        return terms.length === 1 ? terms[0] : set => terms.every(t => t(set));
+    };
+    const parseNot = (): TagPredicate => {
+        if (peek() === '!') {
+            pos++;
+            const inner = parseNot();
+            return set => !inner(set);
+        }
+        return parseAtom();
+    };
+    const parseAtom = (): TagPredicate => {
+        const tok = tokens[pos++];
+        if (tok === undefined) {
+            return fail('unexpected end');
+        }
+        if (tok === '(') {
+            const inner = parseOr();
+            if (tokens[pos++] !== ')') {
+                fail('missing )');
+            }
+            return inner;
+        }
+        if (/^(&&|\|\||[!()]|[&|=<>~])$/.test(tok)) {
+            fail(`unexpected '${tok}'`);
+        }
+        return set => set.has(tok);
+    };
+
+    const predicate = parseOr();
+    if (pos < tokens.length) {
+        fail(`unexpected '${tokens[pos]}'`);
+    }
+    return predicate;
+}
+
 /**
  * Prebuilds the expression evaluation function to use with the {@link #TagTracker#getObjects getObjects} function.
  * This can be faster than building the function on the fly.
@@ -18,9 +82,7 @@ function isExpression(expression: string) {
  * @returns {Function}
  */
 function compileExpression<T extends (...args: any[]) => boolean>(expression: string): T {
-    const exp = expression.replace(/[^&|()!=<>~\s]+/g, tag => `set.has('${tag}')`);
-    const body = `return ${exp};`;
-    return new Function('set', body) as T;
+    return parseExpression(expression) as unknown as T;
 }
 
 // TODO: This will keep a handle to the objects indefinitely unless all

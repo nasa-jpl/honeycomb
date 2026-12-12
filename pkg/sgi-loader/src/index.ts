@@ -1,2 +1,2 @@
-export * from './base/SGILoaderBase';
-export * from './three/SGILoader';
+export * from './base/SGILoaderBase.js';
+export * from './three/SGILoader.js';

@@ -1,6 +1,6 @@
 import { VicarResult, loadVicorLabel } from '@gov.nasa.jpl.honeycomb/vicar-loader';
 
-import { HeightMapTerrain } from './base/HeightMapTerrain';
+import { HeightMapTerrain } from './base/HeightMapTerrain.js';
 import { Vector2, MathUtils, BufferGeometry } from 'three';
 
 class BlendedVicarTerrain extends HeightMapTerrain {

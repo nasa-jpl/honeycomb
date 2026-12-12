@@ -1,6 +1,6 @@
 import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer';
-import { LabeledMixin } from '../mixins/LabeledMixin';
-import { SphereAnnotation } from '../shapes/SphereAnnotation';
+import { LabeledMixin } from '../mixins/LabeledMixin.js';
+import { SphereAnnotation } from '../shapes/SphereAnnotation.js';
 import { Camera, Renderer, Scene, WebGLRenderer } from 'three';
 
 /**

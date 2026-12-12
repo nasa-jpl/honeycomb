@@ -1,23 +1,56 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/object-cache",
-  "description": "Copies and caches Javascript objects for quick read and writes from disk if available.",
   "version": "0.0.0",
+  "description": "Copies and caches Javascript objects for quick read and writes from disk if available.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/object-cache"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/browser.d.ts",
+      "node": {
+        "types": "./dist/node.d.ts",
+        "import": "./dist/node.js",
+        "default": "./dist/node.js"
+      },
+      "import": "./dist/browser.js",
+      "default": "./dist/browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/browser.js",
+  "module": "./dist/browser.js",
+  "types": "./dist/browser.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
     "tmp": "^0.2.1"
   },
   "devDependencies": {
+    "@types/node": "^20.8.7",
     "@types/tmp": "^0.2.3"
   },
-  "browser": "src/browser.ts",
-  "main": "src/node.ts",
-  "module": "src/node.ts",
-  "scripts": {
-    "test": "jest"
+  "honeycomb": {
+    "node": [
+      "fs",
+      "path"
+    ]
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

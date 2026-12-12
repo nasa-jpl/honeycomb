@@ -1,5 +1,5 @@
 import { BufferGeometry, ShaderLibShader } from 'three';
-import { Terrain } from './Terrain';
+import { Terrain } from './Terrain.js';
 import { OptimizedPlaneBufferGeometry } from '@gov.nasa.jpl.honeycomb/three-extensions';
 
 /**

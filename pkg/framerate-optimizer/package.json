@@ -1,17 +1,41 @@
 {
-    "name": "@gov.nasa.jpl.honeycomb/framerate-optimizer",
-    "description": "Library for tracking and iteratively improving page framerate over time",
-    "version": "0.0.0",
-    "main": "src/Optimizer.ts",
-    "module": "src/Optimizer.ts",
-    "scripts": {
-        "test": "echo \"Warn: no test specified\""
+  "name": "@gov.nasa.jpl.honeycomb/framerate-optimizer",
+  "version": "0.0.0",
+  "description": "Library for tracking and iteratively improving page framerate over time",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/framerate-optimizer"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/Optimizer.d.ts",
+      "import": "./dist/Optimizer.js",
+      "default": "./dist/Optimizer.js"
     },
-    "publishConfig": {
-        "access": "public",
-        "registry": "https://registry.npmjs.org/"
-    },
-    "sideEffects": false,
-    "type": "module",
-    "gitHead": "d671cf0fcdba4a75b37ab8a9b948067f0d5e99ba"
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/Optimizer.js",
+  "module": "./dist/Optimizer.js",
+  "types": "./dist/Optimizer.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

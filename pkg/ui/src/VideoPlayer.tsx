@@ -4,8 +4,8 @@ import { Viewer } from '@gov.nasa.jpl.honeycomb/core';
 import type { IEventDispatcher } from '@gov.nasa.jpl.honeycomb/event-dispatcher';
 import { Debouncer } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 
-import { ViewerContainer } from './ViewerContainer';
-import { EventWatcher } from './EventWatcher';
+import { ViewerContainer } from './ViewerContainer.js';
+import { EventWatcher } from './EventWatcher.js';
 
 export interface VideoPlayerBarProps {
     startTime: number;

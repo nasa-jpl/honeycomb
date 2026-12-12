@@ -1,5 +1,5 @@
 import { Mesh, SphereGeometry, ShaderMaterial, UniformsUtils, BackSide, Color, Vector3 } from 'three';
-import { MarsSkyShader } from './MarsSkyShader';
+import { MarsSkyShader } from './MarsSkyShader.js';
 
 type ColorChannel = "r" | "g" | "b";
 

@@ -1,4 +1,6 @@
-export * from './kin';
-export * from "./loader";
-export * from "./utils";
-export * as Ros from './ros';
+export * from './kin.js';
+export * from "./loader.js";
+export * from "./utils.js";
+export * from "./objects.js";
+export * from "./url.js";
+export * as Ros from './ros.js';

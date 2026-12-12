@@ -135,32 +135,14 @@ const createConfig = (config, currentDirectory) => env => {
                         },
                     },
                 },
-                {
-                    test: /\.worker\.js$/,
-                    use: [
-                        // GLOBALS.__DEV__ || isElectron ? undefined : babelLoader(),
-                        {
-                            loader: 'worker-loader',
-                            options: {
-                                inline: 'fallback',
-                            },
-                        },
-                    ],
-                },
+                // Honeycomb packages load workers with `new Worker(new URL('./x.worker.js', import.meta.url))`,
+                // which webpack 5 bundles natively.
                 {
                     test: /\.(css)$/,
                     use: [MiniCssExtractPlugin.loader, cssLoader(true), postCSSLoader()],
                 },
-                {
-                    // needed for view cube loading
-                    test: /\.(png|fbx)$/i,
-                    include: path.resolve(currentDirectory, '../../'),
-                    use: [
-                        {
-                            loader: 'url-loader',
-                        },
-                    ],
-                },
+                // Package assets (view-cube models and textures) are referenced with
+                // `new URL('./x', import.meta.url)` and emitted by webpack 5 as asset modules.
             ],
         },
     };

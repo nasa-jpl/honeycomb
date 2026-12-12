@@ -1,53 +1,42 @@
 import { Loaders } from '@gov.nasa.jpl.honeycomb/core';
-import { loadGLTF } from './models/gltfModelLoader';
-import { loadCollada } from './models/colladaModelLoader';
-import { loadSTL } from './models/stlModelLoader';
-import { loadFBX } from './models/fbxModelLoader';
-import { loadObj } from './models/objModelLoader';
-import { loadURDF } from './models/urdfModelLoader';
-import { loadXacro } from './models/xacroModelLoader';
-import { loadVicarHeightMap } from './models/vicarModelLoader';
-import { loadPGMHeightMap } from './models/pgmModelLoader';
-import { loadGeoTiff } from './models/geoTiffModelLoader';
+import { loadGLTF } from './models/gltfModelLoader.js';
+import { loadCollada } from './models/colladaModelLoader.js';
+import { loadSTL } from './models/stlModelLoader.js';
+import { loadFBX } from './models/fbxModelLoader.js';
+import { loadObj } from './models/objModelLoader.js';
+import { loadURDF } from './models/urdfModelLoader.js';
+import { loadXacro } from './models/xacroModelLoader.js';
+import { loadVicarHeightMap } from './models/vicarModelLoader.js';
+import { loadPGMHeightMap } from './models/pgmModelLoader.js';
+import { loadGeoTiff } from './models/geoTiffModelLoader.js';
 
-export * from './drivers/KinematicsDriver';
-export * from './drivers/AnnotationDriver';
-import { loadRos } from './telemetry/loadRos';
-import { loadCSV } from './telemetry/loadCSV';
+export * from './drivers/KinematicsDriver.js';
+export * from './drivers/AnnotationDriver.js';
+export { TransformAnimator } from './telemetry/TransformAnimator.js';
+import { loadCSV } from './telemetry/loadCSV.js';
 
 import {
     loadSGITextureFunction,
     loadPGMTextureFunction,
     loadTextureFunction,
-} from './textures/loadTextureFunctions';
+} from './textures/loadTextureFunctions.js';
 
+/**
+ * Registers the model, texture and CSV telemetry loaders and the camera and kinematics
+ * drivers. ROS and 3D Tiles are separate entry points: `registerRosLoaders` from
+ * `@gov.nasa.jpl.honeycomb/extensions/ros` and `registerTilesLoaders` from
+ * `@gov.nasa.jpl.honeycomb/extensions/tiles`.
+ */
 export function registerCommonLoaders() {
     Loaders.registerDriver('CameraDisplayDriver', async (options, manager) => {
-        const { CameraDisplayDriver } = await import('./drivers/CameraDisplayDriver');
+        const { CameraDisplayDriver } = await import('./drivers/CameraDisplayDriver.js');
         return new CameraDisplayDriver(options, manager);
-    });
-
-    Loaders.registerDriver('TilesRendererDriver', async (options, manager) => {
-        const { TilesRendererDriver } = await import('./drivers/TilesRendererDriver');
-        return new TilesRendererDriver(options, manager);
-    });
-
-    Loaders.registerTelemetryAnimatorLoader(['ros', 'rosbag'], loadRos);
-
-    Loaders.registerDriver('RosDriver', async ( options, manager ) => {
-        const { RosDriver } = await import('./drivers/RosDriver');
-        return new RosDriver(options);
-    });
-
-    Loaders.registerDriver('KinematicsDriver', async ( options, manager ) => {
-        const { KinematicsDriver } = await import('./drivers/KinematicsDriver');
-        return new KinematicsDriver(manager, options);
     });
 
     Loaders.registerTelemetryAnimatorLoader('csv', loadCSV);
 
     Loaders.registerDriver('KinematicsDriver', async (_, manager) => {
-        const { KinematicsDriver } = await import('./drivers/KinematicsDriver');
+        const { KinematicsDriver } = await import('./drivers/KinematicsDriver.js');
         return new KinematicsDriver(manager);
     });
 

@@ -4,5 +4,13 @@
   "packages": [
     "pkg/*"
   ],
-  "npmClient": "yarn"
+  "npmClient": "yarn",
+  "command": {
+    "version": {
+      "exact": true
+    },
+    "publish": {
+      "verifyAccess": false
+    }
+  }
 }

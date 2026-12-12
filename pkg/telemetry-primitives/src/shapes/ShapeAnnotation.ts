@@ -1,5 +1,5 @@
 import { Material } from 'three';
-import { MeshAnnotation, InstancedMeshAnnotation } from '../base/Annotation';
+import { MeshAnnotation, InstancedMeshAnnotation } from '../base/Annotation.js';
 
 export class ShapeAnnotation extends MeshAnnotation {
     constructor(material?: Material) {

@@ -1,5 +1,5 @@
-import { AnimatedViewer } from "./AnimatedViewer";
-import { Annotation } from "./channel";
+import { AnimatedViewer } from "./AnimatedViewer.js";
+import { Annotation } from "./channel.js";
 
 export enum AnnotationSchemaDataModel {
     /**

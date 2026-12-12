@@ -15,9 +15,9 @@ import {
     Material
 } from 'three';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { Object3DMaterial, ShaderReplacement } from './ShaderReplacement';
+import { Object3DMaterial, ShaderReplacement } from './ShaderReplacement.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
-import { isPsuedoObject } from '@gov.nasa.jpl.honeycomb/core';
+import { isPsuedoObject } from '@gov.nasa.jpl.honeycomb/common';
 
 const originalClearColor = new Color();
 const compositeShader = {

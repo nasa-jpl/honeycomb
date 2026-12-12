@@ -1,6 +1,6 @@
 import { Loaders, LoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 import { LoaderUtils, Object3D } from 'three';
-import type { URDFOptions } from './urdfModelLoader';
+import type { URDFOptions } from './urdfModelLoader.js';
 
 function loadXacro(path: string, options: Partial<URDFOptions>, manager: LoadingManager): Promise<Object3D> {
     return new Promise((resolve, reject) => {

@@ -1,16 +1,41 @@
 {
   "name": "@gov.nasa.jpl.honeycomb/event-dispatcher",
-  "description": "Class for registering for and dispatching events.",
   "version": "0.0.0",
-  "main": "src/EventDispatcher.ts",
-  "module": "src/EventDispatcher.ts",
-  "scripts": {
-    "test": "echo \"Warn: no test specified\""
+  "description": "Class for registering for and dispatching events.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasa-jpl/honeycomb.git",
+    "directory": "pkg/event-dispatcher"
+  },
+  "homepage": "https://github.com/nasa-jpl/honeycomb#readme",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/EventDispatcher.d.ts",
+      "import": "./dist/EventDispatcher.js",
+      "default": "./dist/EventDispatcher.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/EventDispatcher.js",
+  "module": "./dist/EventDispatcher.js",
+  "types": "./dist/EventDispatcher.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@gov.nasa.jpl.honeycomb/common": "0.0.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "sideEffects": false,
-  "type": "module"
+    "provenance": true
+  }
 }

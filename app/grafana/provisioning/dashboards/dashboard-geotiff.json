@@ -120,7 +120,7 @@
                 "parseCollision": false,
                 "parseVisual": true
               },
-              "path": "./public/plugins/jpl-honeycomb-panel/static/24584_Curiosity_static.glb"
+              "path": "./public/plugins/jpl-honeycomb-panel/demo-assets/24584_Curiosity_static.glb"
             },
             "name": "Rover",
             "orientation": {
@@ -473,7 +473,7 @@
                 "orthophotoPath": "naip_orthophoto_rendered.tif",
                 "zScale": -1
               },
-              "path": "./public/plugins/jpl-honeycomb-panel/static/usgs_one_meter.tif"
+              "path": "./public/plugins/jpl-honeycomb-panel/demo-assets/usgs_one_meter.tif"
             },
             "name": "Arroyo Terrain",
             "orientation": {

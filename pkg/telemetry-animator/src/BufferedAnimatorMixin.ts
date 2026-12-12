@@ -1,8 +1,8 @@
 import type { CancellablePromise } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
-import { TelemetryAnimator, type TelemetryAnimatorForEachFrame } from './TelemetryAnimator';
-import { rollUpState, copyOnTo } from './utils';
+import { TelemetryAnimator, type TelemetryAnimatorForEachFrame } from './TelemetryAnimator.js';
+import { rollUpState, copyOnTo } from './utils.js';
 import type { Frame, StateBase } from '@gov.nasa.jpl.honeycomb/common';
-import { CancellationToken, CancellationTokenSource } from '@gov.nasa.jpl.honeycomb/scheduling-utilities/src/cancellation';
+import { CancellationToken, CancellationTokenSource } from '@gov.nasa.jpl.honeycomb/scheduling-utilities';
 
 // TODO: Add a job system or something requests and be easily triaged and picked up
 // so unneeded jobs can be cancelled. This should happen at the file-read level, though,
@@ -61,11 +61,11 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
         chunkSize: number;
         buffer: number;
 
-        private _awaiting: boolean;
-        private _currChunk: number;
-        private _actualTime: number;
-        private _workingId: number;
-        private _knownEndTime: number;
+        /** @internal */ _awaiting: boolean;
+        /** @internal */ _currChunk: number;
+        /** @internal */ _actualTime: number;
+        /** @internal */ _workingId: number;
+        /** @internal */ _knownEndTime: number;
 
         bufferedFrames: BufferChunk<T>[] = [];
 
@@ -154,7 +154,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
          * @param time Starting time to get frame for
          * @param length Length of time to request frame chunks on
          */
-        private _getFrames(time: number, length: number): CancellablePromise<Frame<T>[]> {
+        /** @internal */ _getFrames(time: number, length: number): CancellablePromise<Frame<T>[]> {
             const source = new CancellationTokenSource();
             const promise = this.getFrames(time, length, source.token);
             return {
@@ -369,7 +369,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
         }
 
         /* Private Functions */
-        protected async _step(delta: number) {
+        /** @internal */ async _step(delta: number) {
             if (this._disposed) {
                 return;
             }
@@ -484,7 +484,7 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
             }
         }
 
-        protected _reset() {
+        /** @internal */ _reset() {
             super._reset();
             this._actualTime = -1;
             this._currChunk = -1;

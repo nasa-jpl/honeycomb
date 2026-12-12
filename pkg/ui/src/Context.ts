@@ -1,8 +1,8 @@
 import { createContext, useContext } from "react";
 import type { Viewer as BaseViewer } from "@gov.nasa.jpl.honeycomb/scene-viewers";
 import type { LoadingManager, Viewer } from "@gov.nasa.jpl.honeycomb/core";
-import { Registry } from "./Registry";
-import { AnnotationRegistryItem } from "./Annotation";
+import { Registry } from "./Registry.js";
+import { AnnotationRegistryItem } from "./Annotation.js";
 
 export interface HoneycombContextState<ViewerT extends BaseViewer = Viewer> {
     viewer: ViewerT;

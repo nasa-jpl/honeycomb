@@ -1,5 +1,5 @@
 import { SphereGeometry, Material } from 'three';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 
 const sphereGeometry = new SphereGeometry(1, 32, 32);
 

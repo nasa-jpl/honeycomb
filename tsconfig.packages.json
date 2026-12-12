@@ -1,0 +1,107 @@
+{
+    "files": [],
+    "references": [
+        {
+            "path": "pkg/arksml-loader"
+        },
+        {
+            "path": "pkg/cahvore-utilities"
+        },
+        {
+            "path": "pkg/camera-loader"
+        },
+        {
+            "path": "pkg/common"
+        },
+        {
+            "path": "pkg/event-dispatcher"
+        },
+        {
+            "path": "pkg/frame-transformer"
+        },
+        {
+            "path": "pkg/framerate-optimizer"
+        },
+        {
+            "path": "pkg/geometry-optimization-utils"
+        },
+        {
+            "path": "pkg/grafana"
+        },
+        {
+            "path": "pkg/honeycomb"
+        },
+        {
+            "path": "pkg/honeycomb-extensions"
+        },
+        {
+            "path": "pkg/interaction-manager"
+        },
+        {
+            "path": "pkg/mars-sky"
+        },
+        {
+            "path": "pkg/mixin-shaders"
+        },
+        {
+            "path": "pkg/model-cache"
+        },
+        {
+            "path": "pkg/object-cache"
+        },
+        {
+            "path": "pkg/pds-loader"
+        },
+        {
+            "path": "pkg/pgm-loader"
+        },
+        {
+            "path": "pkg/rksml-loader"
+        },
+        {
+            "path": "pkg/ros-message-converter"
+        },
+        {
+            "path": "pkg/ros-transform-tracker"
+        },
+        {
+            "path": "pkg/rosbag-loader"
+        },
+        {
+            "path": "pkg/sampler-2d"
+        },
+        {
+            "path": "pkg/scene-viewers"
+        },
+        {
+            "path": "pkg/scheduling-utilities"
+        },
+        {
+            "path": "pkg/sgi-loader"
+        },
+        {
+            "path": "pkg/tag-tracker"
+        },
+        {
+            "path": "pkg/telemetry-animator"
+        },
+        {
+            "path": "pkg/telemetry-primitives"
+        },
+        {
+            "path": "pkg/terrain-rendering"
+        },
+        {
+            "path": "pkg/three-extensions"
+        },
+        {
+            "path": "pkg/ui"
+        },
+        {
+            "path": "pkg/vicar-loader"
+        },
+        {
+            "path": "pkg/view-cube"
+        }
+    ]
+}

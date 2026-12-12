@@ -104,7 +104,7 @@ function parseLabels(s: string) {
     const lines = s.split(/\n/g).filter(v => !! v.trim());
 
     // Generate an interleaved array of names and values
-    const tokens = [];
+    const tokens: string[] = [];
     for (let i = 0, l = lines.length; i < l; i++) {
         const line = lines[i];
         if (/=/.test(line)) {

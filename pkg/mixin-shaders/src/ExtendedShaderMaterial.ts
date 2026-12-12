@@ -1,5 +1,5 @@
 import { ShaderMaterial, UniformsUtils } from 'three';
-import { applyMixins } from './utils';
+import { applyMixins } from './utils.js';
 
 class ExtendedShaderMaterial extends ShaderMaterial {
     binnedPointsScale: number = 0;

@@ -1,6 +1,6 @@
 import { Frame } from '@gov.nasa.jpl.honeycomb/common';
-import { TelemetryAnimator } from './TelemetryAnimator';
-import { lerp, copyOnTo } from './utils';
+import { TelemetryAnimator } from './TelemetryAnimator.js';
+import { lerp, copyOnTo } from './utils.js';
 
 type StateValue = number | Record<string, NestedState> | StateValue[];
 export interface NestedState {

@@ -1,6 +1,6 @@
 import { Matrix4, Vector3 } from 'three';
-import { mathFunctions } from './mathFunctions';
-import { cahvoreFunction } from './shaderFunctions';
+import { mathFunctions } from './mathFunctions.js';
+import { cahvoreFunction } from './shaderFunctions.js';
 import { CameraModelType } from '@gov.nasa.jpl.honeycomb/camera-loader';
 
 export const cahvoreUnprojectShader = {

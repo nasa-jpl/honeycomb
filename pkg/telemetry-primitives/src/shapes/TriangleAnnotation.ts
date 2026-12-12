@@ -1,5 +1,5 @@
 import { BufferGeometry, BufferAttribute, Vector2, Vector3, Material } from 'three';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 
 function createTrianglePositions(v1: Vector2, v2: Vector2, v3: Vector2, target = null) {
     const verts = [v1, v2, v3];

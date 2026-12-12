@@ -1,4 +1,3 @@
-import * as pathM from 'path';
 import {
     Loaders,
     LoadingManager,
@@ -6,6 +5,7 @@ import {
 } from '@gov.nasa.jpl.honeycomb/core';
 
 import { MaterialReducer } from '@gov.nasa.jpl.honeycomb/three-extensions';
+import { urlDirname } from '@gov.nasa.jpl.honeycomb/common';
 import { Material, MeshPhongMaterial, Object3D } from 'three';
 import type { URDFRobot } from 'urdf-loader';
 
@@ -79,7 +79,7 @@ async function loadURDF(path: string, options: Partial<URDFOptions>, manager: Lo
             resolve(result);
         });
 
-        const urdfDirectory = pathM.dirname(path);
+        const urdfDirectory = urlDirname(path);
 
         const packageOptions = options.packages;
         options.packages = (pkg: string) => {

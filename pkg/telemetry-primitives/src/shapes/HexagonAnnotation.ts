@@ -1,5 +1,5 @@
 import { BufferGeometry, BufferAttribute, Vector2, Material, Vector3 } from 'three';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 
 function createHexagonIndices() {
     return new Uint8Array([

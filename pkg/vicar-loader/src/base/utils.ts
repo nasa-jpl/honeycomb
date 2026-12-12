@@ -1,4 +1,4 @@
-import { VicarLabel } from "./VicarLoaderBase";
+import { VicarLabel } from "./VicarLoaderBase.js";
 
 type VicarPrim = number | string | string[];
 export type VicarValue = VicarPrim | VicarValue[];

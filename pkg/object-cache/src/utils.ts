@@ -1,4 +1,4 @@
-import { xxHash32 } from './xxHash32';
+import { xxHash32 } from './xxHash32.js';
 
 function toF64(arr: number[]) {
     const f64 = new Float64Array(arr.length);

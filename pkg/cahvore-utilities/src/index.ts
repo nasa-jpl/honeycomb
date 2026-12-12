@@ -1,3 +1,3 @@
-export * from './cahvore';
-export * from './utils';
-export * from './CahvoreDistortionMaterial';
+export * from './cahvore.js';
+export * from './utils.js';
+export * from './CahvoreDistortionMaterial.js';

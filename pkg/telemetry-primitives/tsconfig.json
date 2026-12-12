@@ -1,0 +1,31 @@
+{
+    "extends": "../../tsconfig.build.json",
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "tsBuildInfoFile": "dist/.tsbuildinfo"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/**/*.test.*"
+    ],
+    "references": [
+        {
+            "path": "../cahvore-utilities"
+        },
+        {
+            "path": "../camera-loader"
+        },
+        {
+            "path": "../frame-transformer"
+        },
+        {
+            "path": "../mixin-shaders"
+        },
+        {
+            "path": "../three-extensions"
+        }
+    ]
+}

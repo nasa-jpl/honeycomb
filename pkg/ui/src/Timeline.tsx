@@ -1,22 +1,34 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import styled from '@emotion/styled';
+import { forwardRef, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import type { CSSProperties, HTMLAttributes } from 'react';
 
-export const TimelineDataVolumesRoot = styled.div`
-    position: relative;
-    width: 100%;
-    height: 20px;
-    margin-bottom: 5px;
-`;
+const rootStyle: CSSProperties = {
+    position: 'relative',
+    width: '100%',
+    height: 20,
+    marginBottom: 5,
+};
 
-export const TimelineDataVolumesHighlight = styled.div`
-    position: absolute;
-    pointer-events: none;
-    bottom: 0;
-    height: inherit;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-`;
+const highlightStyle: CSSProperties = {
+    position: 'absolute',
+    pointerEvents: 'none',
+    bottom: 0,
+    height: 'inherit',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+};
+
+type DivProps = HTMLAttributes<HTMLDivElement>;
+
+export const TimelineDataVolumesRoot = forwardRef<HTMLDivElement, DivProps>(({ style, ...props }, ref) => (
+    <div ref={ref} style={{ ...rootStyle, ...style }} {...props} />
+));
+TimelineDataVolumesRoot.displayName = 'TimelineDataVolumesRoot';
+
+export const TimelineDataVolumesHighlight = forwardRef<HTMLDivElement, DivProps>(({ style, ...props }, ref) => (
+    <div ref={ref} style={{ ...highlightStyle, ...style }} {...props} />
+));
+TimelineDataVolumesHighlight.displayName = 'TimelineDataVolumesHighlight';
 
 
 export interface TimelineDataVolumeFrame {

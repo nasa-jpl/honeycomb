@@ -1,0 +1,39 @@
+# Pull requests and main: build every package, check the dependency graph and the
+# tarballs consumers get, run the tests, build the Grafana plugin and Caspian.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Dependencies match the imports
+        run: node scripts/check-deps.mjs && node scripts/sync-deps.mjs --check
+      - name: Build (tsc -b, every package to dist/)
+        run: yarn build
+      - name: Tarballs (publint, are-the-types-wrong, no sources)
+        run: node scripts/check-packs.mjs
+      - name: Tests
+        run: yarn test --ci
+      - name: Grafana plugin (jpl-honeycomb-panel)
+        working-directory: app/grafana
+        run: yarn build && yarn package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jpl-honeycomb-panel
+          path: app/grafana/jpl-honeycomb-panel.zip

@@ -1,6 +1,6 @@
 import { Euler } from 'three';
 import { ViewCube } from '@gov.nasa.jpl.honeycomb/view-cube';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 type Constructor = new (...args: any) => Viewer;
 export function ViewCubeViewerMixin<TBase extends Constructor>(base: TBase) {

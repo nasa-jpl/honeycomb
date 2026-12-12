@@ -27,7 +27,8 @@ type Constructor = new (...args: any) => Mesh;
  */
 export function ScalingObjectMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
-        private _onBeforeRender_old?: Object3D['onBeforeRender'];
+        /** @internal */
+        _onBeforeRender_old?: Object3D['onBeforeRender'];
 
         /**
          * Scaling factor of the object. This will stay constant to matter the camera zoom
@@ -44,7 +45,8 @@ export function ScalingObjectMixin<TBase extends Constructor>(base: TBase) {
             this.onBeforeRender = this._onBeforeRender.bind(this);
         }
 
-        private _onBeforeRender(
+        /** @internal */
+        _onBeforeRender(
             renderer: WebGLRenderer,
             scene: Scene,
             camera: Camera,

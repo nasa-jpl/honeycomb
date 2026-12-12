@@ -1,12 +1,12 @@
 import { Material, Mesh, Vector3 } from 'three';
 import { CSM } from 'three/examples/jsm/csm/CSM.js';
-import { Viewer } from './Viewer';
+import { Viewer } from './Viewer.js';
 
 const tempVec3 = new Vector3();
 type Constructor = new (...args: any) => Viewer & { meshes: Mesh[] };
 export function ShadowCSMViewerMixin<TBase extends Constructor>(base: TBase) {
     return class extends base {
-        private csm: CSM;
+        /** @internal */ csm: CSM;
 
         get lightDirection() {
             return this.csm.lightDirection;

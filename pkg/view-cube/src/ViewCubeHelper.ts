@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 
-import CubeModelUrl from './models/ViewCube_LowPoly_AdjustedUVmap.fbx';
-import WireCubeUrl from './models/ViewCubeWireframe.fbx';
-import HoverTextureUrl from './models/ViewCube_Textures_Hover_Grey70_2_2X-y-up.png';
+// Asset URLs relative to this module; bundlers (webpack 5, Vite, esbuild) copy the files
+// and rewrite the URLs, so consumers need no file loader.
+const CubeModelUrl = new URL('./models/ViewCube_LowPoly_AdjustedUVmap.fbx', import.meta.url).href;
+const WireCubeUrl = new URL('./models/ViewCubeWireframe.fbx', import.meta.url).href;
+const HoverTextureUrl = new URL('./models/ViewCube_Textures_Hover_Grey70_2_2X-y-up.png', import.meta.url).href;
 
 /* eslint-disable */
 const AXES_LENGTH = 215;

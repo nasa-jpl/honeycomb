@@ -1,5 +1,5 @@
 import { CylinderGeometry, Material } from 'three';
-import { InstancedShapeAnnotation } from './ShapeAnnotation';
+import { InstancedShapeAnnotation } from './ShapeAnnotation.js';
 
 // rotate it so Z is the long axis
 const cylinderGeometry = new CylinderGeometry(1, 1, 1, 40);

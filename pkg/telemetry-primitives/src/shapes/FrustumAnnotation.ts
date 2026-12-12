@@ -1,6 +1,6 @@
 import { Ray, Vector3, BoxGeometry, Material, Vector2 } from 'three';
 import { getRay } from '@gov.nasa.jpl.honeycomb/cahvore-utilities';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 import { type CameraDefinition } from '@gov.nasa.jpl.honeycomb/camera-loader';
 
 export type CameraFrustrumOptions = CameraDefinition & {

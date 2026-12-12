@@ -1,5 +1,5 @@
 import { BoxGeometry, Material } from 'three';
-import { ShapeAnnotation } from './ShapeAnnotation';
+import { ShapeAnnotation } from './ShapeAnnotation.js';
 
 const boxGeometry = new BoxGeometry();
 

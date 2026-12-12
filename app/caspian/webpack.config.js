@@ -141,8 +141,8 @@ const createConfig = (config, currentDirectory) => env => {
                     test: /\.(css)$/,
                     use: [MiniCssExtractPlugin.loader, cssLoader(true), postCSSLoader()],
                 },
-                // Package assets (view-cube models and textures) are referenced with
-                // `new URL('./x', import.meta.url)` and emitted by webpack 5 as asset modules.
+                // Package assets referenced with `new URL('./x', import.meta.url)` are emitted by
+                // webpack 5 as asset modules.
             ],
         },
     };

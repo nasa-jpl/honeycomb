@@ -1,4 +1,3 @@
-import { Euler } from 'three';
 import { ViewCube } from '@gov.nasa.jpl.honeycomb/view-cube';
 import { Viewer } from './Viewer.js';
 
@@ -44,11 +43,8 @@ export function ViewCubeViewerMixin<TBase extends Constructor>(base: TBase) {
 
             const renderer = this.renderer;
             const viewCube = new ViewCube(this.getCamera());
+            viewCube.setAxesOrientation(world.quaternion);
             const viewCubeContainer = document.createElement('div');
-
-            // TODO: this is making an assumption that the cube orientation should align to mars rover
-            // axes (X is forward, Y is left)
-            viewCube.setFaceOrientation(new Euler(0, Math.PI / 2, 0));
 
             viewCubeContainer.style.position = 'relative';
 
@@ -61,10 +57,6 @@ export function ViewCubeViewerMixin<TBase extends Constructor>(base: TBase) {
             viewCube.domElement.style.position = 'absolute';
             viewCube.domElement.style.right = '0';
             viewCube.domElement.style.top = '0';
-
-            viewCube.xDomElement.style.visibility = 'hidden';
-            viewCube.yDomElement.style.visibility = 'hidden';
-            viewCube.zDomElement.style.visibility = 'hidden';
 
             viewCube.onChange = () => {
                 if (this.isDirtyViewer) {

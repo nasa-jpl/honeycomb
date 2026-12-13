@@ -21,6 +21,7 @@ export class GPUTimeSampler extends EventDispatcher<any> {
 
     private extension: any;
     activeQueries: number;
+    /** @internal */ _queryOpen = false;
     maxFrames: number;
     frameCount: number;
     averageTime: number;
@@ -57,7 +58,7 @@ export class GPUTimeSampler extends EventDispatcher<any> {
      * Should be called at the beginning of the rendering work to be measured.
      */
     startQuery() {
-        if (!this.isSupported) {
+        if (!this.isSupported || this.context.isContextLost()) {
             return;
         }
 
@@ -67,10 +68,16 @@ export class GPUTimeSampler extends EventDispatcher<any> {
         // create the query object
         const query = gl.createQuery()!;
         gl.beginQuery(ext.TIME_ELAPSED_EXT, query);
+        this._queryOpen = true;
 
         this.activeQueries++;
 
         const checkQuery = () => {
+            // a lost context never answers; drop the query
+            if (gl.isContextLost()) {
+                this.activeQueries--;
+                return;
+            }
 
             // check if the query is available and valid
             const available = gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE);
@@ -99,7 +106,11 @@ export class GPUTimeSampler extends EventDispatcher<any> {
      * query finishes the `query-complete` event will fire.
      */
     endQuery() {
-        if (!this.isSupported) {
+        if (!this.isSupported || !this._queryOpen) {
+            return;
+        }
+        this._queryOpen = false;
+        if (this.context.isContextLost()) {
             return;
         }
 

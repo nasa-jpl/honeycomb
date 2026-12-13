@@ -14,6 +14,7 @@ export {
     type HoneycombSetupContext,
 } from './config.js';
 export { addHoneycombOptions } from './options.js';
+export { WORLD_OPTION_DEFAULTS, type WorldOptionDefaults } from './editors/WorldOptions.js';
 export { HoneycombPanel, type HoneycombPanelProps } from './components/HoneycombPanel.js';
 export { App as HoneycombApp, GrafanaHoneycombViewer } from './components/App.js';
 export { GrafanaHoneycombContext, useGrafanaHoneycomb, type GrafanaHoneycombContextState } from './components/Context.js';

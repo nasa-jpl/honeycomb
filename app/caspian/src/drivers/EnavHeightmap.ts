@@ -103,7 +103,9 @@ export class EnavHeightmap extends Group {
         heightmap.sampleInWorldFrame = false;
         heightmap.traverse(c => {
             c.receiveShadow = true;
-            if (c.isMesh) c.renderOrder = -10;
+            if (c.isMesh) {
+                c.renderOrder = -10;
+            }
         });
 
         const material = heightmap.mesh.material;
@@ -138,7 +140,9 @@ export class EnavHeightmap extends Group {
         extendedHeightmap.sampleInWorldFrame = false;
         extendedHeightmap.traverse(c => {
             c.receiveShadow = true;
-            if (c.isMesh) c.renderOrder = -10;
+            if (c.isMesh) {
+                c.renderOrder = -10;
+            }
         });
 
         const material = extendedHeightmap.mesh.material;
@@ -167,7 +171,9 @@ export class EnavHeightmap extends Group {
         const heightmapTex = this.heightmapTex;
         const driver = this.driver;
         this.heightmap.visible = true;
-        if (this.locked) return;
+        if (this.locked) {
+            return;
+        }
 
         this.sourceFile = annotation.file;
         this.dpFile = annotation.source;
@@ -182,7 +188,9 @@ export class EnavHeightmap extends Group {
 
         // file might not have fully preloaded at this point
         if (annotation.cellZ) {
-            if (this._lastInfo === annotation) return;
+            if (this._lastInfo === annotation) {
+                return;
+            }
             this._lastInfo = annotation;
 
             const { enavDpGrid } = annotation;

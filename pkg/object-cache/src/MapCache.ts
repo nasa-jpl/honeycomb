@@ -11,12 +11,16 @@ export class MapCache<K = string, T = unknown> {
     }
 
     async set(key: K, v: T) {
-        if (this._map.has(key)) throw new Error(`Cache already contains ${key}.`);
+        if (this._map.has(key)) {
+            throw new Error(`Cache already contains ${key}.`);
+        }
         return this._map.set(key, v);
     }
 
     async get(key: K) {
-        if (!this._map.has(key)) return null;
+        if (!this._map.has(key)) {
+            return null;
+        }
         return this._map.get(key)!;
     }
 

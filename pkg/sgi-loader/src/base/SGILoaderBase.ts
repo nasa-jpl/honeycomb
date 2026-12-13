@@ -143,7 +143,7 @@ export class SGILoaderBase extends FetchArrayBufferLoader<SGIResult> {
                         let color = source[offset];
                         offset++;
                         let count = color & 0x7f; // bits 0-6
-                        if (count == 0) {
+                        if (count === 0) {
                             // end of the row
                             break;
                         } else if (color & 0x80) {

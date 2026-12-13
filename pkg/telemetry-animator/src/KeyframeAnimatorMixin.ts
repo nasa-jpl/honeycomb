@@ -213,7 +213,9 @@ export function KeyframeAnimatorMixin<T extends StateBase, TBase extends GConstr
                 this._keyframeLoadId++;
                 const workingId = this._keyframeLoadId;
                 const keyframe = await this.getKeyframe(targetTime);
-                if (this._keyframeLoadId !== workingId) return;
+                if (this._keyframeLoadId !== workingId) {
+                    return;
+                }
 
                 if (keyframe) {
                     copyOnTo(keyframe, this._steppedState, !!this.traverseArrays);

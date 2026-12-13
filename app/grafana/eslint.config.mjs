@@ -23,6 +23,7 @@ export default defineConfig([
       '**/lib-cov',
       '**/coverage',
       '**/dist/',
+      'jpl-honeycomb-panel/',
       '**/artifacts/',
       '**/work/',
       '**/ci/',

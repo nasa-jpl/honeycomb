@@ -275,7 +275,9 @@ describe('BufferedAnimator', () => {
             const times = [];
             an.seekBack((state, time) => {
                 times.push(time);
-                if (time === 8.5) return true;
+                if (time === 8.5) {
+                    return true;
+                }
                 return false;
             });
 

@@ -6,7 +6,7 @@ import 'regenerator-runtime/runtime';
 import { ipcRenderer } from 'electron';
 import path from 'path';
 import { FocusCamViewerMixin, ViewCubeViewerMixin, TightShadowViewerMixin } from '@gov.nasa.jpl.honeycomb/scene-viewers';
-import { unmountComponentAtNode, render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { App } from '../Components/App';
 import { WelcomePage } from '../Components/WelcomeScreen/WelcomePage';
 import { MuiThemeProvider } from '@material-ui/core';
@@ -25,6 +25,7 @@ let currViewer = null;
 
 // Init app
 const appContainer = document.getElementById('AppContainer');
+let root = createRoot(appContainer);
 document.title = 'Honeycomb';
 
 const appPath = ipcRenderer.sendSync('getAppPath', '');
@@ -49,18 +50,21 @@ function loadConfig(filePath) {
 function applyConfig(config) {
     document.title = config.title || 'Honeycomb';
 
-    // TODO: unmountComponentAtNode is used in order to "cleanup" the current
-    // react context. If this is actually needed it should be encapsulated
+    // TODO: the root is recreated in order to "cleanup" the current react
+    // context. If this is actually needed it should be encapsulated
     // somewhere else.
-    if (currViewer) currViewer.dispose();
+    if (currViewer) {
+        currViewer.dispose();
+    }
     currViewer = new ViewerClass();
-    unmountComponentAtNode(appContainer);
+    root.unmount();
+    root = createRoot(appContainer);
 
     // create new viewer and cull models that haven't been used for 3 scene loads
     Honeycomb.Loaders.setCacheEnabled(true);
     Honeycomb.Loaders.textureCache.markUnused();
     Honeycomb.Loaders.objectCache.markUnused();
-    render(<App config={config} viewer={currViewer}/>, appContainer);
+    root.render(<App config={config} viewer={currViewer}/>);
     Honeycomb.Loaders.textureCache.cullUnused(3);
     Honeycomb.Loaders.objectCache.cullUnused(3);
 }
@@ -182,6 +186,6 @@ const welcomePage = (
     </MuiThemeProvider>
 );
 
-render(welcomePage, appContainer);
+root.render(welcomePage);
 
 export { loadFilePaths };

@@ -267,7 +267,9 @@ export class Optimizer implements Disposable {
 
     addSample(sampleTime: number) {
         // if we're not active for any reason, continue
-        if (!this._enabled || !this._windowFocused || this.completed) return;
+        if (!this._enabled || !this._windowFocused || this.completed) {
+            return;
+        }
 
         // wait the required number of frames between calls
         if (this.waitedFrames !== 0 && this.waitedMillis !== 0) {
@@ -346,7 +348,9 @@ export class Optimizer implements Disposable {
     // end the code block to optimize
     end() {
         // If end is called before begin then skip this iteration
-        if (this.beginTime === -1) return;
+        if (this.beginTime === -1) {
+            return;
+        }
 
         const timeFromBegin = window.performance.now() - this.beginTime;
         this.addSample(timeFromBegin);

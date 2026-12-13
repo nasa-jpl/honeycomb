@@ -17,7 +17,9 @@ export class EnavCostmap extends DataTexture {
     }
 
     clearCostmap() {
-        if (this.locked) return;
+        if (this.locked) {
+            return;
+        }
         const imageData = this.image.data;
         if (imageData) {
             imageData.fill(0);
@@ -27,7 +29,9 @@ export class EnavCostmap extends DataTexture {
     }
 
     update(annotation) {
-        if (this.locked) return;
+        if (this.locked) {
+            return;
+        }
         if (annotation.cellCostType && this._lastInfo !== annotation.file) {
             // Set the position of the costmap
             // TODO: This needs to be positioned relative to the rover at

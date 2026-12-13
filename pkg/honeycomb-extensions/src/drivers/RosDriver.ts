@@ -317,7 +317,9 @@ class RosDriver extends Driver<any> {
         const viewer = this.viewer!;
         const telemetry = this.options.telemetry;
         const animator = viewer.animators[telemetry];
-        if (!animator) return;
+        if (!animator) {
+            return;
+        }
 
         const tfTracker = RosAnimatorTransformTracker.getInstance(animator);
         this.tfTracker = tfTracker;

@@ -44,7 +44,9 @@ export class StadiumAnnotation extends ShapeAnnotation {
      * @param {Number} radius
      */
     setParameters(p0: Vector2, p1: Vector2, radius: number) {
-        if (this.geometry) this.geometry.dispose();
+        if (this.geometry) {
+            this.geometry.dispose();
+        }
 
         delta.subVectors(p1, p0);
         const distance = delta.length();

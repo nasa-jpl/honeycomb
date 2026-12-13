@@ -6,9 +6,15 @@ import { LineAnnotation } from '@gov.nasa.jpl.honeycomb/telemetry-primitives';
 import { DisposableEventListeners } from '@gov.nasa.jpl.honeycomb/three-extensions';
 
 function applyPosition(obj, state, map) {
-    if (map.x in state) obj.position.x = state[map.x];
-    if (map.y in state) obj.position.y = state[map.y];
-    if (map.z in state) obj.position.z = state[map.z];
+    if (map.x in state) {
+        obj.position.x = state[map.x];
+    }
+    if (map.y in state) {
+        obj.position.y = state[map.y];
+    }
+    if (map.z in state) {
+        obj.position.z = state[map.z];
+    }
 
     let updatedQuat = false;
     if (map.qx in state && map.qy in state && map.qz in state && map.qw in state) {

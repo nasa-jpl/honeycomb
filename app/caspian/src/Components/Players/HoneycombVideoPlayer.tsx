@@ -296,15 +296,17 @@ export default class HoneycombVideoPlayer extends Component {
 
         if (pointCloudTopic?.options) {
             pointCloudTopic.options.colorChannelName = colorChannelName;
-            if (useRainbowColor !== null)
+            if (useRainbowColor !== null) {
                 pointCloudTopic.options.useRainbowColor = useRainbowColor;
+            }
         }
         this.updatePointCloudRendering();
 
         const pointCloudSettings = this.state.pointCloudSettings;
         pointCloudSettings.options.colorChannelName = colorChannelName;
-        if (useRainbowColor !== null)
+        if (useRainbowColor !== null) {
             pointCloudSettings.options.useRainbowColor = useRainbowColor;
+        }
 
         this.setState({ pointCloudSettings: pointCloudSettings });
     };

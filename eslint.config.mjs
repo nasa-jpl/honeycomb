@@ -84,6 +84,7 @@ export default defineConfig([
             "@typescript-eslint/naming-convention": ["warn", {
                 selector: "import",
                 format: ["camelCase", "PascalCase"],
+                filter: { regex: "^_$", match: false },
             }],
             "@typescript-eslint/consistent-type-assertions": "error",
             "@typescript-eslint/no-namespace": ["error", { allowDeclarations: false }],
@@ -95,8 +96,6 @@ export default defineConfig([
             // props are typed with TypeScript, not prop-types
             "react/prop-types": "off",
             "react/no-unescaped-entities": "off",
-            // app/caspian still uses ReactDOM.render (React 18); fix with its React 19 upgrade
-            "react/no-deprecated": "warn",
         },
     },
 ]);

@@ -21,7 +21,9 @@ export class EnavImgsLookAheadAnimator extends LookAheadAnimatorMixin(TelemetryA
             const promises = [];
             annotations.forEach(val => {
                 let pr = this._preloadImage(val);
-                if (pr) promises.push(pr);
+                if (pr) {
+                    promises.push(pr);
+                }
             });
 
             if (promises.length > 0) {
@@ -64,7 +66,9 @@ export class EnavImgsLookAheadAnimator extends LookAheadAnimatorMixin(TelemetryA
 
     /* Private */
     _preloadImage(annotation) {
-        if (!this._preloadedFiles) return;
+        if (!this._preloadedFiles) {
+            return;
+        }
 
         if (annotation.ocs_name in this._preloadedFiles) {
             const obj = this._preloadedFiles[annotation.ocs_name];

@@ -33,7 +33,9 @@ describe('JobRunner', () => {
             runner.run(async () => results.push(1));
             runner.run(async () => results.push(2));
             const task = runner.run(async () => {
-                while(!cancelled) await nextFrame();
+                while(!cancelled) {
+                    await nextFrame();
+                }
                 results.push(3);
             }, () => {
                 cancelled = true;

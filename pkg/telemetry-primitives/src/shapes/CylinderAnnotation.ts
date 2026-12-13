@@ -74,8 +74,12 @@ export class EllipticCylinderAnnotation extends ShapeAnnotation {
 
         let material: Material | undefined;
         if (typeof args[0] === 'number') {
-            if (args[0]) this.radiusX = this.radiusY = args[0];
-            if (args[1]) this.length = args[1];
+            if (args[0]) {
+                this.radiusX = this.radiusY = args[0];
+            }
+            if (args[1]) {
+                this.length = args[1];
+            }
             material = args[2];
         } else {
             material = args[0];

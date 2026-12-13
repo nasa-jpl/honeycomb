@@ -200,11 +200,21 @@ export class CameraLoader extends FetchTextLoader<CameraDefinitions> {
                 cameraObject[child.nodeName] = value;
             }
 
-            if ('PUPILTYPE' in cameraObject) cameraObject.pupilType = cameraObject.PUPILTYPE;
-            if ('LINEARITY' in cameraObject) cameraObject.linearity = cameraObject.LINEARITY;
-            if ('min_range' in cameraObject) cameraObject.minRange = cameraObject.min_range;
-            if ('frame_name' in cameraObject) cameraObject.frameName = cameraObject.frame_name;
-            if ('reparent_frame' in cameraObject) cameraObject.reparentFrameName = cameraObject.reparent_frame;
+            if ('PUPILTYPE' in cameraObject) {
+                cameraObject.pupilType = cameraObject.PUPILTYPE;
+            }
+            if ('LINEARITY' in cameraObject) {
+                cameraObject.linearity = cameraObject.LINEARITY;
+            }
+            if ('min_range' in cameraObject) {
+                cameraObject.minRange = cameraObject.min_range;
+            }
+            if ('frame_name' in cameraObject) {
+                cameraObject.frameName = cameraObject.frame_name;
+            }
+            if ('reparent_frame' in cameraObject) {
+                cameraObject.reparentFrameName = cameraObject.reparent_frame;
+            }
 
             cameras[cameraName] = cameraObject as CameraDefinitionGeneric<Vec3>;
         }

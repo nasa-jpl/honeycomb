@@ -25,7 +25,7 @@ jobs:
       - name: Dependencies match the imports
         run: node scripts/check-deps.mjs && node scripts/sync-deps.mjs --check
       - name: Lint (pkg/, app/caspian, scripts/)
-        run: yarn lint --max-warnings 117
+        run: yarn lint --max-warnings 0
       - name: Build (tsc -b, every package to dist/)
         run: yarn build
       - name: Tarballs (publint, are-the-types-wrong, no sources)

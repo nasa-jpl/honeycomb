@@ -87,7 +87,9 @@ export class PGMLoaderBase {
             while (true) {
                 const c = String.fromCharCode(dataView.getUint8(currIndex));
 
-                if (func(c)) break;
+                if (func(c)) {
+                    break;
+                }
 
                 str += c;
                 currIndex++;

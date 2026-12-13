@@ -128,10 +128,18 @@ function applyConfigToViewer(config, viewer, loadingManager = DefaultLoadingMana
         const config = lineage[i];
         const manager = managers[i];
         const options = config.options;
-        if (options?.playbackSpeed) viewer.playbackSpeed = options.playbackSpeed;
-        if (options?.gridVisibility) viewer.gridVisibility = options.gridVisibility;
-        if (options?.up) viewer.world.setUpDirection(options.up);
-        if (options?.lightDirection) viewer.lightDirection?.set(...options.lightDirection);
+        if (options?.playbackSpeed) {
+            viewer.playbackSpeed = options.playbackSpeed;
+        }
+        if (options?.gridVisibility) {
+            viewer.gridVisibility = options.gridVisibility;
+        }
+        if (options?.up) {
+            viewer.world.setUpDirection(options.up);
+        }
+        if (options?.lightDirection) {
+            viewer.lightDirection?.set(...options.lightDirection);
+        }
 
         viewer.renderer.setClearColor(new Color(0x131619).convertSRGBToLinear().getHex());
         viewer.getCamera().position.set(2, 2, 2);

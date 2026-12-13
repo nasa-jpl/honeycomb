@@ -96,9 +96,15 @@ export class TriangleAnnotation extends ShapeAnnotation {
 
         // backwards compatible
         if (args[0] instanceof Vector2 || args[0] instanceof Vector3) {
-            if (args[0]) _p1.copy(args[0] as Vector2);
-            if (args[1]) _p2.copy(args[1] as Vector2);
-            if (args[2]) _p3.copy(args[2] as Vector2);
+            if (args[0]) {
+                _p1.copy(args[0] as Vector2);
+            }
+            if (args[1]) {
+                _p2.copy(args[1] as Vector2);
+            }
+            if (args[2]) {
+                _p3.copy(args[2] as Vector2);
+            }
             material = args[3];
         } else {
             material = args[0];

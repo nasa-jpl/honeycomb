@@ -17,7 +17,9 @@ spatialSampler.interpolate = true;
 runBenchmark(
     '\tsamplePixelChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.samplePixelChannel(0, 0, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.samplePixelChannel(0, 0, 0);
+        }
     },
     3000,
 );
@@ -25,7 +27,9 @@ runBenchmark(
 runBenchmark(
     '\tsamplePixel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.samplePixel(0, 0, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.samplePixel(0, 0, target);
+        }
     },
     3000,
 );
@@ -33,7 +37,9 @@ runBenchmark(
 runBenchmark(
     '\tsampleChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.sampleChannel(0.5, 0.5, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.sampleChannel(0.5, 0.5, 0);
+        }
     },
     3000,
 );
@@ -41,7 +47,9 @@ runBenchmark(
 runBenchmark(
     '\tsample',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.sample(0.5, 0.5, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.sample(0.5, 0.5, target);
+        }
     },
     3000,
 );
@@ -49,7 +57,9 @@ runBenchmark(
 runBenchmark(
     '\tspatialSampleChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) spatialSampler.spatialSampleChannel(0.5, 0.5, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            spatialSampler.spatialSampleChannel(0.5, 0.5, 0);
+        }
     },
     3000,
 );
@@ -57,7 +67,9 @@ runBenchmark(
 runBenchmark(
     '\tspatialSample',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) spatialSampler.spatialSample(0.5, 0.5, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            spatialSampler.spatialSample(0.5, 0.5, target);
+        }
     },
     3000,
 );
@@ -69,7 +81,9 @@ spatialSampler.interpolate = false;
 runBenchmark(
     '\tsamplePixelChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.samplePixelChannel(0, 0, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.samplePixelChannel(0, 0, 0);
+        }
     },
     3000,
 );
@@ -77,7 +91,9 @@ runBenchmark(
 runBenchmark(
     '\tsamplePixel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.samplePixel(0, 0, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.samplePixel(0, 0, target);
+        }
     },
     3000,
 );
@@ -85,7 +101,9 @@ runBenchmark(
 runBenchmark(
     '\tsampleChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.sampleChannel(0.5, 0.5, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.sampleChannel(0.5, 0.5, 0);
+        }
     },
     3000,
 );
@@ -93,7 +111,9 @@ runBenchmark(
 runBenchmark(
     '\tsample',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) sampler.sample(0.5, 0.5, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            sampler.sample(0.5, 0.5, target);
+        }
     },
     3000,
 );
@@ -101,7 +121,9 @@ runBenchmark(
 runBenchmark(
     '\tspatialSampleChannel',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) spatialSampler.spatialSampleChannel(0.5, 0.5, 0);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            spatialSampler.spatialSampleChannel(0.5, 0.5, 0);
+        }
     },
     3000,
 );
@@ -109,7 +131,9 @@ runBenchmark(
 runBenchmark(
     '\tspatialSample',
     () => {
-        for (let i = 0; i < ITERATIONS; i ++) spatialSampler.spatialSample(0.5, 0.5, target);
+        for (let i = 0; i < ITERATIONS; i ++) {
+            spatialSampler.spatialSample(0.5, 0.5, target);
+        }
     },
     3000,
 );

@@ -89,7 +89,9 @@ export class RksmlLoader {
             const frames = [];
             const sh = shRegex.exec(str);
 
-            if (sh === null) break;
+            if (sh === null) {
+                break;
+            }
 
             const shAttrs = sh[1];
             timeFormat = formatAttrRegex.test(shAttrs) ? formatAttrRegex.exec(shAttrs)[1] : null;
@@ -97,12 +99,16 @@ export class RksmlLoader {
 
             const shContent = sh[2];
             const nameTag = shContent.match(nameRegex);
-            if (nameTag) name = nameTag[1];
+            if (nameTag) {
+                name = nameTag[1];
+            }
 
             // Parse <Node>s
             while (true) {
                 const node = nodeRegex.exec(shContent);
-                if (node == null) break;
+                if (node == null) {
+                    break;
+                }
 
                 const nodeAttrs = node[1];
                 const nodeContent = node[2];
@@ -114,7 +120,9 @@ export class RksmlLoader {
                 // Parse <Knot>s
                 while (true) {
                     const knot = knotRegex.exec(nodeContent);
-                    if (knot == null) break;
+                    if (knot == null) {
+                        break;
+                    }
 
                     const knotAttrs = knot[1];
                     const value = parseFloat(knot[2]);

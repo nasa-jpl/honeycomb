@@ -347,7 +347,7 @@ export class HeightMapAnnotation extends Group
 
                         const gIndex = countX * (countY - y - 1) + x;
 
-                        let z = undefined;
+                        let z: number | undefined;
                         if (this.terrain.sampleInWorldFrame) {
                             // TODO: should the world x and y values be transformed using this.matrixWorld?
                             z = this.terrain.getSample(worldX, worldY);

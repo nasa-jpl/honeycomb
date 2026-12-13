@@ -268,7 +268,9 @@ export class RosTransformTrackerBase {
 
                 for (const key in transforms) {
                     const msg = transforms[key];
-                    if (msg.child_frame_id !== lookingFor) continue;
+                    if (msg.child_frame_id !== lookingFor) {
+                        continue;
+                    }
 
                     // and its before the requested time then we found
                     // the transform.

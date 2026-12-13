@@ -76,7 +76,9 @@ describe('TelemetryAnimator', () => {
             const times = [];
             an.seekBack((state, time) => {
                 times.push(time);
-                if (time === 2) return true;
+                if (time === 2) {
+                    return true;
+                }
                 return false;
             });
 

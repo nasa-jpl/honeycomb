@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
-import { FrameObject } from "@gov.nasa.jpl.honeycomb/core";
-import { FrameSceneObject } from "@gov.nasa.jpl.honeycomb/core";
+import { FrameObject, FrameSceneObject } from "@gov.nasa.jpl.honeycomb/core";
 import { SceneEntityLoaderProps } from "./SceneLoaderCommon.js";
 
 export const SceneFrameLoader: React.FC<SceneEntityLoaderProps<FrameSceneObject>> = ({
@@ -22,10 +21,10 @@ export const SceneFrameLoader: React.FC<SceneEntityLoaderProps<FrameSceneObject>
                 setObject(null);
                 setError(`${err}`);
             }
-        }
+        };
 
         load();
     }, [obj.id, obj.type, manager, setObject, setError]);
 
     return null;
-}
+};

@@ -50,7 +50,6 @@ export function DirtyViewerMixin<TBase extends Constructor>(base: TBase) {
         }
 
         /* Interface */
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         staticRender(renderer: WebGLRenderer, scene: Scene, camera: Camera, iteration: number) {
             return false;
         }
@@ -104,7 +103,6 @@ export function DirtyViewerMixin<TBase extends Constructor>(base: TBase) {
             }
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         enableChanged(enabled?: boolean) {
             this.updateRenderSchedule();
         }

@@ -347,7 +347,7 @@ export const ThresholdsEditor: React.FC<ThresholdEditorProps> = ({
 
         </div>
     );
-}
+};
 
 interface ThresholdWithKey extends Threshold {
     key: number;

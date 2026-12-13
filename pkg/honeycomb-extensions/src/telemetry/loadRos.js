@@ -261,7 +261,9 @@ async function loadRosWebsocket(paths, options) {
 
             // some topics, like /clock, require no compression, instead of the
             // default "cbor-raw" compression (see SmartTopic.js)
-            if (smartTopicOptions.compression === undefined) delete smartTopicOptions.compression;
+            if (smartTopicOptions.compression === undefined) {
+                delete smartTopicOptions.compression;
+            }
 
             const listener = new SmartTopic(smartTopicOptions);
 

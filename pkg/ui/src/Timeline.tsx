@@ -60,7 +60,7 @@ export const Timeline: React.FC<TimelineProps> = ({
     } else {
         return null;
     }
-}
+};
 
 
 function transpose(matrix: number[][]): number[][] {
@@ -90,7 +90,7 @@ const TimelineVolumes: React.FC<TimelineProps> = ({
         return () => {
             target.removeEventListener('resize', updateWidth);
             window.removeEventListener('resize', updateWidth);
-        }
+        };
     }, []);
 
     // whole number of total data volume bars
@@ -177,5 +177,5 @@ const TimelineVolumes: React.FC<TimelineProps> = ({
                 </TimelineDataVolumesHighlight>
             ))}
         </TimelineDataVolumesRoot>
-    )
-}
+    );
+};

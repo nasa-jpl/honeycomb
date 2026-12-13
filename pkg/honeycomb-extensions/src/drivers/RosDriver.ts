@@ -1,4 +1,4 @@
-import { Driver } from '@gov.nasa.jpl.honeycomb/core';
+import { Driver, LoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 import { FrameTransformer } from '@gov.nasa.jpl.honeycomb/frame-transformer';
 import { RosAnimatorTransformTracker } from './RosAnimatorTransformTracker.js';
 import { RosPointCloudTerrain, RenderMode } from '@gov.nasa.jpl.honeycomb/terrain-rendering';
@@ -18,7 +18,6 @@ import {
     Color,
     PointsMaterial,
 } from 'three';
-import { LoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 
 const tempVec = new Vector3();
 const RosTypeHandlers = {
@@ -318,7 +317,9 @@ class RosDriver extends Driver<any> {
         const viewer = this.viewer!;
         const telemetry = this.options.telemetry;
         const animator = viewer.animators[telemetry];
-        if (!animator) return;
+        if (!animator) {
+            return;
+        }
 
         const tfTracker = RosAnimatorTransformTracker.getInstance(animator);
         this.tfTracker = tfTracker;

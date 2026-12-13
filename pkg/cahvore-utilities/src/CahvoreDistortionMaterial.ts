@@ -56,9 +56,15 @@ export class CahvoreDistortionMaterial extends ShaderMaterial {
         this.A.copy(model.A);
         this.H.copy(model.H);
         this.V.copy(model.V);
-        if (model.O) this.O.copy(model.O);
-        if (model.R) this.R.copy(model.R);
-        if (model.E) this.E.copy(model.E);
+        if (model.O) {
+            this.O.copy(model.O);
+        }
+        if (model.R) {
+            this.R.copy(model.R);
+        }
+        if (model.E) {
+            this.E.copy(model.E);
+        }
 
         this.imageWidth = model.width;
         this.imageHeight = model.height;

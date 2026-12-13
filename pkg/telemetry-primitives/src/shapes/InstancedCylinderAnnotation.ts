@@ -87,8 +87,12 @@ export class InstancedEllipticCylinderAnnotation extends InstancedShapeAnnotatio
         let radiusX, radiusY;
         let length;
         if (typeof args[0] === 'number') {
-            if (args[0]) radiusX = radiusY = args[0];
-            if (args[1]) length = args[1];
+            if (args[0]) {
+                radiusX = radiusY = args[0];
+            }
+            if (args[1]) {
+                length = args[1];
+            }
             material = args[2];
             count = args[3];
         } else {
@@ -97,9 +101,15 @@ export class InstancedEllipticCylinderAnnotation extends InstancedShapeAnnotatio
         }
         super(material, count);
 
-        if (radiusX) this.radiusX = radiusX;
-        if (radiusY) this.radiusY = radiusY;
-        if (length) this.length = length;
+        if (radiusX) {
+            this.radiusX = radiusX;
+        }
+        if (radiusY) {
+            this.radiusY = radiusY;
+        }
+        if (length) {
+            this.length = length;
+        }
 
         this.geometry = cylinderGeometry;
 

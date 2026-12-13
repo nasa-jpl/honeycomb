@@ -104,8 +104,12 @@ export class SceneHierarchy {
         traverse(this.scene);
 
         function traverse(obj, depth = 0) {
-            if (!obj.visible) return;
-            if ((obj.layers.mask & 1) === 0) return;
+            if (!obj.visible) {
+                return;
+            }
+            if ((obj.layers.mask & 1) === 0) {
+                return;
+            }
 
             const info = scope._initInfo(obj);
             let desc = info[INFO_CLASS];

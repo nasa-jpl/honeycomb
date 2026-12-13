@@ -24,8 +24,8 @@ export function SelectWidget({
     }, [onChange]);
 
     const onMultipleChangeCb = useCallback((selected: Array<SelectableValue<any>>) => {
-        onChange(selected.map(v => v.value))
-    }, [onChange])
+        onChange(selected.map(v => v.value));
+    }, [onChange]);
 
     const Component = multiple ? MultiSelect : Select;
 

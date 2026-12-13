@@ -296,7 +296,7 @@ export class Enav extends Group implements Annotation<EnavData, EnavOptions> {
             cell_global_pos_error: new Float32Array(),
             cell_is_dilated: new Uint8Array(),
             global_pos_error: 0
-        }
+        };
 
         this.incoming_costmap = {
             sclk_time: 0,
@@ -311,7 +311,7 @@ export class Enav extends Group implements Annotation<EnavData, EnavOptions> {
             cell_tilt: new Float32Array(),
             cell_roughness: new Float32Array(),
             cell_cost_type: new Int32Array()
-        }
+        };
 
         this.receiveShadow = true;
 

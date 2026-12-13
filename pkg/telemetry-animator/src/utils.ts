@@ -8,7 +8,9 @@ function lerp(start: number, end: number, ratio: number) {
 // untilTime. Returns the last frame and calls `mergeFunc` with
 // every state encountered so it can be rolled up.
 function rollUpState<T extends StateBase>(frames: Frame<T>[], currFrame: number, untilTime: number, mergeFunc: (s: T) => void) {
-    if (currFrame >= frames.length) return currFrame;
+    if (currFrame >= frames.length) {
+        return currFrame;
+    }
 
     while (currFrame + 1 < frames.length) {
         const nextF = frames[currFrame + 1];
@@ -28,11 +30,15 @@ function rollUpState<T extends StateBase>(frames: Frame<T>[], currFrame: number,
 
 function mergeFunc(next: any, target: any) {
     // using a for in loop is faster than using Object.assign
-    for (const name in next) target[name] = next[name];
+    for (const name in next) {
+        target[name] = next[name];
+    }
 }
 
 function optimizeFrames<T extends StateBase>(frames: Frame<T>[], merge = mergeFunc) {
-    if (frames.length === 0) return frames;
+    if (frames.length === 0) {
+        return frames;
+    }
 
     let currF = frames[0];
     const arr = [currF];

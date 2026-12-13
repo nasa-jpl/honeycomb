@@ -40,10 +40,11 @@ export function App({
     }, []);
 
     useEffect(() => {
+        const current = debouncer.current;
         return () => {
             // ensure we don't call force update after the component has been unmounted
-            debouncer.current.cancelAll();
-        }
+            current.cancelAll();
+        };
     }, []);
 
     const { manager, viewer } = honeycombContext;
@@ -51,18 +52,18 @@ export function App({
         manager.loaded / manager.total, 1.0
     );
 
+    // Functional updates: several errors can be added or disposed before a re-render.
     const onRemoveError = useCallback((e: AppError) => {
-        setErrors(errors.filter(v => e !== v));
-    }, [errors]);
+        setErrors(prev => prev.filter(v => e !== v));
+    }, []);
 
     const onAddErrorFromContext = useCallback((e: AppError) => {
-        errors.push(e);
-        setErrors([...errors]);
+        setErrors(prev => [...prev, e]);
 
         return {
             dispose: () => onRemoveError(e),
         };
-    }, [errors]);
+    }, [onRemoveError]);
 
     const onAddErrorEvent = useCallback((title: string, e: HoneycombEvent) => {
         let err = e.error;
@@ -71,7 +72,7 @@ export function App({
         }
 
         console.error(err);
-        onAddErrorFromContext({ title, message: (err as Error).message })
+        onAddErrorFromContext({ title, message: (err as Error).message });
     }, [onAddErrorFromContext]);
 
     return (

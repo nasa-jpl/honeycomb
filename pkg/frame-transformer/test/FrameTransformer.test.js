@@ -18,15 +18,21 @@ const isQuaternionCloseTo = (function() {
     return function(a, b) {
         p1.set(1, 0, 0).applyQuaternion(a);
         p2.set(1, 0, 0).applyQuaternion(b);
-        if (!isVectorCloseTo(p1, p2)) return false;
+        if (!isVectorCloseTo(p1, p2)) {
+            return false;
+        }
 
         p1.set(0, 1, 0).applyQuaternion(a);
         p2.set(0, 1, 0).applyQuaternion(b);
-        if (!isVectorCloseTo(p1, p2)) return false;
+        if (!isVectorCloseTo(p1, p2)) {
+            return false;
+        }
 
         p1.set(0, 0, 1).applyQuaternion(a);
         p2.set(0, 0, 1).applyQuaternion(b);
-        if (!isVectorCloseTo(p1, p2)) return false;
+        if (!isVectorCloseTo(p1, p2)) {
+            return false;
+        }
 
         return true;
     };
@@ -44,30 +50,44 @@ const areMatricesEqual = (function() {
         for (let i = 0; i < 16; i++) {
             same = same && isCloseTo(m1.elements[i], m2.elements[i]);
         }
-        if (same) return true;
+        if (same) {
+            return true;
+        }
 
         m1.decompose(pos1, quat1, sca1);
         m2.decompose(pos2, quat2, sca2);
 
-        if (!isVectorCloseTo(pos1, pos2)) return false;
+        if (!isVectorCloseTo(pos1, pos2)) {
+            return false;
+        }
 
         console.log(sca1, sca2);
-        if (!isVectorCloseTo(sca1, sca2)) return false;
+        if (!isVectorCloseTo(sca1, sca2)) {
+            return false;
+        }
         console.log('SAC');
-        if (!isQuaternionCloseTo(quat1, quat2)) return false;
+        if (!isQuaternionCloseTo(quat1, quat2)) {
+            return false;
+        }
         console.log('aFTER');
 
         pos1.set(1, 0, 0).applyMatrix3(m1);
         pos2.set(1, 0, 0).applyMatrix3(m2);
-        if (!isVectorCloseTo(pos1, pos2)) return false;
+        if (!isVectorCloseTo(pos1, pos2)) {
+            return false;
+        }
 
         pos1.set(0, 1, 0).applyMatrix3(m1);
         pos2.set(0, 1, 0).applyMatrix3(m2);
-        if (!isVectorCloseTo(pos1, pos2)) return false;
+        if (!isVectorCloseTo(pos1, pos2)) {
+            return false;
+        }
 
         pos1.set(0, 0, 1).applyMatrix3(m1);
         pos2.set(0, 0, 1).applyMatrix3(m2);
-        if (!isVectorCloseTo(pos1, pos2)) return false;
+        if (!isVectorCloseTo(pos1, pos2)) {
+            return false;
+        }
 
         return true;
     };

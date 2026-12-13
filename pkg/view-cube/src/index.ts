@@ -15,7 +15,9 @@ export class ViewCube extends ViewCubeHelper {
         this.undoConstrainedHack = () => {};
 
         this.onLerpInitialize = atTopOrBottomFace => {
-            if (!atTopOrBottomFace) return;
+            if (!atTopOrBottomFace) {
+                return;
+            }
 
             this.undoConstrainedHack();
             this.onChange();

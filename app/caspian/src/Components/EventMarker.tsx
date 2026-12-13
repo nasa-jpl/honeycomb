@@ -21,6 +21,8 @@ export function EventMarker(props) {
         setActiveEventTime(null);
     };
 
+    // clearHook changes identity every render but always removes this component's setter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => () => clearHook(), []);
 
     const { start, end, event, container } = props;
@@ -124,4 +126,4 @@ export function useEventMarkerStore() {
     return [stateEventMarkerStatus, storeEventMarkerStatus.setState, clearEventMarkerStateSetter];
 }
 
-export const useEventMarkerSet = storeEventMarkerStatus.setState;
+export const setActiveEventMarker = storeEventMarkerStatus.setState;

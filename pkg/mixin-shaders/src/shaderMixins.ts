@@ -53,7 +53,9 @@ ditherTex.needsUpdate = true;
 
 // add world position as 'wPosition' to the shader
 function addWorldPosition(shader: ShaderLibShader) {
-    if (/varying\s+vec3\s+wPosition/.test(shader.vertexShader)) return;
+    if (/varying\s+vec3\s+wPosition/.test(shader.vertexShader)) {
+        return;
+    }
 
     shader.vertexShader = `
         varying vec3 wPosition;

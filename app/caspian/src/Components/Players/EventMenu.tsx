@@ -11,7 +11,7 @@ import {
 
 import { IconMenu } from '../IconMenu';
 import { DisplayTime } from '../Common';
-import { useEventMarkerSet } from '../EventMarker';
+import { setActiveEventMarker } from '../EventMarker';
 import * as styles from './styles/index.css';
 
 export default function EventMenu(props) {
@@ -80,8 +80,8 @@ export default function EventMenu(props) {
                         key={`evt_item_${i}`}
                         button={true}
                         onClick={() => setTime(evt.startTime)}
-                        onMouseOver={() => useEventMarkerSet(evt.startTime)}
-                        onMouseOut={() => useEventMarkerSet(null)}
+                        onMouseOver={() => setActiveEventMarker(evt.startTime)}
+                        onMouseOut={() => setActiveEventMarker(null)}
                     >
                         <ListItemText
                             primary={evt.name}

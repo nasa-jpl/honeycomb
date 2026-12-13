@@ -37,4 +37,4 @@ export const SceneAnnotationLoader: React.FC<SceneEntityLoaderProps<AnnotationSc
 
     // Should we listen for annotation registrations?
     return null;
-}
+};

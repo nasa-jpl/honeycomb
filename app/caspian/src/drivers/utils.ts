@@ -92,7 +92,7 @@ function mipFlood(width, heightmap, invalidCellValue, padding = 0, mipChain = {}
                         const parentMipIndex =
                             (x * 2 + parentMipX) * parentWidth + (y * 2 + parentMipY);
                         const parentMipValue = parentMip[parentMipIndex];
-                        if (parentMipValue != invalidCellValue) {
+                        if (parentMipValue !== invalidCellValue) {
                             validCount++;
                             zValue += parentMipValue;
                         }

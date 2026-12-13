@@ -80,7 +80,7 @@ function createHierarchy(scene: Scene): SceneObjectNode[] {
 
 const SceneItemContextMenu: React.FC<{}> = () => {
     return null;
-}
+};
 
 interface SceneHierarchyProps {
     selected: string | null;
@@ -108,7 +108,7 @@ export function SceneHierarchy({
 
     const selectedParent = useMemo(() => selected ?
         scene.find(v => v.id === selected)?.parent ?? null
-        : null, [selected, scene])
+        : null, [selected, scene]);
 
     const styles = useStyles2(getStyles);
     const ref = useRef<TreeMethods>(null);
@@ -225,7 +225,7 @@ function stripHeight(
     multiplier = 1
 ) {
     const typography = theme.typography.h6;
-    return `calc(${typography.fontSize} * ${typography.lineHeight * multiplier} + ${theme.spacing(0.5 * multiplier)})`
+    return `calc(${typography.fontSize} * ${typography.lineHeight * multiplier} + ${theme.spacing(0.5 * multiplier)})`;
 }
 
 const getStyles = (theme: GrafanaTheme2) => ({

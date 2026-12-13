@@ -3,7 +3,10 @@
     "compilerOptions": {
         "rootDir": "src",
         "outDir": "dist",
-        "tsBuildInfoFile": "dist/.tsbuildinfo"
+        "tsBuildInfoFile": "dist/.tsbuildinfo",
+        // TODO: written before strict mode; type the ROS message handlers (implicit any) and drop this.
+        "strict": false,
+        "strictNullChecks": true
     },
     "include": [
         "src"

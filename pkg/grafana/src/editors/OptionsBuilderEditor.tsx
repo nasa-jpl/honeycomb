@@ -57,7 +57,7 @@ export function OptionsBuilderEditor<TOptions extends Record<string, any>, TPare
                         onChange({
                             ...value,
                             [item.path]: subValue
-                        })
+                        });
                     }}
                     context={context}
                     item={item}
@@ -83,7 +83,7 @@ export function OptionsBuilderEditor<TOptions extends Record<string, any>, TPare
                     >
                         {editor}
                     </Field>
-                )
+                );
             })}
         </React.Fragment>
     );

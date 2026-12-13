@@ -120,5 +120,5 @@ export const App: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
                 {children}
             </GrafanaHoneycombContext.Provider>
         </HoneycombApp>
-    )
-}
+    );
+};

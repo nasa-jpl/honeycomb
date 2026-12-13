@@ -9,7 +9,9 @@ function csvToJson(csv: string) {
   const result: Array<Frame<KinematicState>> = [];
 
   for (let i = 1; i < lines.length; i++) {
-    if (!lines[i]) continue; // Skip empty lines
+    if (!lines[i]) {
+        continue;
+    } // Skip empty lines
     const values = lines[i].split(',');
     const robotState: RobotState = {
         x: 0,

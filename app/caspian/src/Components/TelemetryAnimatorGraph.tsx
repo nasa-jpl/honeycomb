@@ -116,7 +116,9 @@ export class TelemetryAnimatorGraph extends Component<any, any> {
                                 let value = u.data[i][idx];
                                 const x = u.data[0][idx];
 
-                                if (value === undefined) return null;
+                                if (value === undefined) {
+                                    return null;
+                                }
                                 value += relativeTime;
 
                                 const left = u.valToPos(x, 'x');

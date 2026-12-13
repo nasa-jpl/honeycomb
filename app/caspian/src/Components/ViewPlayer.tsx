@@ -7,7 +7,7 @@ import { ConnectionIndicator } from './ConnectionIndicator';
 import { EventWatcher } from './EventWatcher';
 
 const drawerWidth = 400;
-const useStyles = withStyles(theme => ({
+const withDrawerStyles = withStyles(theme => ({
     root: {
         width: drawerWidth,
         zIndex: 0,
@@ -15,7 +15,7 @@ const useStyles = withStyles(theme => ({
         flexShrink: 0,
     },
 }));
-const PaperWithStyles = useStyles(Paper);
+const PaperWithStyles = withDrawerStyles(Paper);
 
 // Video player wrapper that integrates a video playback bar with an animator
 export class ViewPlayer extends Component<any, any> {
@@ -60,7 +60,7 @@ export class ViewPlayer extends Component<any, any> {
 
     // TODO: Remove this if possible
     onDocClick = e => {
-        if (document.activeElement.toString() == '[object HTMLButtonElement]') {
+        if (document.activeElement.toString() === '[object HTMLButtonElement]') {
             document.activeElement.blur();
         }
     };
@@ -211,7 +211,9 @@ export class ViewPlayer extends Component<any, any> {
             currSliderEndTime,
         } = this.props;
         const frames = {};
-        for (const an in animator.animators) frames[an] = animator.animators[an].frames;
+        for (const an in animator.animators) {
+            frames[an] = animator.animators[an].frames;
+        }
 
         let relCurrTime = '--';
         let relDuration = '--';

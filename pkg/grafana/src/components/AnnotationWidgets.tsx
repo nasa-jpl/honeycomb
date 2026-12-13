@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import {
     ToolbarButton,
@@ -19,7 +19,6 @@ import { useUpdateArrayElement } from '../editors/ArrayField.js';
 import { useHoneycomb } from '@gov.nasa.jpl.honeycomb/ui';
 import { useHoneycombConfig } from '../config.js';
 import { UiGroup } from '../types.js';
-import React from 'react';
 
 interface AnnotationWidgetProps {
     obj: AnnotationSceneObject;
@@ -41,7 +40,7 @@ function AnnotationWidget({
                 ...obj.annotation,
                 options
             }
-        })
+        });
     }, [obj.annotation, onChangeObj]);
 
     if (!reg?.widget || !obj3d) {
@@ -54,7 +53,7 @@ function AnnotationWidget({
             options={obj.annotation.options}
             setOptions={onChangeOptions}
         />
-    )
+    );
 }
 
 interface AnnotationWidgetWrapperProps {

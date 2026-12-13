@@ -54,7 +54,9 @@ describe('process', () => {
 
         const materials = new Set();
         group.traverse(c => {
-            if (c.material) materials.add(c.material);
+            if (c.material) {
+                materials.add(c.material);
+            }
         });
         expect(materials.size).toEqual(2);
 

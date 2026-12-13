@@ -1,4 +1,4 @@
-# Pull requests and main: build every package, check the dependency graph and the
+# Pull requests and main: lint, build every package, check the dependency graph and the
 # tarballs consumers get, run the tests, build the Grafana plugin and Caspian.
 name: CI
 
@@ -24,6 +24,8 @@ jobs:
       - run: yarn install --frozen-lockfile --ignore-scripts
       - name: Dependencies match the imports
         run: node scripts/check-deps.mjs && node scripts/sync-deps.mjs --check
+      - name: Lint (pkg/, app/caspian, scripts/)
+        run: yarn lint --max-warnings 0
       - name: Build (tsc -b, every package to dist/)
         run: yarn build
       - name: Tarballs (publint, are-the-types-wrong, no sources)
@@ -32,7 +34,7 @@ jobs:
         run: yarn test --ci
       - name: Grafana plugin (jpl-honeycomb-panel)
         working-directory: app/grafana
-        run: yarn build && yarn package
+        run: yarn lint && yarn typecheck && yarn build && yarn package
       - uses: actions/upload-artifact@v7
         with:
           name: jpl-honeycomb-panel

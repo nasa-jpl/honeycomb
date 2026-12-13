@@ -22,8 +22,8 @@ export function FormLabel({
         return [
             ...(formContext?.category ?? []),
             ...(categoryFromContext ?? [])
-        ]
-    }, [formContext?.category, categoryFromContext])
+        ];
+    }, [formContext?.category, categoryFromContext]);
 
     const description = (uiOptions.description ?? schema.description);
 
@@ -34,5 +34,5 @@ export function FormLabel({
         >
             {uiOptions.title ?? title}
         </Label>
-    )
+    );
 }

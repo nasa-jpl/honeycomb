@@ -268,7 +268,9 @@ export class LiveAnimator<
         const liveFrames = liveAnim.frames;
 
         // If there's not data then don't bother
-        if (liveFrames.length === 0) return;
+        if (liveFrames.length === 0) {
+            return;
+        }
 
         // If the frames from before are in a different buffer "page" then
         // try to cache some data

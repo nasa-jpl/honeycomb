@@ -67,7 +67,7 @@ function AnnotationOptionsEditor<TAnnotation extends Annotation<any, any>>({
             onChange={onBuilderChange}
             parentOptions={context}
         />
-    )
+    );
 }
 
 /** The options of an annotation scene object, for the annotation types in `annotationRegistry`. */

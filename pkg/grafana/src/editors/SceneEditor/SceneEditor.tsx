@@ -63,7 +63,7 @@ const defaultTransform = {
             value: 1
         }
     }
-}
+};
 
 const SceneEditor: React.FC<StandardEditorProps<Scene, HoneycombEditorSettings, HoneycombPanelOptions>> = ({
     value,
@@ -78,7 +78,7 @@ const SceneEditor: React.FC<StandardEditorProps<Scene, HoneycombEditorSettings, 
     const onDelete = useCallback((id: string) => {
         let idx = value.findIndex(v => v.id === id);
         if (idx >= 0) {
-            onChange([...value.slice(0, idx), ...value.slice(idx + 1)])
+            onChange([...value.slice(0, idx), ...value.slice(idx + 1)]);
         }
     }, [onChange, value]);
 
@@ -94,7 +94,7 @@ const SceneEditor: React.FC<StandardEditorProps<Scene, HoneycombEditorSettings, 
 
             requestAnimationFrame(() => {
                 setSelect(newUid);
-            })
+            });
         }
     }, [onChange, value]);
 
@@ -117,7 +117,7 @@ const SceneEditor: React.FC<StandardEditorProps<Scene, HoneycombEditorSettings, 
             item
         ]);
         setSelect(item.id);
-    }, [onChange, value])
+    }, [onChange, value]);
 
     const addMenu = useMemo(() => (
         <Menu>
@@ -197,7 +197,7 @@ const SceneEditor: React.FC<StandardEditorProps<Scene, HoneycombEditorSettings, 
         </EditorContext.Provider>
         </HoneycombConfigContext.Provider>
     );
-}
+};
 
 export function addSceneEditor(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>, honeycomb: HoneycombConfig) {
     return builder.addCustomEditor<HoneycombEditorSettings, Scene>({

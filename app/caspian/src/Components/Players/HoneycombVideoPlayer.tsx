@@ -30,7 +30,7 @@ const GRAPH_COLORS = [
 ];
 
 const DEFAULT_TIME_FORMAT_TOKEN = '__DEFAULT_TIME_FORMAT__';
-export default class extends Component {
+export default class HoneycombVideoPlayer extends Component {
     constructor() {
         super(...arguments);
 
@@ -233,7 +233,7 @@ export default class extends Component {
             this.props.viewer.pointCloudSettings[currentPointCloudTopic] : null;
 
         return pointCloudTopic;
-    }
+    };
 
     // we make the point cloud re-render immediately in case the point cloud data 
     // doesn't get updated immediately (e.g., due to throttling the topic or if
@@ -252,7 +252,7 @@ export default class extends Component {
                 this.props.viewer.dirty = true;
             }
         }
-    }
+    };
 
     changePointCloudOpacity = e => {
         const pointCloudTopic = this.getCurrentPointCloudTopic();
@@ -266,7 +266,7 @@ export default class extends Component {
         const pointCloudSettings = this.state.pointCloudSettings;
         pointCloudSettings.options.opacity = opacity;
         this.setState({ pointCloudSettings: pointCloudSettings });
-    }
+    };
 
     changePointCloudSize = e => {
         const pointCloudTopic = this.getCurrentPointCloudTopic();
@@ -280,7 +280,7 @@ export default class extends Component {
         const pointCloudSettings = this.state.pointCloudSettings;
         pointCloudSettings.options.pointSize = pointSize;
         this.setState({ pointCloudSettings: pointCloudSettings });
-    }
+    };
 
     changePointCloudColorChannelName = e => {
         const pointCloudTopic = this.getCurrentPointCloudTopic();
@@ -296,18 +296,20 @@ export default class extends Component {
 
         if (pointCloudTopic?.options) {
             pointCloudTopic.options.colorChannelName = colorChannelName;
-            if (useRainbowColor !== null)
+            if (useRainbowColor !== null) {
                 pointCloudTopic.options.useRainbowColor = useRainbowColor;
+            }
         }
         this.updatePointCloudRendering();
 
         const pointCloudSettings = this.state.pointCloudSettings;
         pointCloudSettings.options.colorChannelName = colorChannelName;
-        if (useRainbowColor !== null)
+        if (useRainbowColor !== null) {
             pointCloudSettings.options.useRainbowColor = useRainbowColor;
+        }
 
         this.setState({ pointCloudSettings: pointCloudSettings });
-    }
+    };
 
     changePointCloudUseRainbowColor = e => {
         const pointCloudTopic = this.getCurrentPointCloudTopic();
@@ -318,7 +320,7 @@ export default class extends Component {
         this.updatePointCloudRendering();
 
         this.forceUpdate();
-    }
+    };
 
     changePointCloudTopic = e => {
         const newPointCloudTopic = e.target.value;
@@ -336,7 +338,7 @@ export default class extends Component {
             pointCloudSettings: pointCloudTopic,
             currentPointCloudTopicIndex: newIndex,
         });
-    }
+    };
 
     changePointCloudVisibility = e => {
         const pointCloudTopic = this.getCurrentPointCloudTopic();
@@ -348,7 +350,7 @@ export default class extends Component {
         this.updatePointCloudRendering();
 
         this.forceUpdate();
-    }
+    };
 
     toggleVR = () => {
         const { viewer } = this.props;

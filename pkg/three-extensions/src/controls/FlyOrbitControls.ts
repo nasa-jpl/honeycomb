@@ -93,7 +93,6 @@ export class FlyOrbitControls extends OrbitControls {
                         targetDistance
                     );
 
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                 // @ts-expect-error
                 this.dispatchEvent({ ...endEvent, target: undefined });
             }
@@ -108,12 +107,24 @@ export class FlyOrbitControls extends OrbitControls {
 
             // get the direction
             tempVector.set(0, 0, 0, 0);
-            if (forwardHeld) tempVector.z -= 1;
-            if (backHeld) tempVector.z += 1;
-            if (leftHeld) tempVector.x -= 1;
-            if (rightHeld) tempVector.x += 1;
-            if (upHeld) tempVector.y += 1;
-            if (downHeld) tempVector.y -= 1;
+            if (forwardHeld) {
+                tempVector.z -= 1;
+            }
+            if (backHeld) {
+                tempVector.z += 1;
+            }
+            if (leftHeld) {
+                tempVector.x -= 1;
+            }
+            if (rightHeld) {
+                tempVector.x += 1;
+            }
+            if (upHeld) {
+                tempVector.y += 1;
+            }
+            if (downHeld) {
+                tempVector.y -= 1;
+            }
             tempVector.applyMatrix4(camera.matrixWorld);
 
             // apply the movement
@@ -123,7 +134,6 @@ export class FlyOrbitControls extends OrbitControls {
             camera.position.addScaledVector(Vec4To3(tempVector), speed * delta);
             this.target.addScaledVector(Vec4To3(tempVector), speed * delta);
 
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-expect-error
             this.dispatchEvent({ ...changeEvent, target: undefined });
         };
@@ -188,7 +198,6 @@ export class FlyOrbitControls extends OrbitControls {
 
                 if (rafHandle === - 1) {
                     // start the flight and reset the clock
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                     // @ts-expect-error
                     this.dispatchEvent({ ...startEvent, target: undefined });
                     clock.getDelta();

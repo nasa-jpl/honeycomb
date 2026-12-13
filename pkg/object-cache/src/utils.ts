@@ -77,8 +77,9 @@ function getBestIndexRaw(keyToHashToIndex: KeyToHashToIndex, buffer: Uint8Array 
             }
         }
     } else {
-        if (!(key in keyToHashToIndex))
+        if (!(key in keyToHashToIndex)) {
             keyToHashToIndex[key] = {};
+        }
         keyToHashToIndex[key][hash] = index;
     }
     return bestIndex;

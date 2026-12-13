@@ -1,3 +1,4 @@
+import React from 'react';
 import { PanelPlugin } from '@grafana/data';
 import {
     addHoneycombOptions,

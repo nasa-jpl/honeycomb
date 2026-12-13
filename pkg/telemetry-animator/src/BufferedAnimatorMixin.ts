@@ -110,7 +110,6 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
          * @param length Length of time to request frame chunks on
          * @param token Cancellation token to stop the request early
          */
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         getFrames(time: number, length: number, token: CancellationToken): PromiseLike<Frame<T>[] | null | undefined> {
             throw new Error('getFrames() not implemented: ');
         }
@@ -309,7 +308,9 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
                     return;
                 }
 
-                if (frames == null) break;
+                if (frames == null) {
+                    break;
+                }
 
                 for (const frame of frames) {
                     const time = frame.time;
@@ -381,7 +382,9 @@ export function BufferedAnimatorMixin<T extends StateBase, TBase extends GConstr
 
             // return because we're not fully initialized, yet: no getFrames has been assigned or
             // overridden (the default one throws)
-            if (this.buffer === undefined || this.getFrames === BufferedAnimatorMixin.prototype.getFrames) return;
+            if (this.buffer === undefined || this.getFrames === BufferedAnimatorMixin.prototype.getFrames) {
+                return;
+            }
 
             this.time += delta;
             if (this._actualTime === -1) {

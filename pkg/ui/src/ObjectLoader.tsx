@@ -66,7 +66,7 @@ export const ObjectLoader: React.FC<ObjectLoaderProps> = ({
                 delete viewer.objects[id];
                 viewer.dispatchEvent({ type: 'remove-object', object: obj3d });
             }
-        }
+        };
     }, [viewer, id, obj3d]);
 
     useEffect(() => {
@@ -78,15 +78,15 @@ export const ObjectLoader: React.FC<ObjectLoaderProps> = ({
 
             return () => {
                 disp.dispose();
-            }
+            };
         } else {
             return undefined;
         }
-    }, [err]);
+    }, [err, name, addError]);
 
     return (
         <ObjectLoaderContext.Provider value={objectLoaderContext}>
             {children}
         </ObjectLoaderContext.Provider>
     );
-}
+};

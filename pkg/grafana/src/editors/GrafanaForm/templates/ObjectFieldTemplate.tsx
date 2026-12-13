@@ -72,5 +72,5 @@ export default function ObjectFieldTemplate(
                 </Box>
             </CategoryContext.Provider>
         </Field>
-    )
+    );
 }

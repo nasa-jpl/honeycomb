@@ -77,7 +77,9 @@ export class RosTransformTracker extends RosTransformTrackerBase {
                 : latestStamp.sec * 1e3 + latestStamp.nsec * 1e-6;
         const bufferMs = this.bufferMs;
         while (true) {
-            if (messages.length === 0) break;
+            if (messages.length === 0) {
+                break;
+            }
 
             const msgStamp = messages[0].stamp;
             const msgMs =

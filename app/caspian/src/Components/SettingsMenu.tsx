@@ -23,7 +23,7 @@ export class SettingsMenu extends Component<any, any> {
 
     handleTabChange = (event, newValue) => {
         this.setState({ currentTab: newValue });
-    }
+    };
 
     openGithub = () => {
         window.open('https://github.com/nasa-jpl/honeycomb', '_blank');
@@ -31,7 +31,7 @@ export class SettingsMenu extends Component<any, any> {
 
     submitBug = () => {
         window.open('https://github.com/nasa-jpl/honeycomb/issues/new?assignees=&labels=bug&template=---bug-report.md&title=', '_blank');
-    }
+    };
 
     render() {
         const {

@@ -117,7 +117,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             document.removeEventListener('webkitfullscreenchange', updateIsFullscreen);
             document.removeEventListener('msfullscreenchange', updateIsFullscreen);
             document.removeEventListener('click', onDocClick);
-        }
+        };
     }, [debouncer, onDocClick, updateIsFullscreen]);
 
     const enterFullscreen = useCallback(() => {
@@ -284,4 +284,4 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             </div>
         </React.Fragment >
     );
-}
+};

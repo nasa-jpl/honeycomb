@@ -7,7 +7,7 @@ import { SceneEntityLoaderProps } from "./SceneLoaderCommon.js";
 import { EventWatcher } from "./EventWatcher.js";
 
 const { loadModel } = Loaders;
-const MODEL_LOADER_EVENTS = ['registerLoader', 'unregisterLoader']
+const MODEL_LOADER_EVENTS = ['registerLoader', 'unregisterLoader'];
 export const SceneModelLoader: React.FC<SceneEntityLoaderProps<ModelSceneObject>> = ({
     obj,
     manager,
@@ -30,7 +30,7 @@ export const SceneModelLoader: React.FC<SceneEntityLoaderProps<ModelSceneObject>
 
     useEffect(() => {
         setCachedOptions(JSON.stringify(obj.model.options));
-    }, [obj.model.options])
+    }, [obj.model.options]);
 
     // Load actual object
     useEffect(() => {
@@ -61,7 +61,7 @@ export const SceneModelLoader: React.FC<SceneEntityLoaderProps<ModelSceneObject>
                 setObject(null);
                 setError(`${err}`);
             }
-        }
+        };
 
         load();
     }, [loader,
@@ -81,4 +81,4 @@ export const SceneModelLoader: React.FC<SceneEntityLoaderProps<ModelSceneObject>
             onEventFired={refreshLoader}
         />
     );
-}
+};

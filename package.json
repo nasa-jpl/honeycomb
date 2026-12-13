@@ -13,11 +13,9 @@
     "@stylistic/eslint-plugin": "^5.10.0",
     "@swc/core": "^1.11.7",
     "@swc/jest": "^0.2.39",
+    "@types/jest": "^29.5.0",
     "@types/node": "^22.20.5",
-    "@typescript-eslint/eslint-plugin": "^8.44.1",
-    "@typescript-eslint/parser": "^8.44.1",
     "eslint": "^9.36.0",
-    "eslint-config-prettier": "^10.0.2",
     "eslint-plugin-jsdoc": "^50.6.3",
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.2.0",
@@ -32,7 +30,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "0.169.0",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "dependencies": {},
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
@@ -42,7 +41,8 @@
     "check:deps": "node scripts/check-deps.mjs",
     "sync:deps": "node scripts/sync-deps.mjs",
     "test": "jest",
-    "lint:packages": "node scripts/check-packs.mjs"
+    "lint:packages": "node scripts/check-packs.mjs",
+    "lint": "eslint ."
   },
   "engines": {
     "node": ">=22"

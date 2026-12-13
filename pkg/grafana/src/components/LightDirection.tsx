@@ -66,4 +66,4 @@ export const LightDirection: React.FC<LightDirectionProps> = ({
     }, []);
 
     return null;
-}
+};

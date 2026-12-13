@@ -27,7 +27,7 @@ export class SGILoader {
 
     /**
      * Loads and parses the SGI file and returns a DataTexture. If a DataTexture is passed into
-    * the function the data is applied to it.
+     * the function the data is applied to it.
      * @param {String} url
      * @param {DataTexture} texture
      * @returns {DataTexture}

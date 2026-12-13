@@ -15,7 +15,9 @@ function indexTransformState(state) {
 }
 
 function normalizeTopicName(name) {
-    if (name[0] !== '/') return '/' + name;
+    if (name[0] !== '/') {
+        return '/' + name;
+    }
     return name;
 }
 
@@ -176,7 +178,7 @@ export class RosbagReader {
         }
 
         this.emptyTfConsolesMessageHandle = setTimeout(this.emptyTfConsoleMessageFunction, timePeriodMs);
-    }
+    };
 
     /**
      * Takes a from time and and to time in milliseconds and returns the set of data between those times. A
@@ -268,7 +270,9 @@ export class RosbagReader {
             if (messageHasContent) {
                 if (separateTopicArrays) {
                     let arr = map[topic];
-                    if (!arr) arr = map[topic] = [];
+                    if (!arr) {
+                        arr = map[topic] = [];
+                    }
 
                     // Generate the telemetry object
                     arr.push({

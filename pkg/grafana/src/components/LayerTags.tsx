@@ -39,7 +39,7 @@ function LayerItem({
                 onChange={(e) => onChange(e.currentTarget.checked)}
             />
         </Stack>
-    )
+    );
 }
 
 interface ObjectTagManagerProps {
@@ -126,7 +126,7 @@ export function LayerTags({
         if (toRemove.size > 0 || toAdd.size > 0) {
             const newTags: Record<string, boolean> = {
                 ...activeTags,
-            }
+            };
 
             for (const tag of toRemove.values()) {
                 delete newTags[tag];
@@ -147,7 +147,7 @@ export function LayerTags({
         setActiveTags({
             ...activeTags,
             [tag]: enabled
-        })
+        });
     }, [activeTags]);
 
     const objects = useMemo<Record<string, boolean>>(() => {
@@ -201,7 +201,7 @@ export function LayerTags({
         setActiveTags({
             ...activeTags,
             ...newStates
-        })
+        });
     }, [activeGroup, activeTags]);
 
     if (tagGroups === undefined || tagGroups.length === 0) {

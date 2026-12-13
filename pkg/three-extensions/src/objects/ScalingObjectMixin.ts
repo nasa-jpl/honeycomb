@@ -14,7 +14,7 @@ import {
 } from 'three';
 
 function isOrthographicCamera(v: Camera): v is OrthographicCamera {
-    return (<any>v).isOrthographicCamera;
+    return (v as any).isOrthographicCamera;
 }
 
 const tempVec = new Vector3();
@@ -78,7 +78,7 @@ export function ScalingObjectMixin<TBase extends Constructor>(base: TBase) {
                     position,
                     tempVec,
                 );
-                scale.setScalar((this.globalScale * 2 * tempVec.z) / (<PerspectiveCamera>camera).fov);
+                scale.setScalar((this.globalScale * 2 * tempVec.z) / (camera as PerspectiveCamera).fov);
             }
             this.updateMatrixWorld();
         }

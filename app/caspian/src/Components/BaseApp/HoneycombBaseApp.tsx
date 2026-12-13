@@ -104,7 +104,7 @@ export class HoneycombBaseApp extends Component<any, any> {
             updatedNotif.open = false;
             return { toggleNotif: updatedNotif };
         });
-    }
+    };
 
     initializeViewer() {
         const { viewer, config, containerElement } = this.state;
@@ -467,7 +467,7 @@ export class HoneycombBaseApp extends Component<any, any> {
     // Retain a reference to the parent container
     setAppContainer = containerElement => {
         this.setState({ containerElement });
-    }
+    };
 
     render() {
         const { state } = this;

@@ -12,7 +12,7 @@ export function GridColorListener() {
         viewer.grid.color = (
             isDark ? new Color(1, 1, 1) // white grid
                 : new Color(0, 0, 0) // black grid
-        )
+        );
 
         viewer.dirty = true;
     }, [isDark, viewer]);

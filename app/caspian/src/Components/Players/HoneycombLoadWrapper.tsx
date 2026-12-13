@@ -5,7 +5,7 @@ import * as styles from './styles/index.css';
 import * as displayStyles from './styles/display.css';
 
 // Displays a loading bar until everything is loaded then displays the viewer
-export default function(props) {
+export default function HoneycombLoadWrapper(props) {
     const { title, loadPercent, errors, onClearErrors, children } = props;
     const ratio = loadPercent || 0;
     const fullyLoaded = ratio >= 1.0;

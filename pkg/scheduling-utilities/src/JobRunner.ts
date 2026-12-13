@@ -58,7 +58,9 @@ export class JobRunner {
     _tryRunJobs() {
         const jobs = this.jobs;
         for (const job of jobs) {
-            if (this._runningJobs >= this.maxJobs) break;
+            if (this._runningJobs >= this.maxJobs) {
+                break;
+            }
 
             this._runningJobs++;
             jobs.delete(job);

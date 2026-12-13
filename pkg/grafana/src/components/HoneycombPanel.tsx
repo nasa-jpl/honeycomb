@@ -108,7 +108,7 @@ const HoneycombInner: React.FC<HoneycombInnerProps> = ({
                 ...options.worldOptions,
                 playbackSpeed
             }
-        })
+        });
     }, [options, onOptionsChange]);
 
     const onWorldOptionsChange = useCallback((diff: Partial<WorldOptions>) => {
@@ -118,14 +118,14 @@ const HoneycombInner: React.FC<HoneycombInnerProps> = ({
                 ...options.worldOptions,
                 ...diff
             }
-        })
+        });
     }, [options, onOptionsChange]);
 
     const onSceneChange = useCallback((scene: SceneObject[]) => {
         onOptionsChange({
             ...options,
             scene
-        })
+        });
     }, [options, onOptionsChange]);
 
     const onAnimatorChange = useCallback(() => {
@@ -135,7 +135,7 @@ const HoneycombInner: React.FC<HoneycombInnerProps> = ({
                     time: viewer.animator.time * 1000,
                 },
             })
-        )
+        );
     }, [panelContext, viewer]);
 
     const timelineProps = useMemo<TimelineProps>(() => {
@@ -206,7 +206,7 @@ const HoneycombInner: React.FC<HoneycombInnerProps> = ({
             </LoadWrapper>
         </>
     );
-}
+};
 
 export type Props = PanelProps<HoneycombPanelOptions>;
 

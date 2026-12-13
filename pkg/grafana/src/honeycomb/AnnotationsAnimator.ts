@@ -13,8 +13,7 @@ import {
 } from "../types.js";
 import { AnimatedValue } from "./AnimatedChannel.js";
 import { AnnotationsAnimator, AnnotationState } from "@gov.nasa.jpl.honeycomb/telemetry-animator";
-import { AnnotationRegistryItem } from "@gov.nasa.jpl.honeycomb/ui";
-import { Registry } from "@gov.nasa.jpl.honeycomb/ui";
+import { AnnotationRegistryItem, Registry } from "@gov.nasa.jpl.honeycomb/ui";
 
 class PlaceholderAnimatedValue implements AnimatedValue<null> {
     at(): null {

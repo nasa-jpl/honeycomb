@@ -54,7 +54,7 @@ export function useMoveArrayElement<T>(
                 ]);
             }
         }, [array, onChange])
-    }
+    };
 }
 
 interface ArrayFieldBase {
@@ -194,5 +194,5 @@ export function ArrayFieldWrapper<T extends ArrayFieldBase>({
                 </Stack>
             </Field>
         </React.Fragment>
-    )
+    );
 }

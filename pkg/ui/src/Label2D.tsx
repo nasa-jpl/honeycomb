@@ -23,7 +23,7 @@ export const Label2D: React.FC<Label2DProps> = ({
         text.style.color = '#fff';
         text.style.textShadow = '-1px 1px 1px rgb(0,0,0)';
         return text;
-    }, [])
+    }, []);
 
     const css2dObject = useMemo(() => new CSS2DObject(text), [text]);
 
@@ -40,8 +40,8 @@ export const Label2D: React.FC<Label2DProps> = ({
         parent.add(css2dObject);
         return () => {
             css2dObject.removeFromParent();
-        }
+        };
     }, [parent, css2dObject]);
 
     return null;
-}
+};

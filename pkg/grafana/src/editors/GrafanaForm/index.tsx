@@ -15,7 +15,7 @@ import ArrayFieldTemplate from './templates/ArrayFieldTemplate.js';
 import BaseInputTemplate from './templates/BaseInputTemplate.js';
 import ObjectFieldTemplate from './templates/ObjectFieldTemplate.js';
 import FieldTemplate from './templates/FieldTemplate.js';
-import EmptyComponent from './EmptyComponent.js'
+import EmptyComponent from './EmptyComponent.js';
 
 import { AddButton, MoveDownButton, MoveUpButton, RemoveButton } from './templates/ButtonTemplates.js';
 

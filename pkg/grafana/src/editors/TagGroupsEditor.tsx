@@ -35,7 +35,7 @@ const TagGroupsEditor: React.FC<StandardEditorProps<UiGroup[], undefined, Honeyc
             items={tags}
         />
     );
-}
+};
 
 export function addTagGroupsOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>) {
     return builder.addCustomEditor({

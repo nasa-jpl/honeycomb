@@ -68,7 +68,7 @@ const TableEditor: React.FC<TableEditorProps> = ({ data, onChange, value, field 
         for (const table of data) {
             if (table.refId) {
                 // TODO(tumbar) Should we support tables without refIds?
-                queries.add(table.refId)
+                queries.add(table.refId);
             }
         }
 
@@ -84,7 +84,7 @@ const TableEditor: React.FC<TableEditorProps> = ({ data, onChange, value, field 
             getFrameDisplayName(v) === value?.table
         ) : filteredTables[0];
 
-        let timeField
+        let timeField;
         if (table) {
             // Find the time field
             timeField = getFirstTimeField(table, data);
@@ -174,7 +174,7 @@ const TableEditor: React.FC<TableEditorProps> = ({ data, onChange, value, field 
             </Stack>
         </Field>
     );
-}
+};
 
 export const StructuredAnnotationOptionsEditor: React.FC<
     PanelOptionsEditorProps<Record<string, Table> | undefined>
@@ -265,4 +265,4 @@ export const StructuredAnnotationOptionsEditor: React.FC<
             />
         </React.Fragment>
     );
-}
+};

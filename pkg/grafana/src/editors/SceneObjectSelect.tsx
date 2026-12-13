@@ -28,5 +28,5 @@ export const SceneObjectSelect: React.FC<EditorProps<string | undefined | null> 
             options={parentOptions}
             onChange={(value) => onChange(value.value === '' ? null : value.value ?? null)}
         />
-    )
-}
+    );
+};

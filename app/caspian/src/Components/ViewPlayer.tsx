@@ -7,7 +7,7 @@ import { ConnectionIndicator } from './ConnectionIndicator';
 import { EventWatcher } from './EventWatcher';
 
 const drawerWidth = 400;
-const useStyles = withStyles(theme => ({
+const withDrawerStyles = withStyles(theme => ({
     root: {
         width: drawerWidth,
         zIndex: 0,
@@ -15,7 +15,7 @@ const useStyles = withStyles(theme => ({
         flexShrink: 0,
     },
 }));
-const PaperWithStyles = useStyles(Paper);
+const PaperWithStyles = withDrawerStyles(Paper);
 
 // Video player wrapper that integrates a video playback bar with an animator
 export class ViewPlayer extends Component<any, any> {

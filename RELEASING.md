@@ -24,6 +24,7 @@ zip to the GitHub release.
 yarn install --frozen-lockfile --ignore-scripts
 node scripts/check-deps.mjs        # dependencies match the imports, no cycles, no deep imports
 node scripts/sync-deps.mjs --check # package.json dependency lists are up to date
+yarn lint                          # ESLint over pkg/, app/caspian and scripts/
 yarn build                         # every package to dist/
 node scripts/check-packs.mjs       # npm pack + publint + are-the-types-wrong on every tarball
 yarn test --ci

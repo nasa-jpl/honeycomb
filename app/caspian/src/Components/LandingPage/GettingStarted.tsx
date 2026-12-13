@@ -11,7 +11,7 @@ export class GettingStarted extends Component {
             <a
                 className={landingStyles.link}
                 href="https://github.com/nasa-jpl/honeycomb/issues/new?assignees=&labels=bug&template=---bug-report.md&title="
-                target="_blank"
+                target="_blank" rel="noreferrer"
             >
                 File a bug
             </a>
@@ -21,7 +21,7 @@ export class GettingStarted extends Component {
             <a
                 className={landingStyles.link}
                 href="https://github.com/nasa-jpl/honeycomb"
-                target="_blank"
+                target="_blank" rel="noreferrer"
             >
                 visit our github
             </a>

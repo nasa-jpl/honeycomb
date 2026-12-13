@@ -71,12 +71,12 @@ export const ColorMapEditor: React.FC<EditorProps<ColorMap>> = ({
             onChange({
                 type: ColorMapType.lut,
                 lut: ColorMapLUT.MATLAB_jet
-            })
+            });
         }
     }, [onChange, value]);
 
     const onCopy = useCallback(() => {
-        navigator.clipboard.writeText(JSON.stringify(value, undefined, 4))
+        navigator.clipboard.writeText(JSON.stringify(value, undefined, 4));
     }, [value]);
 
     const onPaste = useCallback(() => {
@@ -91,7 +91,7 @@ export const ColorMapEditor: React.FC<EditorProps<ColorMap>> = ({
             } catch (e) {
                 // Should we notify the user this is not a valid colormap?
             }
-        })
+        });
     }, [onChange]);
 
     return (
@@ -132,5 +132,5 @@ export const ColorMapEditor: React.FC<EditorProps<ColorMap>> = ({
 
             <>{/* // TODO(tumbar) Display precomputed colormap as a canvas */}</>
         </Stack>
-    )
-}
+    );
+};

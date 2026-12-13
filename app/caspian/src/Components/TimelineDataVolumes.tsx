@@ -23,7 +23,7 @@ export class TimelineDataVolumes extends PureComponent<any, any> {
         this.setState({
             width: this.ref.current.offsetWidth,
         });
-    }
+    };
 
     componentDidMount() {
         if (this.ref.current) {

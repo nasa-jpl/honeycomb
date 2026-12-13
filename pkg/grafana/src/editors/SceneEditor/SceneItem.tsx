@@ -166,7 +166,7 @@ export const SceneItem: React.FC<SceneItemProps> = ({
             </Box>
         </div>
     );
-}
+};
 
 interface WorldSceneItemProps {
     isOpen: boolean;
@@ -212,7 +212,7 @@ export const WorldSceneItem: React.FC<WorldSceneItemProps> = ({
             </Box>
         </div>
     );
-}
+};
 
 const getStyles = (theme: GrafanaTheme2) => ({
     wrapper: css(`

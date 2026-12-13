@@ -24,7 +24,7 @@ const LightDirectionEditor: React.FC<StandardEditorProps<Vec3 | undefined>> = ({
 
         return () => {
             context?.eventBus?.publish(new LightingEditEvent(false));
-        }
+        };
     }, [context?.eventBus, editingState]);
 
     return (
@@ -47,7 +47,7 @@ const LightDirectionEditor: React.FC<StandardEditorProps<Vec3 | undefined>> = ({
             </Stack>
         </Field>
     );
-}
+};
 
 export function addWorldOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>) {
     return builder.addNestedOptions({
@@ -97,7 +97,7 @@ export function addWorldOptions(builder: PanelOptionsEditorBuilder<HoneycombPane
                 name: 'Sun Direction',
                 description: 'Sun light direction vector',
                 editor: LightDirectionEditor
-            })
+            });
         }
     });
 }

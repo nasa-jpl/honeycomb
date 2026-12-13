@@ -68,7 +68,7 @@ export interface OptimizerOptions {
      * after a fixed amount of time might mean that an inconsistent
      * or no actual iterations has occurred. `Interval` should
      * probably be set to `Infinity` in this case.
-
+     
      * Defaults to `Infinity`.
      */
     maxFrameSamples: number;

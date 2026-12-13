@@ -27,5 +27,5 @@ export const LoadWrapper: React.FC<React.PropsWithChildren<{}>> = (props) => {
                 {children}
             </div>
         </React.Fragment>
-    )
-}
+    );
+};

@@ -21,10 +21,10 @@ import {
     ChannelSchemaType,
     ChannelType, KinematicChannel,
     LoadingManager,
+    ModelLoader,
+    modelLoaderRegistry,
     ModelSceneObject
 } from "@gov.nasa.jpl.honeycomb/core";
-
-import { ModelLoader, modelLoaderRegistry } from "@gov.nasa.jpl.honeycomb/core";
 
 import GrafanaForm from '../GrafanaForm/index.js';
 
@@ -32,7 +32,7 @@ import type { EditorProps } from "../common.js";
 import { ChannelEditor } from "../ChannelEditor.js";
 
 
-const MODEL_LOADER_EVENTS = ['registerLoader', 'unregisterLoader']
+const MODEL_LOADER_EVENTS = ['registerLoader', 'unregisterLoader'];
 
 const validator = customizeValidator();
 const urdfPrefetchManager = new LoadingManager();
@@ -108,7 +108,7 @@ const URDFJointsEditor: React.FC<
                     ...channelDiff
                 } as KinematicChannel
             }
-        })
+        });
     }, [onChange, value]);
 
     const selectedJoints = useMemo(() => (
@@ -122,7 +122,7 @@ const URDFJointsEditor: React.FC<
                 type: ChannelType.constant,
                 constant: 0,
                 ...value.joints?.[selectedJoint.value!]
-            } as KinematicChannel
+            } as KinematicChannel;
         }
 
         onChange({ joints: newJoints });
@@ -181,7 +181,7 @@ const URDFJointsEditor: React.FC<
             {joints}
         </Collapse>
     );
-}
+};
 
 export const ModelEditor: React.FC<EditorProps<ModelSceneObject>> = ({
     value,
@@ -214,7 +214,7 @@ export const ModelEditor: React.FC<EditorProps<ModelSceneObject>> = ({
     }, []);
 
     const onFormDataChange = useCallback((event: any) => {
-        onChangeModel({ options: event.formData })
+        onChangeModel({ options: event.formData });
     }, [onChangeModel]);
 
     const detectedType = useMemo(() => {
@@ -233,10 +233,10 @@ export const ModelEditor: React.FC<EditorProps<ModelSceneObject>> = ({
             // Fallback to detected type if not selected
             return value.model?.type ?? detectedType;
         }
-    }, [autoTypeDetection, detectedType, value.model?.type])
+    }, [autoTypeDetection, detectedType, value.model?.type]);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    const loader = useMemo(() => type ? modelLoaderRegistry.get(type) : undefined, [modelLoaders, type])
+    const loader = useMemo(() => type ? modelLoaderRegistry.get(type) : undefined, [modelLoaders, type]);
 
     const formContext = useMemo(() => ({
         category: [type]
@@ -300,5 +300,5 @@ export const ModelEditor: React.FC<EditorProps<ModelSceneObject>> = ({
             />}
             {loader?.name === 'URDF' && <URDFJointsEditor value={value} onChange={onChange} loader={loader} />}
         </>
-    )
-}
+    );
+};

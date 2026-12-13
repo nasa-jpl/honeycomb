@@ -2,6 +2,10 @@
     // Base options for building the packages in pkg/* (each has a tsconfig.json that
     // extends this file). `yarn build` runs `tsc -b` over tsconfig.packages.json, which
     // references every package; project references follow the package dependencies.
+    //
+    // Relies on TypeScript 6.0 defaults that TypeScript 7 makes mandatory: esModuleInterop,
+    // allowSyntheticDefaultImports and alwaysStrict are always on, and `dom` includes
+    // `dom.iterable`. Each package sets its own `rootDir`.
     "compilerOptions": {
         "composite": true,
         "declaration": true,
@@ -10,18 +14,15 @@
         "allowJs": true,
         "checkJs": false,
         "target": "es2020",
-        "lib": ["dom", "dom.iterable", "es2020"],
+        "lib": ["dom", "es2020"],
         "module": "esnext",
         "moduleResolution": "bundler",
         "jsx": "react-jsx",
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
+        "strict": true,
         "forceConsistentCasingInFileNames": true,
         "isolatedModules": true,
         "skipLibCheck": true,
         "resolveJsonModule": true,
-        "strictNullChecks": true,
-        "alwaysStrict": true,
         "noEmitOnError": true,
         "types": []
     }

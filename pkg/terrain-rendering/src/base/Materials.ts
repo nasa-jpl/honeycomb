@@ -1,5 +1,4 @@
-import { cloneShader, applyMixins, Mixins } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
-import { TextureStampMixin } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
+import { cloneShader, applyMixins, Mixins, TextureStampMixin } from '@gov.nasa.jpl.honeycomb/mixin-shaders';
 import { Vector2, DataTexture, RGBAFormat, ShaderLibShader } from 'three';
 const {
     SteepnessShaderMixin,

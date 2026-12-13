@@ -53,8 +53,8 @@ const DataVolumeFieldEditor: React.FC<EditorProps<DataVolumeField> & { data: Dat
                 />
             </Field>
         </React.Fragment>
-    )
-}
+    );
+};
 
 const DataVolumeOptionsEditor: React.FC<StandardEditorProps<DataVolumeField[], undefined, HoneycombPanelOptions>> = ({
     value: fields,
@@ -79,7 +79,7 @@ const DataVolumeOptionsEditor: React.FC<StandardEditorProps<DataVolumeField[], u
             ))}
         </ArrayFieldWrapper>
     );
-}
+};
 
 export function addDataVolumeOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>) {
     return builder.addCustomEditor<undefined, DataVolumeField[]>({

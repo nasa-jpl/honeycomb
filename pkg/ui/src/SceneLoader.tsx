@@ -57,7 +57,7 @@ const SceneObjectLoader: React.FC<SceneObjectLoaderProps> = ({
                 manager={manager}
                 setError={setError}
                 setObject={setObject}
-            />
+            />;
             break;
     }
 
@@ -72,8 +72,8 @@ const SceneObjectLoader: React.FC<SceneObjectLoaderProps> = ({
                 label={obj.label.text}
             />}
         </React.Fragment>
-    )
-}
+    );
+};
 
 function buildSceneGraph(viewer: Viewer, scene: Scene): boolean {
     let fullyLoaded = true;
@@ -100,7 +100,7 @@ export const SceneLoader: React.FC<{ scene: Scene }> = ({
     const [sceneLoaded, setSceneLoaded] = useState(false);
 
     const refreshSceneGraph = useCallback(() => {
-        setSceneLoaded(buildSceneGraph(viewer, scene))
+        setSceneLoaded(buildSceneGraph(viewer, scene));
     }, [scene, viewer]);
 
     useEffect(() => {
@@ -141,4 +141,4 @@ export const SceneLoader: React.FC<{ scene: Scene }> = ({
             ))}
         </React.Fragment>
     );
-}
+};

@@ -35,5 +35,5 @@ export function CheckboxWidget({
             label={label}
         >
         </Switch>
-    )
+    );
 }

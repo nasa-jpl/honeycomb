@@ -45,7 +45,7 @@ export class DiscreteTelemetryAnimator<T extends StateBase> extends TelemetryAni
         this.currentFrameIdx = binarySearchFindFrame(this.frames, this.time);
         if (this.currentFrameIdx === -1) {
             // The current time is before any annotations exist
-            this.state = <T>{};
+            this.state = {} as T;
         } else {
             this.state = this.frames[this.currentFrameIdx].state;
         }

@@ -25,7 +25,7 @@ const VIEWER_EVENTS = ['change', 'vrdisplayconnectionchange', 'toggle-tag'];
 const ANIMATOR_EVENTS = ['change', 'added-frames', 'keyframe-progress', 'connected', 'disconnected'];
 const MANAGER_EVENTS = ['start', 'progress', 'complete', 'error'];
 const ERROR_EVENTS = ['error'];
-export default class extends Component<any, any> {
+export default class HoneycombAppWrapper extends Component<any, any> {
     _forceUpdate: () => void;
     debouncer: Debouncer;
 

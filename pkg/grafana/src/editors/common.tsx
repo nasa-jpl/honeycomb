@@ -82,8 +82,8 @@ export const FieldSelector: React.FC<FieldSelectorProps> = ({
             options={value}
             data={data ?? []}
         />
-    )
-}
+    );
+};
 
 export function useFieldFromName(data: DataFrame[], name: string | undefined) {
     return useMemo(() => {

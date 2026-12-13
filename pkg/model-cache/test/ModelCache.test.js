@@ -159,7 +159,7 @@ describe('ModelCache', () => {
         expect(caughtError).toBe(error);
     });
 
-    it('should clear all items when calling "clear".', async () =>{
+    it('should clear all items when calling "clear".', async () => {
         const cache = new ModelCache();
         cache.add('a', {});
         cache.add('b', new Promise(() => {}));

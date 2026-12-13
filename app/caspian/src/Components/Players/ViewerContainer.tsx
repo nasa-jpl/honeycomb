@@ -42,7 +42,7 @@ export class ViewerContainer extends Component {
                 viewer.optimizer.restart();
             }
         });
-    }
+    };
 
     render() {
         return <div style={this.props.style || {}} ref={el => (this._viewerContainer = el)} />;

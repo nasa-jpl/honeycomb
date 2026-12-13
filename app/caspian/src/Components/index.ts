@@ -1,5 +1,5 @@
 import { ViewPlayer } from './ViewPlayer';
-import { useEventMarkerSet, useEventMarkerStore } from './EventMarker';
+import { setActiveEventMarker, useEventMarkerStore } from './EventMarker';
 import { IconMenu } from './IconMenu';
 import { SettingsMenu } from './SettingsMenu';
 import { PlayerTimeStamp } from './PlayerTimeStamp';
@@ -15,7 +15,7 @@ import { ImageViewer } from './ImageViewer';
 export {
     ViewPlayer,
     EventWatcher,
-    useEventMarkerSet,
+    setActiveEventMarker,
     useEventMarkerStore,
     IconMenu,
     SettingsMenu,

@@ -44,7 +44,7 @@ const WidgetGroupsEditor: React.FC<StandardEditorProps<UiGroup[], HoneycombEdito
             items={annotationsWithWidgets}
         />
     );
-}
+};
 
 export function addWidgetGroupsOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>, honeycomb: HoneycombConfig) {
     return builder.addCustomEditor<HoneycombEditorSettings, UiGroup[]>({

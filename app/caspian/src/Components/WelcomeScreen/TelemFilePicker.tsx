@@ -47,7 +47,7 @@ export class TelemFilePicker extends Component<{}, { selectedFiles: Array<any>, 
 
     handleSpiceClick = () => {
         ipcRenderer.send('handleSpiceClick', '');
-    }
+    };
 
     handleFileDrop = event => {
         // prevent web browsers default behavior when file is dropped on page
@@ -128,7 +128,7 @@ export class TelemFilePicker extends Component<{}, { selectedFiles: Array<any>, 
         }
 
         this.setState({ spiceMetaKernel: filePaths[0] });
-    }
+    };
 
     clearMetakernel = () => {
         const prevSavedSettingsString = window.localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -150,7 +150,7 @@ export class TelemFilePicker extends Component<{}, { selectedFiles: Array<any>, 
         }
 
         this.setState({ spiceMetaKernel: null });
-    }
+    };
 
     render() {
         const selectedFiles = this.state.selectedFiles.map(f => {

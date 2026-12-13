@@ -3,7 +3,7 @@ import { IconButton, Typography } from '@material-ui/core';
 import { PlayArrow } from '@material-ui/icons';
 import * as styles from './styles/index.css';
 
-export default function(props) {
+export default function HoneycombPlayButton(props) {
     const { title, onClickPlay } = props;
     const loadWrapperClasses = styles.loadWrapper;
     return (

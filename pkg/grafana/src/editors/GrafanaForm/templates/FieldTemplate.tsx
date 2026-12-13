@@ -22,7 +22,7 @@ const FieldTemplate: React.FC<FieldTemplateProps> = (props: FieldTemplateProps) 
             <WrapAdditionalTemplate {...props}>
                 {children}
             </WrapAdditionalTemplate>
-        )
+        );
     }
 
     if (schema.type === "object") {
@@ -51,7 +51,7 @@ const FieldTemplate: React.FC<FieldTemplateProps> = (props: FieldTemplateProps) 
             </>
         </Field>
     );
-}
+};
 
 export default FieldTemplate;
 

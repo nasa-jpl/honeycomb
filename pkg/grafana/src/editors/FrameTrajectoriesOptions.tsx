@@ -51,7 +51,7 @@ const FrameTrajectoriesOptionsEditor: React.FC<StandardEditorProps<FrameTrajecto
             </ArrayFieldWrapper>
         </EditorContext.Provider>
     );
-}
+};
 
 export function addFrameTrajectoriesOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>) {
     return builder.addCustomEditor<undefined, FrameTrajectoriesOptions['frameTrajectories']>({

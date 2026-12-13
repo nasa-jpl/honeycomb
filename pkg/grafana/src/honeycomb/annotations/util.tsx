@@ -36,6 +36,6 @@ export function widgetFromBuilder<
                 onChange={onChange}
                 parentOptions={null}
             />
-        )
+        );
     };
 }

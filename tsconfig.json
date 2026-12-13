@@ -1,40 +1,24 @@
 {
+    // Type-checking only, for files outside a package project (pkg/*/test, scripts) and as
+    // the base of app/site/tsconfig.json. The packages build through tsconfig.packages.json
+    // and the apps with their bundlers.
     "compilerOptions": {
-        "allowSyntheticDefaultImports": true,
-        "esModuleInterop": true,
-        "experimentalDecorators": true,
+        // Without this, `tsc` at the root writes a .js beside every source.
+        "noEmit": true,
+        "allowJs": true,
         "forceConsistentCasingInFileNames": true,
-        "importHelpers": true,
         "jsx": "react-jsx",
-        "lib": [
-            "dom",
-            "dom.iterable",
-            "es2020"
-        ],
+        "lib": ["dom", "es2020"],
         "target": "es2020",
         "module": "esnext",
-        "moduleResolution": "Bundler",
-        "alwaysStrict": true,
+        "moduleResolution": "bundler",
+        // Matches what the tests were written against; TypeScript 6 defaults to strict.
+        "strict": false,
         "strictNullChecks": true,
-        "declaration": false,
-        // Type-checking only: the packages build through tsconfig.packages.json and the apps
-        // with their bundlers. Without this, `tsc` at the root writes a .js beside every source.
-        "noEmit": true,
         "skipLibCheck": true,
         "isolatedModules": true,
-        "typeRoots": [
-            "node_modules/@types"
-        ],
+        "types": ["node", "jest"],
         "resolveJsonModule": true
-    },
-    "ts-node": {
-        "compilerOptions": {
-            "module": "commonjs",
-            "target": "es2020",
-            "moduleResolution": "Node",
-            "esModuleInterop": true
-        },
-        "transpileOnly": true
     },
     "exclude": [
         ".git",
@@ -42,9 +26,7 @@
         ".npm-tmp",
         "dist",
         "node_modules",
-        "node_modules/**",
-        "**/dist/*",
-        "**/node_modules/*",
-        "**/node_modules/**",
+        "**/dist/**",
+        "**/node_modules/**"
     ]
 }

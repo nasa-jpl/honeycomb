@@ -46,4 +46,4 @@ export const ChannelizedAnnotationOptionsEditor: React.FC<PanelOptionsEditorProp
             ))}
         </React.Fragment>
     );
-}
+};

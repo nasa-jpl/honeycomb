@@ -26,17 +26,17 @@ export const DisplayTime: React.FC<{
     const currentToEndMultiple = useMemo(() => !sameDay(c.toDate(), e.toDate()), [c, e]);
     const cs = useMemo(() => {
         if (startToEndMultiple) {
-            return c.format('YYYY-MM-DD HH:mm:ss')
+            return c.format('YYYY-MM-DD HH:mm:ss');
         } else {
-            return c.format('HH:mm:ss')
+            return c.format('HH:mm:ss');
         }
     }, [c, startToEndMultiple]);
 
     const es = useMemo(() => {
         if (currentToEndMultiple) {
-            return e.format('HH:mm:ss YYYY-MM-DD')
+            return e.format('HH:mm:ss YYYY-MM-DD');
         } else {
-            return e.format('HH:mm:ss')
+            return e.format('HH:mm:ss');
         }
     }, [e, currentToEndMultiple]);
 
@@ -46,8 +46,8 @@ export const DisplayTime: React.FC<{
             <span style={{ margin: '0 4px' }}>:</span>
             {es}
         </span >
-    )
-}
+    );
+};
 
 // Passible video playback bar with slots for button extensions
 export const VideoPlayerBar: React.FC<VideoPlayerBarProps> = ({
@@ -159,6 +159,6 @@ export const VideoPlayerBar: React.FC<VideoPlayerBarProps> = ({
                 </Stack>
             </Stack>
         </Stack>
-    )
-}
+    );
+};
 

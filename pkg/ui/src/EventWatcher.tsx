@@ -30,4 +30,4 @@ export const EventWatcher: React.FC<EventWatcherProps> = ({
     }, [events, target, onEventFired]);
 
     return null;
-}
+};

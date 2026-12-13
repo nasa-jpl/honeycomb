@@ -176,7 +176,7 @@ export class RosbagReader {
         }
 
         this.emptyTfConsolesMessageHandle = setTimeout(this.emptyTfConsoleMessageFunction, timePeriodMs);
-    }
+    };
 
     /**
      * Takes a from time and and to time in milliseconds and returns the set of data between those times. A

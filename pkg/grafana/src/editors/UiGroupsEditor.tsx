@@ -46,8 +46,8 @@ const UiGroupEditor: React.FC<EditorProps<UiGroup> & UiGroupOptions> = ({
                 </Stack>
             </Field>
         </React.Fragment>
-    )
-}
+    );
+};
 
 interface UiGroupsEditorProps extends UiGroupOptions {
     addLabel: string;
@@ -81,4 +81,4 @@ export const UiGroupsEditor: React.FC<UiGroupsEditorProps> = ({
             ))}
         </ArrayFieldWrapper>
     );
-}
+};

@@ -208,7 +208,7 @@ function ConstantChannelEditor<T>({
                 onBlur={onInputBlur}
             />
         </React.Fragment>
-    )
+    );
 }
 
 export function ChannelEditor<T>({

@@ -1,4 +1,4 @@
-// Jest for the packages in pkg/ and the Caspian app: TypeScript and ESM through @swc/jest,
+// Jest for the packages in pkg/, the Caspian app and the demo site: TypeScript and ESM through @swc/jest,
 // workspace packages resolved to their sources (no build needed), jsdom for the DOM-using
 // packages. `yarn test` runs every suite; `yarn test pkg/tag-tracker` runs one package.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -26,7 +26,7 @@ moduleNameMapper['^(\\.{1,2}/.*)\\.js$'] = '$1';
 
 export default {
   testEnvironment: 'jsdom',
-  roots: ['<rootDir>/pkg', '<rootDir>/app/caspian'],
+  roots: ['<rootDir>/pkg', '<rootDir>/app/caspian', '<rootDir>/app/site'],
   testMatch: ['**/test/**/*.test.{js,ts,tsx}'],
   testPathIgnorePatterns: ['/node_modules/'],
   moduleNameMapper,

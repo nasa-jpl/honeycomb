@@ -150,6 +150,20 @@ const createConfig = (config, currentDirectory) => env => {
     return merge(defaultConfig, config);
 };
 
+// Caspian is on React 18 (for @material-ui v4) while the workspace root has React 19, which
+// the Honeycomb packages and other hoisted dependencies would otherwise resolve to. Two
+// Reacts in one bundle fail at the first render (React error #31), so everything uses
+// Caspian's.
+const reactAlias = Object.fromEntries(
+    ['react', 'react-dom'].map(name => [
+        `${name}$`,
+        path.dirname(require.resolve(`${name}/package.json`, { paths: [currentDirectory] })),
+    ]),
+);
+for (const sub of ['react/jsx-runtime', 'react/jsx-dev-runtime', 'react-dom/client']) {
+    reactAlias[`${sub}$`] = require.resolve(sub, { paths: [currentDirectory] });
+}
+
 const browserConfig = createConfig({
     target: 'web',
     name: 'browser',
@@ -161,6 +175,7 @@ const browserConfig = createConfig({
         filename: '[name].js',
     },
     resolve: {
+        alias: reactAlias,
         fallback: {
             'path': require.resolve('path-browserify'),
             'crypto': require.resolve('crypto-browserify'),

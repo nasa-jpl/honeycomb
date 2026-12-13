@@ -17,6 +17,9 @@
         "alwaysStrict": true,
         "strictNullChecks": true,
         "declaration": false,
+        // Type-checking only: the packages build through tsconfig.packages.json and the apps
+        // with their bundlers. Without this, `tsc` at the root writes a .js beside every source.
+        "noEmit": true,
         "skipLibCheck": true,
         "isolatedModules": true,
         "typeRoots": [

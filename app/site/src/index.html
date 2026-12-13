@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Honeycomb · 3D robotics telemetry visualization</title>
+    <meta name="description" content="Honeycomb is JPL's suite of packages for visualizing robot and swarm telemetry in 3D: a Grafana panel, a standalone app and the libraries behind them.">
+    <meta property="og:title" content="Honeycomb">
+    <meta property="og:description" content="JPL's suite of packages for visualizing robot and swarm telemetry in 3D.">
+    <meta property="og:image" content="img/screenshot.png">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="./">
+            <img src="img/logo.svg" alt="" width="28" height="28">
+            <span>Honeycomb</span>
+        </a>
+        <nav aria-label="Sections">
+            <a href="#demos">Demos</a>
+            <a href="#start">Get started</a>
+            <a href="#packages">Packages</a>
+            <a href="#videos">Videos</a>
+            <a href="https://github.com/nasa-jpl/honeycomb">GitHub</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">NASA Jet Propulsion Laboratory</p>
+                <h1>See what your robot did.</h1>
+                <p class="lede">
+                    Honeycomb plays robot telemetry back in 3D: models and terrains driven by
+                    position, orientation and joint data, with cost maps, height maps, footprints
+                    and trajectories drawn on top. JPL has used it in operations for MSL, Mars 2020
+                    and EELS, and demonstrated it with CADRE.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="grafana/">Try the Grafana panel</a>
+                    <a class="button" href="caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json">Open Perseverance sol 122</a>
+                </div>
+                <p class="hero-note">Both demos run in your browser and need WebGL. The first load downloads up to about 65 MB of models, terrain and telemetry.</p>
+            </div>
+            <figure class="hero-shot">
+                <img src="img/screenshot.png" alt="A Grafana dashboard: the Curiosity rover in a Honeycomb panel with its safe-zone rings, beside a time series of its position and orientation." width="2196" height="1644">
+            </figure>
+        </section>
+
+        <section id="demos" class="section">
+            <h2>Demos</h2>
+            <p class="section-lede">Two ways to use Honeycomb, each running live on this page's data.</p>
+            <div class="cards">
+                <article class="card">
+                    <a class="card-shot" href="grafana/" tabindex="-1" aria-hidden="true">
+                        <img src="img/screenshot.png" alt="" loading="lazy" width="2196" height="1644">
+                    </a>
+                    <div class="card-body">
+                        <p class="tag">Recommended</p>
+                        <h3><a href="grafana/">Grafana panel</a></h3>
+                        <p>
+                            The <code>jpl-honeycomb-panel</code> plugin uses Grafana for queries and
+                            playback, alongside your other panels. This demo runs the panel's
+                            component outside Grafana on the plugin's development dashboards: the
+                            Curiosity model drives over a USGS one-meter terrain with an
+                            orthophoto, with its footprint, safe zones and trajectory.
+                        </p>
+                        <a class="card-link" href="grafana/">Open the demo →</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <a class="card-shot" href="caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json" tabindex="-1" aria-hidden="true">
+                        <img src="img/caspian-screenshot.png" alt="" loading="lazy" width="1373" height="826">
+                    </a>
+                    <div class="card-body">
+                        <p class="tag">Standalone</p>
+                        <h3><a href="caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json">Caspian</a></h3>
+                        <p>
+                            A self-contained app that loads telemetry with Honeycomb's own loaders
+                            and drivers from a JSON config. The sol 122 config replays a Perseverance
+                            AutoNav drive: rover kinematics and joints from RKSML, the ENav cost and
+                            height maps from ARKSML, and the stereo images.
+                        </p>
+                        <div class="card-links">
+                            <a class="card-link" href="caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json">Perseverance sol 122 →</a>
+                            <a class="card-link" href="caspian/#assets/configs/csv/test.json">Simple CSV drive →</a>
+                        </div>
+                        <p class="card-note">Click into the 3D view, then press <kbd>R</kbd> to follow the rover.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="start" class="section">
+            <h2>Get started</h2>
+            <div class="steps">
+                <div class="step">
+                    <h3>Install the panel in Grafana</h3>
+                    <p>
+                        Download <code>jpl-honeycomb-panel.zip</code> from the
+                        <a href="https://github.com/nasa-jpl/honeycomb/releases">latest release</a>,
+                        unzip it into Grafana's plugins directory and allow the unsigned plugin:
+                    </p>
+<pre><code>GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=jpl-honeycomb-panel</code></pre>
+                    <p>
+                        Or run the development stack (Grafana, InfluxDB and the sample drive) from
+                        a clone:
+                    </p>
+<pre><code>yarn install &amp;&amp; yarn build
+cd app/grafana
+yarn dev                  # in one terminal
+docker compose up --build # in another, then open localhost:3001</code></pre>
+                </div>
+                <div class="step">
+                    <h3>Build your own panel</h3>
+                    <p>
+                        Every package is on npm under <code>@gov.nasa.jpl.honeycomb/</code>. Compose
+                        <code>HoneycombPanel</code> with your own annotation types and drivers:
+                    </p>
+<pre><code>npm install @gov.nasa.jpl.honeycomb/grafana@next three@0.169</code></pre>
+<pre class="code-long"><code><%- example %></code></pre>
+                    <p><a href="https://github.com/nasa-jpl/honeycomb/blob/main/pkg/grafana/README.md">pkg/grafana/README.md</a> lists the peer dependencies.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="section">
+            <h2>Packages</h2>
+            <p class="section-lede">
+                Published to npm as ES modules with type declarations. The libraries work without
+                Grafana or React: use the loaders, animators and three.js primitives in any app.
+            </p>
+            <div class="pkg-groups">
+                <% for (const group of groups) { %>
+                <div class="pkg-group">
+                    <h3><%- group.title %></h3>
+                    <ul class="pkg-list">
+                        <% for (const p of group.packages) { %>
+                        <li>
+                            <a href="https://github.com/nasa-jpl/honeycomb/tree/main/<%- p.dir %>"><code><%- p.name.replace('@gov.nasa.jpl.honeycomb/', '') %></code></a>
+                            <span><%- p.description %></span>
+                        </li>
+                        <% } %>
+                    </ul>
+                </div>
+                <% } %>
+            </div>
+        </section>
+
+        <section id="videos" class="section">
+            <h2>In operations</h2>
+            <p class="section-lede">Honeycomb in use at JPL, on Perseverance's AutoNav drives.</p>
+            <div class="videos">
+                <a class="video" href="https://www.youtube.com/watch?v=E3xWCqPBUFU">
+                    <img src="https://img.youtube.com/vi/E3xWCqPBUFU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                    <span>NASA's Self-Driving Perseverance Mars Rover Is Breaking Records</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=DTNRc2N1vbg">
+                    <img src="https://img.youtube.com/vi/DTNRc2N1vbg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                    <span>Perseverance AutoNav Avoids a Boulder</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=zHXtZIYHRo8">
+                    <img src="https://img.youtube.com/vi/zHXtZIYHRo8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                    <span>Computer Simulation of Mars Perseverance Rover's First AutoNav Drive</span>
+                </a>
+            </div>
+            <p>More on JPL's robotics user interfaces: <a href="https://www-robotics.jpl.nasa.gov/what-we-do/applications/user-interfaces/">www-robotics.jpl.nasa.gov</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Honeycomb was originally designed and developed by Garrett Johnson and Amos Byon, with
+            contributions from Katherine Park, Rob Ray, Flynn Platt, Amanda Chung and Ryan Kinnett.
+        </p>
+        <p>
+            The sol 122 dataset was retrieved by Benjamin Nuernberger, Andrei Tumbar, Steven Myint,
+            Amanda Chung and Jeng Yen of the RSVP team at JPL
+            (<a href="https://github.com/nasa-jpl/honeycomb-caspian-assets">honeycomb-caspian-assets</a>).
+        </p>
+        <p>
+            Copyright © 2025 California Institute of Technology. U.S. Government sponsorship
+            acknowledged. <a href="https://github.com/nasa-jpl/honeycomb/blob/main/LICENSE">License</a>.
+        </p>
+    </footer>
+</body>
+</html>

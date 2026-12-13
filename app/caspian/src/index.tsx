@@ -115,7 +115,11 @@ function reloadPage() {
     const selectedFilesParams = new URL(window.location.href).searchParams.getAll('selectedFiles');
 
     if (configPath !== '') {
-        Config.load(configPath).then(config => {
+        // Load the config from an absolute URL: the URDF loader and urdf-loader each resolve
+        // the robot path against the config's directory again, which leaves an absolute URL
+        // alone but doubles a page-relative one such as `#assets/configs/...` (what Caspian
+        // needs when it is served under a sub-path, as on GitHub Pages).
+        Config.load(new URL(configPath, window.location.href).href).then(config => {
             loadConfig(config, true);
         });
     } else if (selectedFilesParams && selectedFilesParams.length > 0) {

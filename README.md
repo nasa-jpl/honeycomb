@@ -8,6 +8,11 @@ There are two separate apps that showcase how to utilize Honeycomb:
 
 The current recommended approach is to use the Grafana Panel Plugin.
 
+**Try both in your browser: https://nasa-jpl.github.io/honeycomb/** (the
+[Grafana panel demo](https://nasa-jpl.github.io/honeycomb/grafana/) and
+[Caspian on Perseverance sol 122](https://nasa-jpl.github.io/honeycomb/caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json);
+source in [app/site](app/site/README.md)).
+
 ## Demonstrations
 
 These YouTube videos showcase Honeycomb usage at JPL:

@@ -1,0 +1,127 @@
+@import '../base.css';
+
+.demo-main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+}
+
+.demo-intro h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.demo-intro p {
+    margin: 0 0 18px;
+    max-width: 980px;
+    color: var(--text-secondary);
+}
+
+.demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.demo-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: 8px;
+    /* Fill the window below the intro, so the player bar is in view. */
+    height: clamp(480px, calc(100vh - 300px), 860px);
+}
+
+.demo-cell {
+    min-width: 0;
+    min-height: 0;
+}
+
+@media (max-width: 960px) {
+    .demo-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60vh 320px;
+        height: auto;
+    }
+}
+
+.demo-loading, .demo-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary);
+}
+
+.demo-error {
+    height: auto;
+    padding: 16px;
+    border: 1px solid #d03b3b;
+    border-radius: 4px;
+}
+
+.chart-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 16px;
+    height: 28px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.chart-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.telemetry-chart .u-over {
+    cursor: crosshair;
+}
+
+.chart-tooltip {
+    display: none;
+    position: absolute;
+    top: 8px;
+    z-index: 5;
+    min-width: 150px;
+    padding: 8px 10px;
+    pointer-events: none;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.chart-tooltip-time {
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+}
+
+.chart-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-tooltip-row b {
+    margin-left: auto;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}

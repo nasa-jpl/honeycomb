@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grafana panel demo · Honeycomb</title>
+    <meta name="description" content="The Honeycomb Grafana panel running in the browser on a sample rover drive.">
+    <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="demo-header">
+        <a class="brand" href="../">
+            <img src="../img/logo.svg" alt="" width="28" height="28">
+            <span>Honeycomb</span>
+        </a>
+        <nav>
+            <a href="../#demos">Demos</a>
+            <a href="../caspian/#assets/configs/json/2021-06-25-20-14-48_sol00122.json">Caspian</a>
+            <a href="https://github.com/nasa-jpl/honeycomb/tree/main/pkg/grafana">Source</a>
+        </nav>
+    </header>
+    <main class="demo-main">
+        <section class="demo-intro">
+            <h1>Grafana panel demo</h1>
+            <p>
+                This is <code>HoneycombPanel</code> from
+                <code>@gov.nasa.jpl.honeycomb/grafana</code>, the component the
+                <code>jpl-honeycomb-panel</code> plugin renders. Here it runs on its own, given
+                the props Grafana would pass it: the panel options of the development dashboards in
+                <a href="https://github.com/nasa-jpl/honeycomb/tree/main/app/grafana/provisioning/dashboards"><code>app/grafana/provisioning</code></a>,
+                and a five-minute rover drive
+                (<a href="data/drive.csv"><code>drive.csv</code></a>) parsed into the frames
+                the InfluxDB data source returns. Press play: the rover follows the position and
+                orientation channels, its trajectory is drawn behind it, and the chart's cursor
+                follows the playback time.
+            </p>
+        </section>
+        <div id="demo" class="demo-root"></div>
+    </main>
+</body>
+</html>

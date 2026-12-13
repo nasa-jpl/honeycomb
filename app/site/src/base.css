@@ -1,0 +1,108 @@
+/* Shared tokens and page chrome for the landing page and the Grafana demo. Surfaces follow
+   Grafana's dark theme (the demo renders @grafana/ui components); the accent is the
+   honeycomb yellow of the logo. */
+:root {
+    color-scheme: dark;
+    --canvas: #111217;
+    --surface-1: #181b1f;
+    --surface-2: #22252b;
+    --border: rgba(204, 204, 220, 0.12);
+    --border-strong: rgba(204, 204, 220, 0.25);
+    --text-primary: #e8e8ee;
+    --text-secondary: rgba(204, 204, 220, 0.72);
+    --text-muted: rgba(204, 204, 220, 0.55);
+    --accent: #f5c800;
+    --accent-ink: #111217;
+    --link: #6e9fff;
+    --chart-grid: rgba(204, 204, 220, 0.1);
+    /* Chart series, validated as a categorical set on --surface-1 (dark). */
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: 'SFMono-Regular', Menlo, Consolas, 'Roboto Mono', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.site-header, .demo-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 24px;
+    background: rgba(17, 18, 23, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.site-header nav, .demo-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.site-header nav a, .demo-header nav a {
+    color: var(--text-secondary);
+}
+
+.site-header nav a:hover, .demo-header nav a:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    vertical-align: middle;
+}

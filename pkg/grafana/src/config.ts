@@ -5,6 +5,7 @@ import type { LoadingManager } from '@gov.nasa.jpl.honeycomb/core';
 
 import type { GrafanaHoneycombViewer } from './components/App.js';
 import type { GrafanaHoneycombContextState } from './components/Context.js';
+import type { WorldOptionDefaults } from './editors/WorldOptions.js';
 
 import { coordinateFrameRegistration, coordinateFrameRegistrationOptions } from './honeycomb/annotations/CoordinateFrame.js';
 import { costMapRegistration, costMapRegistrationOptions } from './honeycomb/annotations/CostMap.js';
@@ -60,6 +61,12 @@ export interface HoneycombConfig {
 
     /** Rendered inside the viewer's React tree, so it can use `useHoneycomb()` and `useGrafanaHoneycomb()`. */
     children?: ReactNode;
+
+    /**
+     * Defaults of the world options for new panels, e.g. `{ up: '+Z' }` for a scene whose
+     * frame is +Z up. Unset keys keep Honeycomb's defaults (`up: '-Z'`).
+     */
+    worldDefaults?: Partial<WorldOptionDefaults>;
 }
 
 export interface HoneycombSetupContext extends GrafanaHoneycombContextState {

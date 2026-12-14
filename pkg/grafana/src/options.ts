@@ -15,7 +15,7 @@ import type { HoneycombPanelOptions } from './types.js';
  */
 export function addHoneycombOptions<T extends HoneycombPanelOptions>(builder: PanelOptionsEditorBuilder<T>, config: HoneycombConfig) {
     const b = builder as unknown as PanelOptionsEditorBuilder<HoneycombPanelOptions>;
-    addWorldOptions(b);
+    addWorldOptions(b, config.worldDefaults);
     addSceneEditor(b, config);
     addDataVolumeOptions(b);
     addFrameTrajectoriesOptions(b);

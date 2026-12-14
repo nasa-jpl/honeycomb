@@ -80,6 +80,12 @@ export function DirtyViewerMixin<TBase extends Constructor>(base: TBase) {
         }
 
         render() {
+            // A render scheduled before the viewer was disabled (or disposed) does nothing.
+            if (!this.enabled) {
+                this._scheduledRender = undefined;
+                return;
+            }
+
             let renderAgain = false;
             if (this.dirty) {
                 super.render();

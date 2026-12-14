@@ -107,6 +107,12 @@ export const App: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
 
         return () => {
             teardown?.();
+            // Stop the render loop and release the WebGL context: browsers allow only a few
+            // live contexts per page, and a dashboard remounts panels often.
+            viewer.enabled = false;
+            viewer.dispose();
+            viewer.renderer.forceContextLoss();
+            viewer.domElement.remove();
         };
     }, [annotationRegistry, setup]);
 

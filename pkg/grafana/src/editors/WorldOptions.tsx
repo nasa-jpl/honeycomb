@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { BusEvent, PanelOptionsEditorBuilder, StandardEditorProps } from "@grafana/data";
+import type { UpOrientation } from '@gov.nasa.jpl.honeycomb/scene-viewers';
 import type { HoneycombPanelOptions, Vec3 } from '../types.js';
 import { Button, Field, Stack } from "@grafana/ui";
 
@@ -49,7 +50,18 @@ const LightDirectionEditor: React.FC<StandardEditorProps<Vec3 | undefined>> = ({
     );
 };
 
-export function addWorldOptions(builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>) {
+/** Defaults of the world options a composing plugin may change (see HoneycombConfig.worldDefaults). */
+export interface WorldOptionDefaults {
+    up: UpOrientation;
+}
+
+export const WORLD_OPTION_DEFAULTS: WorldOptionDefaults = { up: '-Z' };
+
+export function addWorldOptions(
+    builder: PanelOptionsEditorBuilder<HoneycombPanelOptions>,
+    defaults: Partial<WorldOptionDefaults> = {}
+) {
+    const d = { ...WORLD_OPTION_DEFAULTS, ...defaults };
     return builder.addNestedOptions({
         path: 'worldOptions',
         build(worldOptionsBuilder) {
@@ -68,16 +80,16 @@ export function addWorldOptions(builder: PanelOptionsEditorBuilder<HoneycombPane
                 name: 'Up Vector',
                 description: 'Changes the world\'s up vector',
                 settings: {
-                    options: [
+                    options: ([
                         "+X",
                         "+Y",
                         "+Z",
                         "-X",
                         "-Y",
                         "-Z"
-                    ].map((v) => ({ value: v, label: v }))
+                    ] as UpOrientation[]).map((v) => ({ value: v, label: v }))
                 },
-                defaultValue: '-Z'
+                defaultValue: d.up
             }).addBooleanSwitch({
                 path: 'viewCube',
                 name: 'View Cube',
